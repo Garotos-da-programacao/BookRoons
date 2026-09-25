@@ -26,6 +26,18 @@
 
 **NOME:** 
 
+**------------------------------------------------------------------------------------------------------------------------**
+
+**Regras de negócios:**
+
+Regras de negocios:
+
+**Limites de empréstimos**
+**Reserva dos livros**
+**Cuidado com o habiente da biblioteca**
+**Organização dos livros de acordo com os seus gênero**
+**Gestão do uso de guarda-volumes**
+
 
 
 
