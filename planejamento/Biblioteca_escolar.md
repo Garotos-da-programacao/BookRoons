@@ -81,7 +81,7 @@ Regras de negocios:
 **OBJETIVO COM O SITE:** Pesquisar acervos de livros para seus alunos e fazer empréstimos de livros para ler em seu tempo livre.
 
 **PLATAFORMA:** Utiliza principalmente o celular.
------------------------------------------------------------------------------------------------------------------------
+
 
 
 **PERSONA_2:**
