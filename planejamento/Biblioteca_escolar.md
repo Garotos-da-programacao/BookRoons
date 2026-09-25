@@ -2,7 +2,7 @@
 
 
 
-**OQUE O SISTEMA FAZ:** busca e cadastra títulos literários e alugueis de títulos literários. 
+**OQUE O SISTEMA FAZ:** busca e cadastra títulos literários e alugueis de títulos literários.
 
 
 
@@ -24,9 +24,43 @@
 
 
 
-**NOME:** 
+**NOME:**
 
 
 
 
+
+
+
+**-------------------------------------------------------------------------------------------------------------------------**
+
+
+
+**Requisitos Funcionais:**
+
+
+
+* Adicionar um livro, editar informações e remover o livro
+* Penalidade por atraso de devolução
+* Filtro por gênero e autor de livros
+* Criar um registro sobre o livro que foi alugado
+* Avisos sobre os dias restantes de locação
+* Avisos sobre novos livros e livros removidos
+* Requisições de livros
+* Livros digitais
+* Gibis digitais
+* Acervo
+* Cadastro de usuários
+
+
+
+**Requisitos Não Funcionais:**
+
+
+
+* O sistema deve seguir a LGPD, criptografando informações sensíveis
+* Tempo de resposta de menor que 2 segundos
+* Compatibilidade com celulares e computadores, garantindo o funcionamento em qualquer local
+* Usabilidade, garantir que seja um site fácil de utilizar para todos
+* Backup automático 
 
