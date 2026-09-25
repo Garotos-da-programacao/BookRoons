@@ -96,3 +96,6 @@ Regras de negocios:
 
 **PLATAFORMA:** Utiliza principalmente o celular e as vezes em seu computador pessoal.
 
+
+
+
