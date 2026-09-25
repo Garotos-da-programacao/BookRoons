@@ -51,11 +51,11 @@ Regras de negocios:
 * Avisos sobre os dias restantes de locação
 * Avisos sobre novos livros e livros removidos
 * Requisições de livros
-* Livros digitais
-* Gibis digitais
-* Acervo
+* Livros e gibis digitais para leitura online
+* Acervo para consulta de livros na biblioteca
 * Cadastro de usuários
-
+* Sistema de Login
+* Sistema de devolução de livros
 
 
 **Requisitos Não Funcionais:**
