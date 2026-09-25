@@ -1,0 +1,21 @@
+Jornada do Usuário:
+            ________________________________________________________
+           |1-usuário pesquisa o site da biblioteca escolar         |
+Inicial--->|2-usuário vê o site da biblioteca escolar e entra nele  |
+           |3-usuário se depara com a tela de cadastro 		    |
+	   |				:			    |	
+	   |				:                           |
+	   |				V                           |
+	   |		 login __________________ cadastro          |
+	   | 	  	   |                         |              |
+	   |                                                        |
+	   |      o usuário preenche	     usuário cria senha     |
+           |     campo de senha e cpf	     e fornece seu cpf      |
+           |      efetuando login             efetuando login       |
+	   |	  entrando no site	      entrando no site	    |
+	 ¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨
+        _________________________________________________________
+Site---> |4-usuário entra no menu principal do site e procura a opção de pesquisa|
+	 |5-usuário entra na interface do livro e verifica se pode alugar o livro|
+	 |6-usuário aluga o livro						 |
+	 ¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨
