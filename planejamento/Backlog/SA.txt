@@ -1,0 +1,224 @@
+1: O problema central que o projeto resolve é a desordem na reserva de laboratórios em uma escola além de servir como uma biblioteca digital, sendo possível reservar livros e ver seu acervo de forma totalmente online
+
+-------------------------------------------------------------------------------------------
+
+2:
+
+Biblioteca: 
+
+Requisições de livros
+Acervo pra consultar os livros da biblioteca
+Filtro por gênero e autor
+Sistema de devolução de livros
+Adicionar, Remover e editar livros disponíveis
+Sistema de login
+
+-------------------------------------------------------------------------------------------
+
+Reserva de salas: 
+
+Reserva de laboratórios
+Filtro por quantidade de pessoas que cabem e equipamentos disponíveis no ambiente
+Adicionar, Remover e editar laboratórios disponíveis
+Consulta de laboratórios
+
+-------------------------------------------------------------------------------------------
+
+Regras de negócio: 
+
+Restrições:
+
+Biblioteca
+Limite de empréstimos: 3 por usuário
+
+-------------------------------------------------------------------------------------------
+
+Reserva de salas:
+
+Apenas uma reserva por laboratório em determinado horário
+Cada professor poderá reservar apenas um laboratório por horário
+
+-------------------------------------------------------------------------------------------
+
+Condições Obrigatórias:
+
+Cuidado com o Ambiente físico da biblioteca
+Organização dos livros de acordo com seu gênero
+Sempre reservar um livro antes de pega-lo fisicamente
+Livros reservados por uma pessoa podem ser reservados por outras mas só irão pega-lo ao fim da reserva atual
+Preservar o ambiente físico dos laboratórios 
+Manter a organização dos locais utilizados
+Sempre reservar o ambiente antes de utiliza-lo
+
+
+-------------------------------------------------------------------------------------------
+
+
+Persona 1: NOME: Marcio Messias.
+
+PROFISSÃO: Professor de português.
+
+ATUAIS DIFICULDADES: Dificuldades para encontrar títulos literários disponíveis na biblioteca da escola para seus alunos.
+
+OBJETIVO COM O SITE: Pesquisar acervos de livros para seus alunos e fazer empréstimos de livros para ler em seu tempo livre.
+
+PLATAFORMA: Utiliza principalmente o celular.
+
+Dores: Ao procurar livros no site, se depara com um filtro muito complexo e não entende como usar esse filtro, gerando estresse e dúvidas, fazendo com que não fosse possível reservar o livro
+
+Objetivo: Procurar livros para ler e para recomendar ao seus alunos para lerem quando estiverem livros
+
+Ponto de Atrito: Filtro complexo dificultando a pesquisa de gêneros específicos, Autores específicos ou livros específicos
+
+
+Persona 2: NOME: Felipe Lemes.
+
+PROFISSÃO: Aluno.
+
+ATUAIS DIFICULDADES: Dificuldades para encontrar títulos literários disponíveis na biblioteca da escola para ler em seu tempo livre e para usar em seus estudos.
+
+OBJETIVO COM O SITE: Pesquisar acervos de livros para seus estudos e fazer empréstimos de livros para ler em seu tempo livre.
+
+PLATAFORMA: Utilize principalmente o celular e as vezes em seu computador pessoal.
+
+Dores: Dificuldade ao encontrar livros para estudos no acervo da biblioteca, dificultando seus estudos
+
+Ponto de Atrito: Acervo desorganizado dificultando o acesso a um tipo específico de livro para estudos
+
+-------------------------------------------------------------------------------------------
+
+
+3: 
+
+Biblioteca
+
+HU01: Como Administrador, preciso adicionar, Remover e editar livros para garantir o acervo atualizado
+
+HU02: Como usuário, preciso fazer meu cadastro com objetivo de reservar um livro e garantir um material de estudo
+
+HU03: Como usuário, preciso fazer login para acessar os recursos disponíveis no site
+
+HU04: Como usuário, quero consultar o acervo da biblioteca para saber quais livros há na biblioteca
+
+HU05: Como usuário, desejo filtrar os livros disponíveis para encontrar o livro necessário para meus estudos
+
+HU06: Como usuário, desejo acessar o sistema de renovação através do suporte para efetuar devolução de livro que terminei de ler antes do prazo de reserva
+
+HU07: Como usuário, quero saber o tempo que ainda tenho com o livro reservado para saber quando preciso devolver ou renovar
+
+HU08: Como usuário, quero solicitar a reserva de um livro disponível para garantir que possa retirá-lo na biblioteca
+
+HU09: Como usuário, quero entrar na fila de espera de um livro indisponível e receber uma notificação quando chegar minha vez de retirá-lo
+
+-------------------------------------------------------------------------------------------
+
+Reserva de Salas:
+
+HU01: Como administrador, quero adicionar, remover e editar os laboratórios disponíveis para manter as informações dos ambientes atualizadas
+
+HU02: Como Professor, preciso saber quais ambientes estão disponíveis pra uso e quando estão disponíveis
+
+HU03: Como professor, preciso filtrar os ambientes por equipamentos e número de pessoas que cabem no local para reservar o local ideal
+
+HU04: Como professor, necessito saber o que há nos ambientes e quantas pessoas pode receber
+
+HU05: Como professor, quero reservar um laboratório em uma data e horário específicos para realizar minhas atividades pedagógicas
+
+-------------------------------------------------------------------------------------------
+
+
+Biblioteca
+
+4:
+
+HU01
+
+1. O sistema deve permitir que apenas administradores adicionem, removam ou editem livros do acervo
+
+2. Ao adicionar um livro, o administrador deve informar obrigatoriamente título, autor, gênero e quantidade de exemplares disponíveis
+
+HU02
+
+1. O sistema deve permitir que o usuário preencha seus dados e crie uma conta
+
+2. O sistema deve exigir nome completo, e-mail para contato e senha para que seja possível concluir o cadastro
+
+
+HU03
+
+1. O sistema deve exigir senha e E-mail para permitir que o usuário faça login
+
+HU04
+
+1. O sistema deve ser ter uma navegação limpa
+
+2. O sistema deve priorizar livros mais populares
+
+Continuar
+
+
+HU05
+
+1. O sistema deve permitir a busca de livros por filtros de gêneros
+
+2. O sistema deve permitir a busca de livros específicos
+
+3. O sistema deve permitir a busca de livros por data
+
+HU06
+
+1. O sistema deve ter uma forma clara e objetiva de como renovar seu livro
+	
+HU07
+
+1. O sistema deve exibir uma notificação chamativa avisando que o seu tempo de locação está acabando
+
+2. O sistema deve se comunicar através de outros meios de contatos para avisar que seu tempo de locação está acabando
+
+HU08
+
+1. O sistema deve ter uma forma objetiva e clara para reservar livros, fazendo com que seja intuitivo
+
+HU09
+
+1: O sistema deve ter uma forma de contato para avisar o usuário quando o livro que ele quer, está disponível
+
+
+-------------------------------------------------------------------------------------------
+
+Reserva de salas
+
+HU01
+
+1. O sistema deve ter uma interface intuitiva para que seja fácil de qualquer usuário possa reservar um laboratório
+
+2. O sistema deve apresentar uma notificação para confirmar que o ambiente foi reservado com sucesso
+
+HU02
+
+1. O sistema deve mostrar quais ambientes estão reservados e quando estão disponíveis
+
+HU03
+
+1. O sistema deve exibir campos de pesquisa capazes de filtrar ambientes com equipamentos específicos e a quantidade de pessoas que o local suporta
+
+2. Caso o ambiente não capacite o número de pessoas necessário, o sistema deve sugerir o local com a capacidade ideal
+
+
+HU04
+
+1. O sistema deve exibir as especificações de cada ambiente
+
+HU05
+
+1. O sistema deve permitir que o usuário faça uma reserva em um dia específico e em um horário especifico
+
+
+
+
+																								
+
+
+
+
+
