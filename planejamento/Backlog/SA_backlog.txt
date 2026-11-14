@@ -1,3 +1,6 @@
+ALUNOS: Gustavo Henrique / Davi Cereja / Gabriel / Samuel
+
+
 1: O problema central que o projeto resolve é a desordem na reserva de laboratórios em uma escola além de servir como uma biblioteca digital, sendo possível reservar livros e ver seu acervo de forma totalmente online
 
 -------------------------------------------------------------------------------------------
