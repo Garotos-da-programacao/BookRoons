@@ -20,7 +20,7 @@
 
 **------------------------------------------------------------------------------------------------------------------------**
 
-**Regras de negócios:**
+**Regras de negócios: Biblioteca**
 
 
 **Limites de empréstimos**
@@ -36,6 +36,16 @@
 
 
 **-------------------------------------------------------------------------------------------------------------------------**
+
+
+**Regras de negócios: Gerenciamento de Salas**
+
+
+
+Apenas uma reserva por laboratório em determinado horário
+Cada professor poderá reservar apenas um laboratório por horário
+
+**-------------------------------------------------------------------------------------------**
 
 
 
@@ -58,12 +68,14 @@
 
 **-------------------------------------------------------------------------------------------------------------------------**
 
-**Reserva de salas:** 
+**Requisitos Funcionais: Gerenciamento de Salas**
 
 * Reserva de laboratórios
 * Filtro por quantidade de pessoas que cabem e equipamentos disponíveis no ambiente
 * Adicionar, Remover e editar laboratórios disponíveis
 * Consulta de laboratórios
+
+**-------------------------------------------------------------------------------------------------------------------------**
 
 
 **Requisitos Não Funcionais:**
