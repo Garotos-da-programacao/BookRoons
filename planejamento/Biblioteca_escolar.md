@@ -39,7 +39,7 @@
 
 
 
-**Requisitos Funcionais:**
+**Requisitos Funcionais: Biblioteca**
 
 
 
@@ -55,6 +55,15 @@
 * Cadastro de usuários
 * Sistema de Login
 * Sistema de devolução de livros
+
+**-------------------------------------------------------------------------------------------------------------------------**
+
+**Reserva de salas:** 
+
+* Reserva de laboratórios
+* Filtro por quantidade de pessoas que cabem e equipamentos disponíveis no ambiente
+* Adicionar, Remover e editar laboratórios disponíveis
+* Consulta de laboratórios
 
 
 **Requisitos Não Funcionais:**
