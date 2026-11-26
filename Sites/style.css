@@ -1,0 +1,9 @@
+#menu-home{
+    display: flex;
+    list-style-type: none;
+}
+.cabeçalho{
+    display: flex;
+    text-align: justify;
+    margin: auto;
+}
