@@ -1,0 +1,52 @@
+#login-titulo {
+     text-align: center;
+     margin-top: 50px;
+     font-size: 24px;
+     color: #333;
+ }
+
+#login-subtitulo {
+     text-align: center;
+     margin-top: 20px;
+     font-size: 18px;
+     color: #666;
+ }
+.label {
+     display: block;
+     margin-top: 20px;
+     font-size: 16px;
+     color: #333;
+ }
+.input {
+     display: block;
+     width: 100%;
+     padding: 10px;
+     margin-top: 10px;
+     font-size: 16px;
+     border: 1px solid #ccc;
+     border-radius: 4px;
+ }
+#login-botao {
+    display: block;
+    width: 20%;
+    padding: 10px;
+    margin: 20px auto;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+#login-google {
+    display: block;
+    width: 20%;
+    padding: 10px;
+    margin: 20px auto;
+    font-size: 16px;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
