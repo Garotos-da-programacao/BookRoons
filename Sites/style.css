@@ -1,0 +1,20 @@
+
+.headerTelaSuporte {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.header h1.headerTelaSuporte {
+     text-align: center;
+}
+nav.navTelaSuporte {
+    position: absolute;
+    width: 100%;
+}
+nav ul.navTelaSuporte {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0 30px;
+}
