@@ -9,6 +9,31 @@
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-    
+   <main>
+        <header>
+            <h1 id="login-titulo">Faça login</h1>
+ <br>   </header>
+   
+    <p id="login-subtitulo">Coloque suas credenciais</p>
+ <br>   
+ 
+    <form>
+        <label for="email" class="label">Informações para contato<input type="text" id="email" name="email" placeholder="email ou telefone" required class="input"></label>
+        <label for="senha" class="label">Digite sua senha<input type="password" id="senha" name="senha" placeholder="Senha" required class="input"></label>
+
+        <section class="aluno-professor">
+            <button type="button" id="esqueci-senha">Esqueci minha senha</button>
+
+            <label><input type="radio" name="aluno-professor" value="Aluno" required> Sou Aluno</label>
+            <label><input type="radio" name="aluno-professor" value="Professor"> Sou Professor</label>
+
+        </section>
+
+            <p id="separar-ou">OU</p>
+
+        <button id="login-google" type="button">Continuar com o Google</button>    
+        <button id="login-botao" type="submit">Fazer login</button>
+    </form>
+  </main>   
 </body>
 </html>
