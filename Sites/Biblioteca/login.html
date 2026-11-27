@@ -9,14 +9,30 @@
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+   <main>
+
     <h1 id="login-titulo">Faça login</h1>
-    <h2 id="login-subtitulo">Coloque suas credenciais</h2>
+ <br>    
+    <p id="login-subtitulo">Coloque suas credenciais</p>
+ <br>   
+ 
+    <form>
+        <label for="email" class="label">Digite seu email ou telefone<input type="text" id="email" name="email" placeholder="email ou telefone" required class="input"></label>
+        <label for="senha" class="label">Digite sua senha<input type="password" id="senha" name="senha" placeholder="Senha" required class="input"></label>
 
-    <input type="text" id="email" name="email" placeholder="email ou telefone" required class="input">
+        <section class="aluno-professor">
+            <button type="button" id="esqueci-senha">Esqueci minha senha</button>
 
-    <input type="password" id="senha" name="senha" placeholder="Senha" required class="input">
+            <label><input type="radio" name="aluno-professor" value="Aluno" required> Sou Aluno</label>
+            <label><input type="radio" name="aluno-professor" value="Professor"> Sou Professor</label>
 
-    <button id="login-google">Continuar com o Google</button>    
-    <button id="login-botao">Fazer login</button>
+        </section>
+
+            <p id="separar-ou">OU</p>
+
+        <button id="login-google" type="button">Continuar com o Google</button>    
+        <button id="login-botao" type="submit">Fazer login</button>
+    </form>
+  </main>   
 </body>
 </html>
