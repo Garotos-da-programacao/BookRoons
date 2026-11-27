@@ -78,13 +78,12 @@ Cada professor poderá reservar apenas um laboratório por horário
 **-------------------------------------------------------------------------------------------------------------------------**
 
 
-**Requisitos Não Funcionais:**
+**Requisitos Não Funcionais de ambos:**
 
 
 
 * O sistema deve seguir a LGPD, criptografando informações sensíveis
 * Tempo de resposta de menor que 2 segundos
-* Compatibilidade com celulares e computadores, garantindo o funcionamento em qualquer local
 * Usabilidade, garantir que seja um site fácil de utilizar para todos
 * Backup automático 
 
