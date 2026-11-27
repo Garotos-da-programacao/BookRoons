@@ -1,20 +1,76 @@
-
 .headerTelaSuporte {
-    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 20px;
+    width: 100%; 
+    background-color: rgb(86, 86, 90);
+    font-size: 25px;
 }
-.header h1.headerTelaSuporte {
-     text-align: center;
+.iconeNavSuporte {
+    width: 32px;       
+    height: auto;      
+    display: block;    
 }
+body.telaSuporte{
+    margin: 0;
+}
+
+a.linkTelaSuporte {
+    text-decoration: none;
+}
+
 nav.navTelaSuporte {
-    position: absolute;
-    width: 100%;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;            
+    width: 100%;                    
+    padding: 0 30px;                
+    box-sizing: border-box;
 }
+
 nav ul.navTelaSuporte {
     display: flex;
     justify-content: space-between;
     list-style: none;
     padding: 0 30px;
+}
+.formSuporte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;      
+    gap: 15px;
+    margin-top: 50px;
+    width: 100%;             
+}
+
+input.mainTelaSuport {
+    display: block;
+    width: 50%;
+    height: 40px;
+    border-width: 2px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    margin: 0 auto 15px auto;     
+}
+
+textarea.mainSuportCommentBox {
+    display: block;
+    width: 40%;
+    height: 300px;
+    padding: 12px;
+    box-sizing: border-box;
+    resize: none;
+    font-family: sans-serif;
+    margin: 20px auto 15px auto;  
+}
+
+button.mainSuportButton {
+    display: block;
+    width: 50%;
+    height: 40px;
+    background-color: green;
+    color: aliceblue;
+    border: none;
+    cursor: pointer;
+    margin: 15px auto 0 auto;     
 }
