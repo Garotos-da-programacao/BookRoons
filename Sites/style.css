@@ -1,9 +1,11 @@
-/* ---------------------home-Biblioteca------------------------------------*/
+
 
 body{
     margin: 0px;
 }
 
+
+/* ---------------------home-Biblioteca------------------------------------*/
 #menu-home{
     display: flex;
     list-style-type: none;
@@ -79,3 +81,60 @@ h4.livro{
 }
 
 /* --------------------------------------------------------------------*/
+
+/*-------------------cadastro------------------------*/
+
+#titulo {
+    background-color: rgb(97, 97, 97);
+    margin-top: 0px;
+    border: 2.5px solid black;
+    padding: 20px;
+    text-align: center;
+    font-size: 55px;
+    
+}
+
+.formulario {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    font-size: 20px;
+    width: 50%;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 100px;
+}
+
+input {
+    padding: 10px
+}
+
+.botao-cadastro {
+    display: flex;
+    padding: 7px;
+    font-size: 16px;
+    justify-self: center;
+}
+
+button.botao-cadastro:first-of-type {
+    font-size: 20px;
+    width: 400px;
+    justify-content: center;
+    margin-top: 90px;
+}
+
+button.botao-cadastro:last-of-type {
+    font-size: 20px;
+    width: 400px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+#separacao-entre-botoes {
+    text-align: center;
+    margin-top:35px ;
+    font-size: 25px;
+    color: gray
+}
+
+/*-----------------------------------------------------------------*/
