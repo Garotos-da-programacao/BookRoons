@@ -1,3 +1,4 @@
+/*-----------------------tela-suporte------------------------*/
 .headerTelaSuporte {
     display: flex;
     align-items: center;
@@ -75,3 +76,4 @@ button.mainSuportButton {
     cursor: pointer;
     margin: 15px auto 0 auto;     
 }
+/*----------------------------------------------------*/
