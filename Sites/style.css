@@ -1,3 +1,142 @@
+
+body{
+    margin: 0px;
+}
+
+
+/* ---------------------home-Biblioteca------------------------------------*/
+#menu-home{
+    display: flex;
+    list-style-type: none;
+    margin-right: 80px;
+    gap: 30px;
+}
+
+input.input-pesquisa{
+    margin-left: 70px;
+    width: 300px;
+    height: 30px;
+}
+
+.cabeçalho{
+    display: flex;
+    position: relative;
+    text-align: justify;
+    padding: 0px;
+    margin: auto;
+    justify-content: space-between; 
+    align-items: center;
+    background-color: rgb(82, 82, 82);
+    box-shadow: 1px 1px 10px black;
+}
+
+h1.titulo{
+    display: flex;
+    align-items: center;
+    font-size: 70px;
+    margin: 30px 0px;
+}
+
+section.destaque{
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+h2.destaque{
+    text-align: center;
+    margin: 0px auto;
+    font-size: 35px;
+
+}
+
+#biblioteca{
+        width: 900px;
+        padding: 0px 100px;
+        margin: auto;
+        min-height: 79vh;
+        height: auto;
+        margin-top: 0px;
+        background: rgb(223, 223, 223);
+        gap: 30px;
+        box-shadow: 2px 2px 20px black;
+}
+
+div.livro{
+    width: 200px;
+    height: 250px;
+    background-color: rgb(145, 145, 145);
+    text-align: center;
+    border-radius: 10px;
+} 
+
+h4.livro{
+    margin: 0px;
+}
+
+#cards{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* --------------------------------------------------------------------*/
+
+/*-------------------cadastro------------------------*/
+
+#titulo {
+    background-color: rgb(97, 97, 97);
+    margin-top: 0px;
+    border: 2.5px solid black;
+    padding: 20px;
+    text-align: center;
+    font-size: 55px;  
+}
+
+.formulario {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    font-size: 20px;
+    width: 50%;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 100px;
+}
+
+.formulario input {
+    padding: 10px
+}
+
+.botao-cadastro {
+    display: flex;
+    padding: 7px;
+    font-size: 16px;
+    justify-self: center;
+}
+
+button.botao-cadastro:first-of-type {
+    font-size: 20px;
+    width: 400px;
+    justify-content: center;
+    margin-top: 90px;
+}
+
+button.botao-cadastro:last-of-type {
+    font-size: 20px;
+    width: 400px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+#separacao-entre-botoes {
+    text-align: center;
+    margin-top:35px ;
+    font-size: 25px;
+    color: gray
+}
+
+/*-----------------------------------------------------------------*/
+
 /*-----------------------tela-suporte------------------------*/
 .headerTelaSuporte {
     display: flex;
@@ -77,3 +216,4 @@ button.mainSuportButton {
     margin: 15px auto 0 auto;     
 }
 /*----------------------------------------------------*/
+
