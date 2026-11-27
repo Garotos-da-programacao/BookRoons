@@ -1,7 +1,12 @@
-*{margin: 0;}
+
+/*-------------------cadastro------------------------*/
+body{
+    margin: 0;
+}
 
 #titulo {
     background-color: rgb(97, 97, 97);
+    margin-top: 0px;
     border: 2.5px solid black;
     padding: 20px;
     text-align: center;
@@ -51,3 +56,5 @@ button.botao-cadastro:last-of-type {
     font-size: 25px;
     color: gray
 }
+
+/*-----------------------------------------------------------------*/
