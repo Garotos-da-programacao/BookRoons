@@ -143,87 +143,112 @@ button.botao-cadastro:last-of-type {
 /*-----------------------------------------------------------------*/
 
 /*-----------------------tela-suporte------------------------*/
+body.telaSuporte {
+    margin: 0;
+}
+
 .headerTelaSuporte {
     display: flex;
     align-items: center;
-    gap: 20px;
-    width: 100%; 
-    background-color: rgb(86, 86, 90);
+    width: 100%;
+    box-sizing: border-box; /* Evita rolagem horizontal na tela */
     font-size: 25px;
     box-shadow: 2px 2px 10px black;
+    background: radial-gradient(circle, rgba(119, 174, 112, 1), rgb(46, 97, 46));
+    color: #000000;
+    padding: 24px;
+}
+
+nav.navTelaSuporte {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+/* Deixa a palavra SUPORTE e o ícone lado a lado */
+.tituloSuporte {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tituloSuporte h1 {
+    margin: 0;
+    font-size: 1;
+}
+
+.iconeTituloSuporte {
+    width: 90px;
+    height: auto;
+    display: block;
 }
 
 .iconeNavSuporte {
-    width: 42px;       
-    height: auto;      
-    display: block;    
-}
-body.telaSuporte{
-    margin: 0;
+    width: 60px;
+    height: auto;
+    display: block;
 }
 
 a.linkTelaSuporte {
     text-decoration: none;
 }
 
-nav.navTelaSuporte {
-    display: flex;
-    justify-content: space-between; 
-    align-items: center;            
-    width: 100%;                    
-    padding: 0 30px;                
-    box-sizing: border-box;
-}
-
-nav ul.navTelaSuporte {
-    display: flex;
-    justify-content: space-between;
-    list-style: none;
-    padding: 0 30px;
-}
+/* Formulário */
 .formSuporte {
     display: flex;
     flex-direction: column;
-    align-items: center;      
-    gap: 15px;
-    margin-top: 40px;
-    width: 100%;             
+    align-items: center;
+    gap: 30px;
+    margin-top: 100px;
+    width: 100%;
+    
 }
 
 input.mainTelaSuport {
     display: block;
     width: 50%;
     height: 40px;
-    border-width: 2px;
     border: 1px solid black;
     border-radius: 40px;
-    padding: 0 12px;
+    padding: 0 15px;
     box-sizing: border-box;
-    margin: 0 auto 15px auto;     
+    box-shadow: 3px 2px 5px gray;
 }
 
 textarea.mainSuportCommentBox {
+    margin-top: 50px;
     display: block;
-    width: 40%;
-    height: 300px;
-    padding: 12px;
+    width: 40%; 
+    height: 200px;
+    padding: 15px;
+    border: 1px solid black;
+    border-radius: 15px;
     box-sizing: border-box;
     resize: none;
     font-family: sans-serif;
-    margin: 5px auto 5px auto;  
+    box-shadow: 3px 2px 5px gray;
 }
 
 button.mainSuportButton {
     display: block;
     width: 50%;
-    height: 40px;
-    background-color: green;
+    height: 45px;
+    background-color: rgb(46, 97, 46); /* Combinando com o verde do header */
     color: aliceblue;
+    font-weight: bold;
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    margin: 10px auto 0 auto;     
+    box-shadow: 3px 2px 5px gray;
 }
+
+button.mainSuportButton:hover {
+    background-color: rgb(35, 75, 35);
+}
+
 /*----------------------------------------------------*/
 
 /*-------------tela-Login-------------*/
