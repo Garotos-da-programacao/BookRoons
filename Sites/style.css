@@ -167,16 +167,19 @@ body{
     justify-content: space-between;
   }
 
-  #titulo-destaques {
+  .home-biblioteca-titulo-destaque {
     font-size: 30px;
     font-weight: bold;
+    text-decoration: underline;
     margin-bottom: 18px;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-    &:hover {
-      color: #424242;
-      font-size: 31px;
-      cursor: pointer;
-    }
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .home-biblioteca-titulo-destaque:hover {
+    color: #424242;
+    transform: scale(1.02);
+    cursor: pointer;
   }
   
   .home-biblioteca-seta {
@@ -184,6 +187,9 @@ body{
     font-weight: bold;
     cursor: pointer;
     padding: 0 10px;
+    border: none;
+    background: transparent;
+    color: #111;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
     transition: transform 0.2s ease;
   }
@@ -193,10 +199,27 @@ body{
   }
   
   .home-biblioteca-livro-destaque {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 28px;
     max-width: 780px;
+    width: 100%;
+  }
+
+  .home-biblioteca-livro-destaque.ativo {
+    display: flex;
+    animation: fadeDestaque 0.35s ease;
+  }
+
+  @keyframes fadeDestaque {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
   
   .home-biblioteca-capa-destaque {
@@ -209,19 +232,11 @@ body{
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35), 0 3px 6px rgba(0, 0, 0, 0.2);
     flex-shrink: 0;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    &:hover
-          {
-          transform: translateY(-4px);
-          box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28), 0 4px 8px rgba(0, 0, 0, 0.16);
-          }
   }
-  
-  .home-biblioteca-descricao-destaque h3 {
-    font-size: 24px;
-    font-weight: bold;
-    text-decoration: underline;
-    margin-bottom: 12px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+
+  .home-biblioteca-capa-destaque:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28), 0 4px 8px rgba(0, 0, 0, 0.16);
   }
   
   .home-biblioteca-descricao-destaque p {
@@ -231,7 +246,7 @@ body{
   
   /* VITRINES */
   .home-biblioteca-vitrine {
-    padding: 24px 30px 22px;
+    padding: 24px 16px 22px;
   }
   
   .home-biblioteca-titulo-vitrine {
@@ -242,36 +257,61 @@ body{
     border-bottom: 2px solid #777;
     padding-bottom: 4px;
     margin-bottom: 18px;
+    margin-left: 14px;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .home-biblioteca-carrossel-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
   }
   
   .home-biblioteca-lista-cards {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
+    align-items: stretch;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 5px 12px 26px 12px;
+    flex: 1;
+    scrollbar-width: none; /* Oculta barra de rolagem no Firefox */
   }
 
-  .home-biblioteca-seta-direita, .home-biblioteca-seta-esquerda {
+  .home-biblioteca-lista-cards::-webkit-scrollbar {
+    display: none; /* Oculta barra de rolagem no Chrome/Edge/Safari */
+  }
+
+  .home-biblioteca-seta-direita,
+  .home-biblioteca-seta-esquerda {
     font-size: 23px;
     opacity: 0;
     border: none;
-    background-color: #00000000;
-    padding: 0 0px;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 8px 4px;
+    flex-shrink: 0;
+    color: #111;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease;
-    &:hover{transform: scale(1.15);}
-    transition: opacity 0.25s ease, background-color 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.25s ease, transform 0.2s ease;
   }
 
-.home-biblioteca-lista-cards:hover .home-biblioteca-seta-direita, .home-biblioteca-lista-cards:hover .home-biblioteca-seta-esquerda {
+  .home-biblioteca-seta-direita:hover,
+  .home-biblioteca-seta-esquerda:hover {
+    transform: scale(1.2);
+  }
+
+  .home-biblioteca-carrossel-wrapper:hover .home-biblioteca-seta-direita,
+  .home-biblioteca-carrossel-wrapper:hover .home-biblioteca-seta-esquerda {
     opacity: 1;
   } 
-  
   
   .home-biblioteca-linha-divisoria {
     width: 1px;
     height: 205px;
+    align-self: center;
+    flex-shrink: 0;
     background-color: #888;
     box-shadow: 1px 0 3px rgba(0, 0, 0, 0.15);
   }
@@ -279,6 +319,7 @@ body{
   /* CARDS DOS LIVROS */
   .home-biblioteca-card {
     width: 196px;
+    flex-shrink: 0;
     background-color: #ececec;
     border-radius: 12px;
     border: 1px solid #ccc;
