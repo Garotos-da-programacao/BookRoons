@@ -50,7 +50,7 @@
             <img src="https://editorapaulus.vtexassets.com/arquivos/ids/158669-800-auto?v=637908989318470000&width=800&height=auto&aspect=true" alt="Capa O Pequeno Príncipe" class="home-biblioteca-capa-destaque">
 
             <div class="home-biblioteca-descricao-destaque">
-              <h3>Pequeno Príncipe</h3>
+              <h3 id="titulo-destaques">Pequeno Príncipe</h3>
               <p>
                 O Pequeno Príncipe, escrito e ilustrado por Antoine
                 de Saint-Exupéry e publicado em 1943,
@@ -69,7 +69,8 @@
       <section id="home-biblioteca-melhores-avaliados" class="home-biblioteca-vitrine">
         <h2 class="home-biblioteca-titulo-vitrine">Melhores avaliados</h2>
 
-        <div class="home-biblioteca-lista-cards">
+        <div class="home-biblioteca-lista-cards" id="home-biblioteca-lista-melhores">
+          <button type="button" class="home-biblioteca-seta-esquerda" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', -1)" aria-label="Rolar para esquerda">&#10094;</button>
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
                  <h3 class="home-biblioteca-titulo-livro">O Pequeno Príncipe</h3>
@@ -127,14 +128,20 @@
               <p class="home-biblioteca-resumo">Bentinho narra sua história de amor com Capitu e revela suas dúvidas sobre uma possível traição, deixando o leitor questionar a verdade.</p>
             </div>
           </article>
+
+          <button type="button" class="home-biblioteca-seta-direita" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', 1)" aria-label="Rolar para direita">&#10095;</button>
+
         </div>
       </section>
 
       <!-- SEÇÃO AVENTURA -->
-      <section id="home-biblioteca-aventura" class="home-biblioteca-vitrine">
+      <section id="home-biblioteca-genero" class="home-biblioteca-vitrine">
         <h2 class="home-biblioteca-titulo-vitrine">Aventura</h2>
 
-        <div class="home-biblioteca-lista-cards">
+        <div class="home-biblioteca-lista-cards" id="home-biblioteca-lista-melhores">
+          <button type="button" class="home-biblioteca-seta-esquerda" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', -1)" aria-label="Rolar para esquerda">&#10094;</button>
+       
+
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
                 <h3 class="home-biblioteca-titulo-livro">A Ilha do Tesouro</h3>
@@ -144,7 +151,7 @@
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">O jovem Jim Hawkins encontra um mapa de um tesouro escondido e embarca em uma perigosa viagem pelo mar, enfrentando piratas e desafios.</p>
+              <p class="home-biblioteca-resumo">O jovem Jim Hawkins encontra um mapa de um tesouro escondido e embarca em uma perigosa viagem pelo mar...</p>
             </div>
           </article>
 
@@ -192,14 +199,18 @@
               <p class="home-biblioteca-resumo">Bilbo Bolseiro é convidado para uma jornada com anões para recuperar um tesouro protegido por um dragão chamado Smaug.</p>
             </div>
           </article>
+
+            <button type="button" class="home-biblioteca-seta-direita" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', 1)" aria-label="Rolar para direita">&#10095;</button>
+
         </div>
       </section>
 
       <!-- SEÇÃO Romance -->
-      <section id="home-biblioteca-aventura" class="home-biblioteca-vitrine">
+      <section id="home-biblioteca-genero" class="home-biblioteca-vitrine">
         <h2 class="home-biblioteca-titulo-vitrine">Romance</h2>
 
         <div class="home-biblioteca-lista-cards">
+          <button type="button" class="home-biblioteca-seta-esquerda" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', -1)" aria-label="Rolar para esquerda">&#10094;</button>
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
                 <h3 class="home-biblioteca-titulo-livro">Orgulho e Preconceito</h3>
@@ -209,7 +220,7 @@
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Elizabeth Bennet conhece o misterioso Sr. Darcy e, entre desentendimentos e descobertas, os dois desenvolvem sentimentos um pelo outro.</p>
+              <p class="home-biblioteca-resumo">Elizabeth Bennet conhece o misterioso Sr. Darcy e, entre desentendimentos e descobertas, os dois desenvolvem sentimentos...</p>
             </div>
           </article>
 
@@ -224,7 +235,7 @@
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Louisa começa a trabalhar como cuidadora de Will, um homem que ficou tetraplégico. Com o tempo, os dois desenvolvem uma relação especial.</p>
+              <p class="home-biblioteca-resumo">Louisa começa a trabalhar como cuidadora de Will, um homem que ficou tetraplégico. Com o tempo, os dois...</p>
             </div>
           </article>
 
@@ -257,24 +268,28 @@
               <p class="home-biblioteca-resumo">Jane é uma jovem que enfrenta dificuldades desde a infância e acaba se apaixonando por seu patrão, descobrindo segredos que mudarão sua vida.</p>
             </div>
           </article>
+
+              <button type="button" class="home-biblioteca-seta-direita" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', 1)" aria-label="Rolar para direita">&#10095;</button>
+
         </div>
       </section>
 
       <!-- SEÇÃO ficção -->
-      <section id="home-biblioteca-aventura" class="home-biblioteca-vitrine">
+      <section id="home-biblioteca-genero" class="home-biblioteca-vitrine">
         <h2 class="home-biblioteca-titulo-vitrine">ficção</h2>
 
         <div class="home-biblioteca-lista-cards">
+          <button type="button" class="home-biblioteca-seta-esquerda" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', -1)" aria-label="Rolar para esquerda">&#10094;</button>
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
-                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
-                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+                <h3 class="home-biblioteca-titulo-livro">Percy Jackson e o Ladrão de Raios</h3>
+                <img src="https://m.media-amazon.com/images/I/81mfMi0ni+L._UF1000,1000_QL80_.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
             <div class="home-biblioteca-card-info">
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+              <p class="home-biblioteca-resumo">Percy descobre que é filho de um deus grego e acaba envolvido em uma aventura pelo mundo da mitologia...</p>
             </div>
           </article>
 
@@ -282,14 +297,14 @@
 
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
-                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
-                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+                <h3 class="home-biblioteca-titulo-livro">Alice no País das Maravilhas</h3>
+                <img src="https://darkside.vtexassets.com/arquivos/ids/198443/239-alice-classic-edition.png?v=638742941929700000" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
             <div class="home-biblioteca-card-info">
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+              <p class="home-biblioteca-resumo">Alice cai em uma toca de coelho e chega a um mundo fantástico, onde encontra personagens curiosos, situações inesperadas...</p>
             </div>
           </article>
 
@@ -297,14 +312,14 @@
 
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
-                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
-                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+                <h3 class="home-biblioteca-titulo-livro">A Bússola de Ouro</h3>
+                <img src="https://livrarialoyola.fbitsstatic.net/img/p/a-bussola-de-ouro-216425/411169.jpg?h=800&qs=ignore&v=no-change&w=800&utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
             <div class="home-biblioteca-card-info">
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+              <p class="home-biblioteca-resumo">Lyra vive em um mundo onde as pessoas possuem companheiros animais misteriosos. Ao descobrir um segredo perigoso, ela...</p>
             </div>
           </article>
 
@@ -312,34 +327,39 @@
 
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
-                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
-                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+                <h3 class="home-biblioteca-titulo-livro">A Máquina do Tempo</h3>
+                <img src="https://images.tcdn.com.br/img/img_prod/850317/maquina_do_tempo_a_via_leitura_4155_1_2fe9ea0c5ecdd33e592056641692291f.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
             <div class="home-biblioteca-card-info">
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+              <p class="home-biblioteca-resumo">Um cientista constrói uma máquina capaz de viajar pelo tempo e acaba chegando a um futuro distante. Lá...</p>
             </div>
           </article>
+
+          <button type="button" class="home-biblioteca-seta-direita" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', 1)" aria-label="Rolar para direita">&#10095;</button>
+
         </div>
       </section>
 
+
       <!-- SEÇÃO Suspense -->
-      <section id="home-biblioteca-aventura" class="home-biblioteca-vitrine">
+      <section id="home-biblioteca-genero" class="home-biblioteca-vitrine">
         <h2 class="home-biblioteca-titulo-vitrine">Suspense</h2>
 
         <div class="home-biblioteca-lista-cards">
+          <button type="button" class="home-biblioteca-seta-esquerda" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', -1)" aria-label="Rolar para esquerda">&#10094;</button>
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
-                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
-                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+                <h3 class="home-biblioteca-titulo-livro">Assassinato no Expresso do Oriente</h3>
+                <img src="https://down-br.img.susercontent.com/file/br-11134207-81z1k-mh7u5o4gq6mf09?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
             <div class="home-biblioteca-card-info">
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+              <p class="home-biblioteca-resumo">Durante uma viagem de trem, um passageiro é encontrado morto. O famoso detetive Hercule Poirot precisa investigar os passageiros...</p>
             </div>
           </article>
 
@@ -347,14 +367,14 @@
 
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
-                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
-                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+                <h3 class="home-biblioteca-titulo-livro">Manual de Assassinato para Boas Garotas</h3>
+                <img src="https://livrariascuritiba.vteximg.com.br/arquivos/ids/2026049-1000-1000/LV486173.jpg?v=638749585636170000&utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
             <div class="home-biblioteca-card-info">
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+              <p class="home-biblioteca-resumo">Uma estudante decide investigar um crime antigo que aconteceu em sua cidade. Conforme reúne pistas e informações, começa a descobrir que...</p>
             </div>
           </article>
 
@@ -362,14 +382,14 @@
 
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
-                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
-                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+                <h3 class="home-biblioteca-titulo-livro">O Cão dos Baskerville</h3>
+                <img src="https://images.tcdn.com.br/img/img_prod/1170935/o_cao_dos_baskerville_ed_bolso_luxo_28273_1_cc73ef931f6afc56b9731f50715f087f.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
             <div class="home-biblioteca-card-info">
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+              <p class="home-biblioteca-resumo">Sherlock Holmes investiga uma misteriosa lenda envolvendo uma família e uma criatura assustadora que supostamente assombra uma propriedade...</p>
             </div>
           </article>
 
@@ -377,16 +397,19 @@
 
           <article class="home-biblioteca-card">
             <div class="home-biblioteca-capa-wrapper">
-                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
-                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+                <h3 class="home-biblioteca-titulo-livro">Um de Nós Está Mentindo</h3>
+                <img src="https://livrariascuritiba.vteximg.com.br/arquivos/ids/955065-1000-1000/LV425075.jpg?v=638762572996570000&utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
             <div class="home-biblioteca-card-info">
               <div class="home-biblioteca-estrelas">
                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
               </div>
-              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+              <p class="home-biblioteca-resumo">Cinco estudantes ficam juntos em uma sala de detenção, mas apenas quatro saem de lá. Os acontecimentos levam a uma investigação...</p>
             </div>
           </article>
+
+              <button type="button" class="home-biblioteca-seta-direita" onclick="homeBibliotecaRolarVitrine('home-biblioteca-lista-melhores', 1)" aria-label="Rolar para direita">&#10095;</button>
+
         </div>
       </section>
 
@@ -412,6 +435,8 @@
       <img src="../imagens/icone_site.png" alt="Logo BookRooms" class="home-biblioteca-logo-rodape">
     </div>
   </footer>
+
+  <script src="../script.js"></script>
 
 </body>
 </html>
