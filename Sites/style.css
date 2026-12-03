@@ -227,96 +227,249 @@ button.mainSuportButton {
 /*----------------------------------------------------*/
 
 /*-------------tela-Login-------------*/
-
-#login-titulo {
-     text-align: center;
-     background-color: #878787;
-     font-family: 'Times New Roman', Times, serif;
-     font-size:40px;
-     padding: 25px;
-     color: #000000;
-     box-shadow: 3px 2px 10px;       
+.login-pagina,
+.login-pagina * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-#login-subtitulo {
-     text-align: center;
-     margin-top: 20px;
-     font-family: 'Times New Roman', Times, serif;
-     font-size: 25px;
-     color: #030303;
-}
-.label-login {
-    display: block;
-    text-align:left ;
-    width: 55%; 
-    margin: 20px auto; 
-    margin-top: 1px;
+body.login-pagina {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.input-login {
-    display: block;
-    width: 100%; 
-    box-sizing: border-box; 
-    font-style: italic;
-    padding: 10px;
-    margin-top: 15px; 
-    font-size: 15px;
-    color: rgb(0, 0, 0);
-    border: 1px solid black;
-    border-radius: 30px;
-}
-
-#login-botao {
-    display: block;
-    width: 20%;
-    padding: 10px;
-    margin: 20px auto;
-    margin-top: 20px;
-    font-size: 16px;
-    background-color: #4CAF50;
-    color: rgb(255, 255, 255);
-    border:  1px solid black;
-    border-radius: 20px;
-    cursor: pointer;
-}
-#login-google {
-    display: block;
-    width: 20%;
-    padding: 10px;
-    margin: 20px auto;
-    margin-top: 20px;
-    font-size: 16px;
-    background-color: #4285F4;
-    color: white;
-    border: 1px solid black;
-    border-radius: 20px;
-    cursor: pointer;
-}
-#esqueci-senha {
-  display: inline-block; 
-  vertical-align: middle; 
-  padding: 10px 20px;
-  margin-top: 8px;
-  font-size: 16px;
-  color: rgb(0, 0, 0);
-  border: 1px solid black;
-  border-radius: 20px;
-  cursor: pointer;
-}
-.aluno-professor {
-  display: flex;   
+/* Cabeçalho verde com radial-gradient acima da sombra */
+.login-cabecalho {
+  position: relative;
+  z-index: 2;
+  background: radial-gradient(ellipse at center, #70a367 0%, #2d4f28 100%);
+  height: 96px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: row;
-  width: 85%; 
-  border: none;
-  text-align: left;        
-  margin-left: 80px ;       
-  gap: 15px;
+  border-bottom: 1px solid #486c41;
+  flex-shrink: 0;
 }
-#separar-ou {
-    text-align: center;
-    font-size: 20px;
-    margin-top: 20px;
+
+.login-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #111111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.02em;
+}
+
+.login-marca i {
+  font-size: 2.1rem;
+}
+
+/* Layout em 2 colunas até o fim da tela */
+.login-grade {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 96px);
+}
+
+/* Coluna esquerda: formulário */
+.login-coluna-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  background-color: #ffffff;
+}
+
+.login-caixa-formulario {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-titulo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.3rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  margin-bottom: 24px;
+}
+
+.login-formulario {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Seletor Aluno / Professor com :checked */
+.login-seletor-perfil {
+  display: inline-flex;
+  border: 1px solid #333333;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+}
+
+.login-seletor-perfil input[type="radio"] {
+  display: none;
+}
+
+.login-opcao-perfil {
+  background-color: #ffffff;
+  color: #111111;
+  padding: 9px 22px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s, font-weight 0.2s;
+}
+
+.login-opcao-perfil + .login-opcao-perfil {
+  border-left: 1px solid #333333;
+}
+
+.login-seletor-perfil input[type="radio"]:checked + .login-opcao-perfil {
+  background-color: #77ad63;
+  font-weight: 600;
+}
+
+/* Campos arredondados */
+.login-campo {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #222222;
+  border-radius: 999px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.14);
+}
+
+.login-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: #111111;
+}
+
+.login-input::placeholder {
+  color: #6f6f6f;
+}
+
+/* Esqueci minha senha */
+.login-recuperar-senha {
+  width: 100%;
+  text-align: center;
+  margin-top: -6px;
+  margin-bottom: 18px;
+}
+
+.login-link-recuperar {
+  color: #1c5fa8;
+  font-size: 0.88rem;
+  text-decoration: underline;
+}
+
+/* Botão Efetuar Login */
+.login-botao-entrar {
+  background-color: #77ad63;
+  color: #111111;
+  border: 1px solid #222222;
+  border-radius: 999px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16);
+  transition: background-color 0.2s;
+}
+
+.login-botao-entrar:hover {
+  background-color: #669c52;
+}
+
+/* OU */
+.login-separador-ou {
+  margin: 12px 0;
+  font-size: 0.95rem;
+  color: #111111;
+}
+
+/* Botão Continuar com Google */
+.login-botao-google {
+  width: 100%;
+  height: 44px;
+  background-color: #cfd8e3;
+  color: #111111;
+  border: 1px solid #222222;
+  border-radius: 999px;
+  padding: 0 20px;
+  font-size: 0.98rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16);
+  transition: background-color 0.2s;
+}
+
+.login-botao-google:hover {
+  background-color: #c1ccd9;
+}
+
+.login-icone-google {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Coluna direita: sombra projetada para a esquerda sobre o fundo branco */
+.login-coluna-imagem {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background-color: #2b2118;
+  box-shadow: -12px 0 28px rgba(0, 0, 0, 0.35);
+}
+
+.login-estante-imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsivo */
+@media (max-width: 820px) {
+  .login-grade {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .login-coluna-imagem {
+    display: none;
+  }
+
+  .login-coluna-formulario {
+    min-height: calc(100vh - 96px);
+  }
 }
 /*---------------------------------------*/
