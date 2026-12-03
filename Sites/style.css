@@ -1581,443 +1581,461 @@ button.mainSuportButton {
 ========================================= */
 
 .body-perfil {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .body-perfil * {
-    box-sizing: border-box;
-  }
-  
-  /* Cabeçalho */
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.body-perfil * {
+  box-sizing: border-box;
+}
+
+/* Cabeçalho com mancha/curva decorativa à esquerda */
+.header-perfil {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #70a367 0%, #2d4f28 100%);
+  min-height: 115px;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #222222;
+  gap: 20px;
+}
+
+.header-perfil::before {
+  content: "";
+  position: absolute;
+  top: -75px;
+  left: -40px;
+  width: 560px;
+  height: 260px;
+  background-color: #93be8c;
+  border-radius: 50% 45% 65% 35% / 45% 55% 45% 55%;
+  opacity: 0.72;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.header-perfil > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Usuário à esquerda */
+.usuario-header-perfil {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 280px;
+}
+
+.avatar-usuario-perfil {
+  background-color: #111111;
+  color: #6b9963;
+  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dados-usuario-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nome-usuario-perfil {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: #111111;
+}
+
+.email-usuario-perfil {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #222222;
+}
+
+/* Logo central */
+.logo-perfil {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #111111;
+}
+
+.icone-logo-perfil {
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.titulo-logo-perfil {
+  margin: 0;
+  font-family: 'Courier New', Courier, serif;
+  font-size: 3rem;
+  font-weight: normal;
+  line-height: 1;
+}
+
+/* Ações e busca à direita */
+.direita-header-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  width: 280px;
+}
+
+.acoes-header-perfil {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.btn-icone-perfil {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #111111;
+  cursor: pointer;
+  filter: grayscale(100%) brightness(0);
+}
+
+.btn-ajuda-perfil {
+  border: 2px solid #111111;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.busca-header-perfil {
+  width: 220px;
+  display: flex;
+  align-items: center;
+  background-color: #f4f4f4;
+  border-radius: 10px;
+  padding: 5px 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.icone-busca-perfil {
+  font-size: 0.9rem;
+  margin-right: 8px;
+  filter: grayscale(100%);
+}
+
+.input-busca-perfil {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+/* Conteúdo Principal */
+.main-perfil {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo-secao-perfil {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 300;
+  color: #111111;
+  border-bottom: 1.5px solid #222222;
+  padding-bottom: 4px;
+  display: inline-block;
+  min-width: 220px;
+}
+
+/* Seção 1: Livros Pendentes */
+.secao-pendentes-perfil {
+  background-color: #ffffff;
+  padding: 25px 45px 40px 45px;
+  border-bottom: 2px solid #555555;
+}
+
+.topo-pendentes-perfil {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.btn-menu-perfil {
+  background: none;
+  border: none;
+  font-size: 2.2rem;
+  color: #111111;
+  cursor: pointer;
+}
+
+.lista-pendentes-perfil {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+.divisor-vertical-perfil {
+  width: 1px;
+  background-color: #888888;
+  margin: 15px 0;
+}
+
+.card-pendente-perfil {
+  background-color: #dcdcdc;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  width: 420px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.faixa-atrasado-perfil {
+  background-color: #d95c5c;
+  color: #ffffff;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  letter-spacing: 1px;
+}
+
+.corpo-pendente-perfil {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.capa-pendente-perfil {
+  width: 115px;
+  height: 155px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  background-color: #1d2b44;
+}
+
+.info-pendente-perfil {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.label-devolucao-perfil {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #111111;
+}
+
+.data-devolucao-perfil {
+  background-color: #a6a6a6;
+  color: #111111;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 8px 24px;
+  border-radius: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.botoes-pendente-perfil {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn-verde-perfil {
+  background-color: #74a86b;
+  color: #111111;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 8px 22px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-verde-perfil:hover {
+  background-color: #63945b;
+}
+
+/* Seção 2: Favoritos e Histórico */
+.secao-acervo-perfil {
+  background: radial-gradient(ellipse at center, #b8dbb3 0%, #6a9164 100%);
+  padding: 35px 45px 55px 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+  flex: 1;
+}
+
+.bloco-lista-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.grid-cards-perfil {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 35px;
+}
+
+.card-livro-perfil {
+  background-color: #f0f0f0;
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.capa-card-perfil {
+  width: 130px;
+  height: 175px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  background-color: #1d2b44;
+}
+
+.titulo-card-perfil {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 0.92rem;
+  color: #222222;
+  line-height: 1.3;
+}
+
+/* Rodapé */
+.footer-perfil {
+  background: radial-gradient(ellipse at center, #70a367 0%, #2d4f28 100%);
+  padding: 20px 40px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 60px;
+  color: #ffffff;
+}
+
+.links-footer-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.link-footer-perfil {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.link-footer-perfil:hover {
+  text-decoration: underline;
+}
+
+.contato-footer-perfil {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.texto-footer-perfil {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.logo-footer-perfil {
+  height: 85px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Responsividade */
+@media (max-width: 1050px) {
   .header-perfil {
-    background: radial-gradient(ellipse at center, #70a367 0%, #2d4f28 100%);
-    min-height: 115px;
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #222222;
-    gap: 20px;
-  }
-  
-  /* Usuário à esquerda */
-  .usuario-header-perfil {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 280px;
-  }
-  
-  .avatar-usuario-perfil {
-    background-color: #111111;
-    color: #6b9963;
-    border-radius: 50%;
-    width: 68px;
-    height: 68px;
-    font-size: 2.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  
-  .dados-usuario-perfil {
-    display: flex;
     flex-direction: column;
-    gap: 3px;
+    text-align: center;
   }
-  
-  .nome-usuario-perfil {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: bold;
-    color: #111111;
-  }
-  
-  .email-usuario-perfil {
-    margin: 0;
-    font-size: 0.88rem;
-    color: #222222;
-  }
-  
-  /* Logo central */
-  .logo-perfil {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: #111111;
-  }
-  
-  .icone-logo-perfil {
-    height: 58px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-  }
-  
-  .titulo-logo-perfil {
-    margin: 0;
-    font-family: 'Courier New', Courier, serif;
-    font-size: 3rem;
-    font-weight: normal;
-    line-height: 1;
-  }
-  
-  /* Ações e busca à direita */
+
+  .usuario-header-perfil,
   .direita-header-perfil {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-    width: 280px;
-  }
-  
-  .acoes-header-perfil {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
-  
-  .btn-icone-perfil {
-    background: none;
-    border: none;
-    font-size: 1.6rem;
-    color: #111111;
-    cursor: pointer;
-    filter: grayscale(100%) brightness(0);
-  }
-  
-  .btn-ajuda-perfil {
-    border: 2px solid #111111;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    display: flex;
+    width: auto;
     align-items: center;
     justify-content: center;
   }
-  
-  .busca-header-perfil {
-    width: 220px;
-    display: flex;
-    align-items: center;
-    background-color: #f4f4f4;
-    border-radius: 10px;
-    padding: 5px 12px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  }
-  
-  .icone-busca-perfil {
-    font-size: 0.9rem;
-    margin-right: 8px;
-    filter: grayscale(100%);
-  }
-  
-  .input-busca-perfil {
-    width: 100%;
-    border: none;
-    background: transparent;
-    font-size: 0.95rem;
-    outline: none;
-  }
-  
-  /* Conteúdo Principal */
-  .main-perfil {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .titulo-secao-perfil {
-    margin: 0;
-    font-size: 2rem;
-    font-weight: 300;
-    color: #111111;
-    border-bottom: 1.5px solid #222222;
-    padding-bottom: 4px;
-    display: inline-block;
-    min-width: 220px;
-  }
-  
-  /* Seção 1: Livros Pendentes */
-  .secao-pendentes-perfil {
-    background-color: #ffffff;
-    padding: 25px 45px 40px 45px;
-    border-bottom: 2px solid #555555;
-  }
-  
-  .topo-pendentes-perfil {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-  }
-  
-  .btn-menu-perfil {
-    background: none;
-    border: none;
-    font-size: 2.2rem;
-    color: #111111;
-    cursor: pointer;
-  }
-  
-  .lista-pendentes-perfil {
-    display: flex;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 35px;
-    flex-wrap: wrap;
-  }
-  
-  .divisor-vertical-perfil {
-    width: 1px;
-    background-color: #888888;
-    margin: 15px 0;
-  }
-  
-  .card-pendente-perfil {
-    background-color: #dcdcdc;
-    border-radius: 10px;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-    width: 420px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .faixa-atrasado-perfil {
-    background-color: #d95c5c;
-    color: #ffffff;
-    text-align: center;
-    font-size: 1.05rem;
-    font-weight: 500;
-    padding: 6px 10px;
-    letter-spacing: 1px;
-  }
-  
-  .corpo-pendente-perfil {
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex: 1;
-  }
-  
-  .capa-pendente-perfil {
-    width: 115px;
-    height: 155px;
-    object-fit: cover;
-    border-radius: 6px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-    background-color: #1d2b44;
-  }
-  
-  .info-pendente-perfil {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
-  
-  .label-devolucao-perfil {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: bold;
-    color: #111111;
-  }
-  
-  .data-devolucao-perfil {
-    background-color: #a6a6a6;
-    color: #111111;
-    font-size: 1.1rem;
-    font-weight: 500;
-    letter-spacing: 1px;
-    padding: 8px 24px;
-    border-radius: 14px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
-  }
-  
-  .botoes-pendente-perfil {
-    display: flex;
-    gap: 12px;
-    margin-top: 4px;
-  }
-  
-  .btn-verde-perfil {
-    background-color: #74a86b;
-    color: #111111;
-    text-decoration: none;
-    font-size: 1rem;
-    font-weight: 500;
-    padding: 8px 22px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  }
-  
-  .btn-verde-perfil:hover {
-    background-color: #63945b;
-  }
-  
-  /* Seção 2: Favoritos e Histórico */
-  .secao-acervo-perfil {
-    background: radial-gradient(ellipse at center, #b8dbb3 0%, #6a9164 100%);
-    padding: 35px 45px 55px 45px;
-    display: flex;
-    flex-direction: column;
-    gap: 45px;
-    flex: 1;
-  }
-  
-  .bloco-lista-perfil {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-  
+
   .grid-cards-perfil {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .divisor-vertical-perfil {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .secao-pendentes-perfil,
+  .secao-acervo-perfil {
+    padding: 25px 20px;
+  }
+
+  .card-pendente-perfil {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 35px;
   }
-  
-  .card-livro-perfil {
-    background-color: #f0f0f0;
-    border-radius: 12px;
-    padding: 18px 16px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
-    display: flex;
+
+  .corpo-pendente-perfil {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 14px;
   }
-  
-  .capa-card-perfil {
-    width: 130px;
-    height: 175px;
-    object-fit: cover;
-    border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    background-color: #1d2b44;
+
+  .grid-cards-perfil {
+    grid-template-columns: 1fr;
   }
-  
-  .titulo-card-perfil {
-    margin: 0;
-    font-family: Georgia, serif;
-    font-size: 0.92rem;
-    color: #222222;
-    line-height: 1.3;
-  }
-  
-  /* Rodapé */
+
   .footer-perfil {
-    background: radial-gradient(ellipse at center, #70a367 0%, #2d4f28 100%);
-    padding: 20px 40px;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 60px;
-    color: #ffffff;
-  }
-  
-  .links-footer-perfil {
-    display: flex;
     flex-direction: column;
-    gap: 10px;
+    text-align: center;
+    gap: 20px;
   }
-  
-  .link-footer-perfil {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 1rem;
-  }
-  
-  .link-footer-perfil:hover {
-    text-decoration: underline;
-  }
-  
+
   .contato-footer-perfil {
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    text-align: center;
   }
-  
-  .texto-footer-perfil {
-    margin: 0;
-    font-size: 0.95rem;
-  }
-  
-  .logo-footer-perfil {
-    height: 85px;
-    width: auto;
-    object-fit: contain;
-  }
-  
-  /* Responsividade */
-  @media (max-width: 1050px) {
-    .header-perfil {
-      flex-direction: column;
-      text-align: center;
-    }
-  
-    .usuario-header-perfil,
-    .direita-header-perfil {
-      width: auto;
-      align-items: center;
-      justify-content: center;
-    }
-  
-    .grid-cards-perfil {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  
-    .divisor-vertical-perfil {
-      display: none;
-    }
-  }
-  
-  @media (max-width: 650px) {
-    .secao-pendentes-perfil,
-    .secao-acervo-perfil {
-      padding: 25px 20px;
-    }
-  
-    .card-pendente-perfil {
-      width: 100%;
-    }
-  
-    .corpo-pendente-perfil {
-      flex-direction: column;
-    }
-  
-    .grid-cards-perfil {
-      grid-template-columns: 1fr;
-    }
-  
-    .footer-perfil {
-      flex-direction: column;
-      text-align: center;
-      gap: 20px;
-    }
-  
-    .contato-footer-perfil {
-      text-align: center;
-    }
-  }
-  /* =========================================
-   ESTILOS DA ABA PERFIL
-    ========================================= */
+}
