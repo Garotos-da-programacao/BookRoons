@@ -1,79 +1,417 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRooms</title>
-
-    <link rel="shortcut icon" href="../Bookroom.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRooms</title>
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-        
-     <header class="cabeçalho">
 
-        <input type="label" placeholder="Pesquisar..." class="input-pesquisa">
-       
-        <h1 class="titulo">
-            <img src="../Bookroom.ico" alt="logo" class="logo" whidth="100" height="100">
-            BookRooms
-        </h1>
+  <!-- CABEÇALHO -->
+  <header id="home-biblioteca-cabecalho" class="home-biblioteca-topo">
+    <div class="home-biblioteca-caixa-pesquisa">
+      <img src="..//imagens/lupa_icone.png" alt="Pesquisar" class="home-biblioteca-icone-lupa">
+      <input type="text" placeholder="Pesquisar...">
+    </div>
 
-        <nav class="menu">
-            <ul id="menu-home">
-                <li><a href="suporte.html"><img src="../imagens/ajuda_icon.png" alt="Suporte" width="40" height="40"></a></li>
-                <li><button><img src="../imagens/nitification_icon.png" alt="Notificações" width="50" height="50"></button></li>
-                <li><button><img src="../imagens/perfil_icon.png" alt="Login" width="50" height="50"></button></li>
-            </ul>
-        </nav>
-    </header>
+    <div class="home-biblioteca-marca">
+      <img src="../imagens/icone_site.png" alt="Logo BookRooms" class="home-biblioteca-logo-topo">
+      <h1>BookRooms</h1>
+    </div>
 
-    
+    <div class="home-biblioteca-acoes-topo">
+      <a href="#"><img src="../imagens/ajuda_icon.png" alt="Ajuda" class="home-biblioteca-icone-acao"></a>
+      <a href="#"><img src="../imagens/nitification_icon.png" alt="Notificações" class="home-biblioteca-icone-acao"></a>
+      <a href="#"><img src="../imagens/user_icon.webp" alt="Perfil" class="home-biblioteca-icone-perfil"></a>
+    </div>
+  </header>
 
-    <main id="biblioteca">
-      <h2 class="destaque">Destaque</h2>
-        <section class="destaque">
-            <img src="../imagens/livro.png" alt="">
+  <!-- ÁREA CENTRAL -->
+  <div class="home-biblioteca-area-geral">
+    <!-- Botão de menu na lateral esquerda -->
+    <aside class="home-biblioteca-menu-lateral">
+      <button class="home-biblioteca-botao-menu">
+        <img src="../imagens/menu_icon.png" alt="Menu">
+      </button>
+    </aside>
 
-            <article>
-                <h3 style="margin-left: 25px;">Livro destaque</h3>
-                <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime incidunt, inventore
-                    soluta voluptatibus porro dolorem et placeat corporis ab ipsa, cupiditate voluptas
-                    ad dolor accusantium, illum fugiat harum doloremque molestias.
-                </p>
-            </article>
-        </section>
+    <!-- Coluna principal -->
+    <main id="home-biblioteca-principal" class="home-biblioteca-container-principal">
 
-        <section id="cards">
+      <!-- SEÇÃO DESTAQUE -->
+      <section id="home-biblioteca-destaque" class="home-biblioteca-secao-destaque">
+        <h2>Destaque</h2>
 
-            <div class="livro">
-                <img src="../imagens/livro.png" alt="" width="100px" height="100px" class="livro">
-                <h4 class="livro">Titulo</h4>
-                <label class="livro">esta é a descrição do livro</label>
+        <div class="home-biblioteca-conteudo-destaque">
+          <span class="home-biblioteca-seta">&#10094;</span>
+
+          <div class="home-biblioteca-livro-destaque">
+            <img src="https://editorapaulus.vtexassets.com/arquivos/ids/158669-800-auto?v=637908989318470000&width=800&height=auto&aspect=true" alt="Capa O Pequeno Príncipe" class="home-biblioteca-capa-destaque">
+
+            <div class="home-biblioteca-descricao-destaque">
+              <h3>Pequeno Príncipe</h3>
+              <p>
+                O Pequeno Príncipe, escrito e ilustrado por Antoine
+                de Saint-Exupéry e publicado em 1943,
+                acompanha um piloto que cai com seu avião no
+                deserto do Saara e conhece um menino vindo do
+                asteroide B-612.
+              </p>
             </div>
+          </div>
 
-            <div class="livro">
-                <img src="../imagens/livro.png" alt="" width="100px" height="100px" class="livro">
-                <h4 class="livro">Titulo</h4>
-                <label class="livro">esta é a descrição do livro</label>
+          <span class="home-biblioteca-seta">&#10095;</span>
+        </div>
+      </section>
+
+      <!-- SEÇÃO MELHORES AVALIADOS -->
+      <section id="home-biblioteca-melhores-avaliados" class="home-biblioteca-vitrine">
+        <h2 class="home-biblioteca-titulo-vitrine">Melhores avaliados</h2>
+
+        <div class="home-biblioteca-lista-cards">
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                 <h3 class="home-biblioteca-titulo-livro">O Pequeno Príncipe</h3>
+                 <img src="https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+             </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Um pequeno príncipe viaja por diferentes planetas e conhece personagens que o fazem refletir sobre amizade, amor e a vida....</p>
             </div>
+          </article>
 
-            <div class="livro">
-                <img src="../imagens/livro.png" alt="" width="100px" height="100px" class="livro">
-                <h4 class="livro">Titulo</h4>
-                <label class="livro">esta é a descrição do livro</label>
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">Harry Potter e a Pedra Filosofal</h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
             </div>
-
-            <div class="livro">
-                <img src="../imagens/livro.png" alt="" width="100px" height="100px" class="livro">
-                <h4 class="livro">Titulo</h4>
-                <label class="livro">esta é a descrição do livro</label>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Harry descobre que é um bruxo e começa a estudar em Hogwarts, onde vive aventuras e descobre segredos sobre seu passado.</p>
             </div>
+          </article>
 
-            
-        </section>
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">1984 </h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Em uma sociedade controlada por um governo autoritário, Winston Smith começa a questionar o sistema e lutar por sua liberdade.</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">Dom Casmurro</h3>
+                <img src="https://images.openai.com/static-rsc-4/eEZDKfoiqYsCGHHnbW2jZYjLfuXpZkWLyL8KhgyHz4l7F6ll4kiX-LGEWODt30YhX_BK0uQckLlgcgMIs1pUPyi3-qLz1AUpp067LF9ynqHof7N1P6UIhESvO4_eAseY1oBlTrnxBMZeX6JF_IUHIWdgSosmYNWo7WdAJOfWP1gAiRNZ0FyNM1F74E7snwX5?purpose=fullsize" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Bentinho narra sua história de amor com Capitu e revela suas dúvidas sobre uma possível traição, deixando o leitor questionar a verdade.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEÇÃO AVENTURA -->
+      <section id="home-biblioteca-aventura" class="home-biblioteca-vitrine">
+        <h2 class="home-biblioteca-titulo-vitrine">Aventura</h2>
+
+        <div class="home-biblioteca-lista-cards">
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">A Ilha do Tesouro</h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780141321004-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">O jovem Jim Hawkins encontra um mapa de um tesouro escondido e embarca em uma perigosa viagem pelo mar, enfrentando piratas e desafios.</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">A Volta ao Mundo em 80 Dias </h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780141321035-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Phileas Fogg aposta que consegue dar a volta ao mundo em apenas 80 dias, enfrentando imprevistos e situações inesperadas.</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">Robinson Crusoé</h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780141439822-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Após um naufrágio, Robinson fica preso em uma ilha deserta e precisa encontrar maneiras de sobreviver sozinho.</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Hobbit</h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Bilbo Bolseiro é convidado para uma jornada com anões para recuperar um tesouro protegido por um dragão chamado Smaug.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEÇÃO Romance -->
+      <section id="home-biblioteca-aventura" class="home-biblioteca-vitrine">
+        <h2 class="home-biblioteca-titulo-vitrine">Romance</h2>
+
+        <div class="home-biblioteca-lista-cards">
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">Orgulho e Preconceito</h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Elizabeth Bennet conhece o misterioso Sr. Darcy e, entre desentendimentos e descobertas, os dois desenvolvem sentimentos um pelo outro.</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">Como Eu Era Antes de Você </h3>
+                <img src="https://images.openai.com/static-rsc-4/Hl3f5Nl0FhaBv85-CEL1WbuyUGpWlQ6cK4v2rsbCs9tXzQzUvVKtvlMWZ9ZzyZ94yRZZDeJ1Nxqb2_iVspr11ZhnVbomb1Ey66hWTh8mPWLDk1Qg9vJN_TiIcaqWXVwLqvDHCZOun2dSFeGtsoAQC4T_YbcjxZrwVc4yQiakrxg?purpose=inline" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Louisa começa a trabalhar como cuidadora de Will, um homem que ficou tetraplégico. Com o tempo, os dois desenvolvem uma relação especial.</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">A Culpa é das Estrelas</h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780142424179-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Hazel e Augustus se conhecem em um grupo de apoio e vivem uma intensa história de amor, amizade e descobertas.</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">Jane Eyre</h3>
+                <img src="https://covers.openlibrary.org/b/isbn/9780141441146-L.jpg?utm_source=chatgpt.com" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jane é uma jovem que enfrenta dificuldades desde a infância e acaba se apaixonando por seu patrão, descobrindo segredos que mudarão sua vida.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEÇÃO ficção -->
+      <section id="home-biblioteca-aventura" class="home-biblioteca-vitrine">
+        <h2 class="home-biblioteca-titulo-vitrine">ficção</h2>
+
+        <div class="home-biblioteca-lista-cards">
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEÇÃO Suspense -->
+      <section id="home-biblioteca-aventura" class="home-biblioteca-vitrine">
+        <h2 class="home-biblioteca-titulo-vitrine">Suspense</h2>
+
+        <div class="home-biblioteca-lista-cards">
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+            </div>
+          </article>
+
+          <div class="home-biblioteca-linha-divisoria"></div>
+
+          <article class="home-biblioteca-card">
+            <div class="home-biblioteca-capa-wrapper">
+                <h3 class="home-biblioteca-titulo-livro">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+                <img src="imagens/livro-1.jpg" alt="Capa do livro" class="home-biblioteca-capa-card">
+            </div>
+            <div class="home-biblioteca-card-info">
+              <div class="home-biblioteca-estrelas">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="home-biblioteca-estrela-cinza">&#9733;</span>
+              </div>
+              <p class="home-biblioteca-resumo">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
     </main>
+  </div>
+
+  
+
+  <!-- RODAPÉ -->
+  <footer id="home-biblioteca-rodape" class="home-biblioteca-rodape">
+    <div class="home-biblioteca-rodape-conteudo">
+      <div class="home-biblioteca-rodape-links">
+        <a href="https://github.com/Garotos-da-programacao/BookRoons">Git-hub</a>
+        <a href="#">Ajuda</a>
+      </div>
+
+      <div class="home-biblioteca-rodape-textos">
+        <p>E-mail: Book&amp;rooms@gmail.com</p>
+        <p>Telefone: +99 45 91234-1232</p>
+        <p>Todos os direitos reservados ao BookRooms</p>
+      </div>
+
+      <img src="../imagens/icone_site.png" alt="Logo BookRooms" class="home-biblioteca-logo-rodape">
+    </div>
+  </footer>
 
 </body>
 </html>
