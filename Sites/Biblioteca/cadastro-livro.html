@@ -1,13 +1,121 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRooms</title>
-    <link rel="shortcut icon" href="../Bookroom.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRoons - Cadastro de Livro</title>
+  <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css">
 </head>
-<body>
-    
+<body class="body-cadastro-livro">
+
+  <!-- Cabeçalho -->
+  <header class="header-cadastro-livro">
+    <div class="busca-header-cadastro-livro">
+      <span class="icone-busca-cadastro-livro">&#128269;</span>
+      <input type="text" class="input-busca-cadastro-livro" placeholder="pesquisar...">
+    </div>
+
+    <div class="logo-cadastro-livro">
+      <img class="icone-logo-cadastro-livro" src="../Bookroom.ico" alt="Logo BookRoons">
+      <h1 class="titulo-logo-cadastro-livro">BookRoons</h1>
+    </div>
+
+    <div class="acoes-header-cadastro-livro">
+      <button type="button" class="btn-icone-cadastro-livro btn-ajuda-cadastro-livro" title="Ajuda">?</button>
+      <button type="button" class="btn-icone-cadastro-livro" title="Notificações">&#128276;</button>
+      <button type="button" class="btn-perfil-cadastro-livro" title="Perfil">&#128100;</button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <div class="layout-cadastro-livro">
+
+    <!-- Barra Lateral Esquerda -->
+    <aside class="sidebar-cadastro-livro">
+      <button type="button" class="btn-menu-cadastro-livro" title="Menu">&#9776;</button>
+    </aside>
+
+    <!-- Área Central do Formulário -->
+    <main class="main-cadastro-livro">
+      <form class="form-cadastro-livro" action="#" method="POST">
+
+        <!-- Parte Superior: Capa + Campos -->
+        <div class="topo-form-cadastro-livro">
+
+          <!-- Upload da Capa do Livro -->
+          <label class="capa-upload-cadastro-livro" title="Clique para enviar a capa do livro">
+            <input type="file" class="input-arquivo-cadastro-livro" accept="image/*">
+            <svg class="icone-capa-cadastro-livro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path>
+              <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path>
+            </svg>
+          </label>
+
+          <!-- Campos à Direita -->
+          <div class="campos-direita-cadastro-livro">
+            <input type="text" class="input-nome-cadastro-livro" name="nome-livro" placeholder="Nome do livro" required>
+            <input type="text" class="input-autor-cadastro-livro" name="nome-autor" placeholder="Nome do autor" required>
+
+            <button type="button" class="btn-genero-cadastro-livro">
+              <span class="mais-genero-cadastro-livro">+</span> Gênero
+            </button>
+
+            <!-- Avaliação Interativa (com meias estrelas) + Botões de Ação -->
+            <div class="linha-acoes-cadastro-livro">
+              <div class="avaliacao-cadastro-livro">
+                <input type="radio" id="estrela50-cadastro-livro" name="nota" value="5.0" class="radio-estrela-cadastro-livro">
+                <label for="estrela50-cadastro-livro" class="estrela-label-cadastro-livro estrela-direita-cadastro-livro"></label>
+
+                <input type="radio" id="estrela45-cadastro-livro" name="nota" value="4.5" class="radio-estrela-cadastro-livro">
+                <label for="estrela45-cadastro-livro" class="estrela-label-cadastro-livro estrela-esquerda-cadastro-livro"></label>
+
+                <input type="radio" id="estrela40-cadastro-livro" name="nota" value="4.0" class="radio-estrela-cadastro-livro" checked>
+                <label for="estrela40-cadastro-livro" class="estrela-label-cadastro-livro estrela-direita-cadastro-livro"></label>
+
+                <input type="radio" id="estrela35-cadastro-livro" name="nota" value="3.5" class="radio-estrela-cadastro-livro">
+                <label for="estrela35-cadastro-livro" class="estrela-label-cadastro-livro estrela-esquerda-cadastro-livro"></label>
+
+                <input type="radio" id="estrela30-cadastro-livro" name="nota" value="3.0" class="radio-estrela-cadastro-livro">
+                <label for="estrela30-cadastro-livro" class="estrela-label-cadastro-livro estrela-direita-cadastro-livro"></label>
+
+                <input type="radio" id="estrela25-cadastro-livro" name="nota" value="2.5" class="radio-estrela-cadastro-livro">
+                <label for="estrela25-cadastro-livro" class="estrela-label-cadastro-livro estrela-esquerda-cadastro-livro"></label>
+
+                <input type="radio" id="estrela20-cadastro-livro" name="nota" value="2.0" class="radio-estrela-cadastro-livro">
+                <label for="estrela20-cadastro-livro" class="estrela-label-cadastro-livro estrela-direita-cadastro-livro"></label>
+
+                <input type="radio" id="estrela15-cadastro-livro" name="nota" value="1.5" class="radio-estrela-cadastro-livro">
+                <label for="estrela15-cadastro-livro" class="estrela-label-cadastro-livro estrela-esquerda-cadastro-livro"></label>
+
+                <input type="radio" id="estrela10-cadastro-livro" name="nota" value="1.0" class="radio-estrela-cadastro-livro">
+                <label for="estrela10-cadastro-livro" class="estrela-label-cadastro-livro estrela-direita-cadastro-livro"></label>
+
+                <input type="radio" id="estrela05-cadastro-livro" name="nota" value="0.5" class="radio-estrela-cadastro-livro">
+                <label for="estrela05-cadastro-livro" class="estrela-label-cadastro-livro estrela-esquerda-cadastro-livro"></label>
+
+                <span class="nota-display-cadastro-livro"></span>
+              </div>
+
+              <div class="botoes-cadastro-livro">
+                <button type="reset" class="btn-limpar-cadastro-livro">Limpar</button>
+                <button type="submit" class="btn-concluir-cadastro-livro">Concluir</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Parte Inferior: Descrição -->
+        <textarea class="textarea-descricao-cadastro-livro" name="descricao" placeholder="Descrição do livro..." required></textarea>
+
+      </form>
+    </main>
+
+    <!-- Margem Lateral Direita -->
+    <div class="margem-direita-cadastro-livro"></div>
+
+  </div>
+
 </body>
 </html>
