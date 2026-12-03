@@ -1,6 +1,5 @@
 
 
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -175,6 +174,18 @@
                         e apresenta reflexões interessantes.
                     </p>
 
+                    <div class="acoes-comentario">
+
+                        <button class="curtir" type="button">
+                            👍 <span>0</span>
+                        </button>
+
+                        <button class="nao-curtir" type="button">
+                            👎 <span>0</span>
+                        </button>
+
+                    </div>
+
                 </div>
 
 
@@ -196,6 +207,18 @@
                         Uma leitura muito interessante e cheia
                         de aventuras. Recomendo!
                     </p>
+
+                    <div class="acoes-comentario">
+
+                        <button class="curtir" type="button">
+                            👍 <span>0</span>
+                        </button>
+
+                        <button class="nao-curtir" type="button">
+                            👎 <span>0</span>
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -222,12 +245,84 @@
         <p>Email: BookRoons@gmail.com</p>
         <p>GitHub</p>
 
-
         <p class="direitos">
             © 2026 BookRooms - Todos os direitos reservados.
         </p>
 
     </footer>
+
+
+    <!-- JAVASCRIPT DOS LIKES E DISLIKES -->
+
+    <script>
+
+        const comentarios = document.querySelectorAll(".comentario");
+
+        comentarios.forEach(function(comentario) {
+
+            const botaoCurtir = comentario.querySelector(".curtir");
+            const botaoNaoCurtir = comentario.querySelector(".nao-curtir");
+
+            let voto = "";
+
+            botaoCurtir.addEventListener("click", function() {
+
+                const contador = botaoCurtir.querySelector("span");
+                const contadorNegativo = botaoNaoCurtir.querySelector("span");
+
+                if (voto === "curtir") {
+
+                    contador.textContent = Number(contador.textContent) - 1;
+                    voto = "";
+
+                } else {
+
+                    if (voto === "nao-curtir") {
+                        contadorNegativo.textContent =
+                            Number(contadorNegativo.textContent) - 1;
+                    }
+
+                    contador.textContent = Number(contador.textContent) + 1;
+                    voto = "curtir";
+
+                }
+
+                botaoCurtir.classList.toggle("ativo", voto === "curtir");
+                botaoNaoCurtir.classList.toggle("ativo", voto === "nao-curtir");
+
+            });
+
+
+            botaoNaoCurtir.addEventListener("click", function() {
+
+                const contador = botaoNaoCurtir.querySelector("span");
+                const contadorPositivo = botaoCurtir.querySelector("span");
+
+                if (voto === "nao-curtir") {
+
+                    contador.textContent = Number(contador.textContent) - 1;
+                    voto = "";
+
+                } else {
+
+                    if (voto === "curtir") {
+                        contadorPositivo.textContent =
+                            Number(contadorPositivo.textContent) - 1;
+                    }
+
+                    contador.textContent = Number(contador.textContent) + 1;
+                    voto = "nao-curtir";
+
+                }
+
+                botaoCurtir.classList.toggle("ativo", voto === "curtir");
+                botaoNaoCurtir.classList.toggle("ativo", voto === "nao-curtir");
+
+            });
+
+        });
+
+    </script>
 
 </body>
 

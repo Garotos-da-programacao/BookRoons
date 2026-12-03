@@ -347,8 +347,6 @@ button.mainSuportButton:hover {
 /*---------------------------------------*/
 
 
-
-
 /*-------------TELA-LIVRO-------------*/
 
 
@@ -371,12 +369,14 @@ button.mainSuportButton:hover {
 
 .Tela.livro .cabecalho {
     background: linear-gradient(to right, #4f8055, #80b77a, #4f8055);
-    padding: 12px 5%;
+    padding: 35px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: relative;
+    box-shadow: 0 3px 8px #999;
 }
+
 
 /* LOGO NO CENTRO */
 
@@ -386,6 +386,7 @@ button.mainSuportButton:hover {
     transform: translateX(-50%);
 }
 
+
 /* LOGOTIPO */
 
 .Tela.livro .logo {
@@ -394,12 +395,12 @@ button.mainSuportButton:hover {
     gap: 8px;
 
     font-family: Georgia, serif;
-    font-size: 28px;
+    font-size: 50px;
 }
 
 .Tela.livro .logo img {
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
 
     object-fit: contain;
 }
@@ -421,8 +422,8 @@ button.mainSuportButton:hover {
 }
 
 .Tela.livro .icones img {
-    width: 28px;
-    height: 28px;
+    width: 40px;
+    height: 40px;
 
     object-fit: contain;
     cursor: pointer;
@@ -438,7 +439,7 @@ button.mainSuportButton:hover {
 .Tela.livro .menu-lateral {
     position: absolute;
 
-    top: 100px;
+    top: 110px;
     left: 35px;
 
     display: flex;
@@ -492,8 +493,6 @@ button.mainSuportButton:hover {
     min-width: 0;
 
     padding: 25px;
-
-    border-radius: 10px;
 }
 
 
@@ -601,7 +600,7 @@ button.mainSuportButton:hover {
 .Tela.livro .acoes {
     display: flex;
     flex-direction: column;
-
+    margin-top: 100px;
     gap: 10px;
 }
 
@@ -618,10 +617,15 @@ button.mainSuportButton:hover {
     min-width: 120px;
 
     cursor: pointer;
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: 0.2s;
 }
 
 .Tela.livro .acoes button:hover {
     background-color: #416c47;
+
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 
@@ -685,10 +689,15 @@ button.mainSuportButton:hover {
     border-radius: 6px;
 
     cursor: pointer;
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: 0.2s;
 }
 
 .Tela.livro .comentar:hover {
     background-color: #416c47;
+
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 
@@ -740,6 +749,36 @@ button.mainSuportButton:hover {
 
 .Tela.livro .estrelas {
     color: #d69c20;
+}
+
+
+/* BOTÕES DE CURTIR E NÃO CURTIR */
+
+.Tela.livro .acoes-comentario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+.Tela.livro .acoes-comentario button {
+    background: none;
+    border: none;
+
+    padding: 5px;
+
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.Tela.livro .acoes-comentario button:hover {
+    opacity: 0.7;
+}
+
+.Tela.livro .acoes-comentario button.ativo {
+    background-color: #dcebdc;
+    border-radius: 6px;
 }
 
 
