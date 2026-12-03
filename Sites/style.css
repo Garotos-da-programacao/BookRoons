@@ -347,51 +347,48 @@ button.mainSuportButton:hover {
 /*---------------------------------------*/
 
 
+
+
 /*-------------TELA-LIVRO-------------*/
 
 
 /* CONFIGURAÇÕES GERAIS */
 
-* {
+.Tela.livro {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    background-color: #eeeeee;
     font-family: Arial, sans-serif;
 }
 
-body {
-    background-color: #eeeeee;
+.Tela.livro * {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 
 /* CABEÇALHO */
 
-.cabecalho {
-    background-color: #4f8055;
-    color: white;
-
+.Tela.livro .cabecalho {
+    background: linear-gradient(to right, #4f8055, #80b77a, #4f8055);
     padding: 12px 5%;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    gap: 15px;
+    position: relative;
 }
 
-.cabecalho input {
-    padding: 9px 15px;
+/* LOGO NO CENTRO */
 
-    border: none;
-    border-radius: 20px;
-
-    outline: none;
+.Tela.livro .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
-
 
 /* LOGOTIPO */
 
-.logo {
+.Tela.livro .logo {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -400,7 +397,7 @@ body {
     font-size: 28px;
 }
 
-.logo img {
+.Tela.livro .logo img {
     width: 40px;
     height: 40px;
 
@@ -410,20 +407,20 @@ body {
 
 /* ÍCONES DO CABEÇALHO */
 
-.icones {
+.Tela.livro .icones {
     display: flex;
     align-items: center;
     gap: 18px;
 }
 
-.icones a {
+.Tela.livro .icones a {
     display: flex;
     align-items: center;
 
     text-decoration: none;
 }
 
-.icones img {
+.Tela.livro .icones img {
     width: 28px;
     height: 28px;
 
@@ -431,14 +428,14 @@ body {
     cursor: pointer;
 }
 
-.icones a:hover {
+.Tela.livro .icones a:hover {
     opacity: 0.7;
 }
 
 
 /* MENU NO CANTO ESQUERDO ABAIXO DO CABEÇALHO */
 
-.menu-lateral {
+.Tela.livro .menu-lateral {
     position: absolute;
 
     top: 100px;
@@ -451,13 +448,13 @@ body {
     z-index: 10;
 }
 
-.menu-lateral a {
+.Tela.livro .menu-lateral a {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.menu-lateral img {
+.Tela.livro .menu-lateral img {
     width: 35px;
     height: 35px;
 
@@ -465,14 +462,14 @@ body {
     cursor: pointer;
 }
 
-.menu-lateral a:hover {
+.Tela.livro .menu-lateral a:hover {
     opacity: 0.6;
 }
 
 
 /* LAYOUT PRINCIPAL */
 
-.layout-principal {
+.Tela.livro .layout-principal {
     display: flex;
     align-items: stretch;
     gap: 15px;
@@ -488,7 +485,7 @@ body {
 
 /* CONTEÚDO PRINCIPAL */
 
-.container {
+.Tela.livro .container {
     background-color: white;
 
     flex: 1;
@@ -502,14 +499,14 @@ body {
 
 /* INFORMAÇÕES DO LIVRO */
 
-.informacoes-livro {
+.Tela.livro .informacoes-livro {
     display: flex;
     align-items: center;
 
     gap: 20px;
 }
 
-.capa-livro {
+.Tela.livro .capa-livro {
     width: 150px;
     height: 210px;
 
@@ -523,24 +520,24 @@ body {
 
 /* DETALHES DO LIVRO */
 
-.detalhes {
+.Tela.livro .detalhes {
     flex: 1;
     min-width: 0;
 }
 
-.detalhes h2 {
+.Tela.livro .detalhes h2 {
     color: #355f3c;
     margin-bottom: 12px;
 }
 
-.detalhes p {
+.Tela.livro .detalhes p {
     margin: 10px 0;
 }
 
 
 /* CATEGORIAS */
 
-.categorias span {
+.Tela.livro .categorias span {
     display: inline-block;
 
     background-color: #dcebdc;
@@ -554,7 +551,7 @@ body {
 
 /* AVALIAÇÃO E BOTÕES DE EDIÇÃO */
 
-.linha-acoes {
+.Tela.livro .linha-acoes {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -563,12 +560,12 @@ body {
     margin-top: 10px;
 }
 
-.avaliacao {
+.Tela.livro .avaliacao {
     color: #d69c20;
     white-space: nowrap;
 }
 
-.botoes-edicao {
+.Tela.livro .botoes-edicao {
     display: flex;
     align-items: center;
 
@@ -576,11 +573,9 @@ body {
     margin-left: 5px;
 }
 
-.botoes-edicao button {
+.Tela.livro .botoes-edicao button {
     background: none;
     border: none;
-
-    color: #416c47;
 
     display: flex;
     align-items: center;
@@ -589,21 +584,28 @@ body {
     cursor: pointer;
 }
 
-.botoes-edicao button:hover {
+.Tela.livro .botoes-edicao img {
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+}
+
+.Tela.livro .botoes-edicao button:hover {
     opacity: 0.6;
 }
 
 
 /* BOTÕES RENOVAR E RESERVAR */
 
-.acoes {
+.Tela.livro .acoes {
     display: flex;
     flex-direction: column;
 
     gap: 10px;
 }
 
-.acoes button {
+.Tela.livro .acoes button {
     background-color: #6b9d70;
     color: white;
 
@@ -618,14 +620,14 @@ body {
     cursor: pointer;
 }
 
-.acoes button:hover {
+.Tela.livro .acoes button:hover {
     background-color: #416c47;
 }
 
 
 /* DESCRIÇÃO DO LIVRO */
 
-.descricao {
+.Tela.livro .descricao {
     background-color: #f1f4f1;
 
     padding: 20px;
@@ -636,7 +638,7 @@ body {
     line-height: 1.6;
 }
 
-.descricao h3 {
+.Tela.livro .descricao h3 {
     color: #355f3c;
     margin-bottom: 10px;
 }
@@ -644,16 +646,16 @@ body {
 
 /* ÁREA DE COMENTÁRIOS */
 
-.area-comentarios {
+.Tela.livro .area-comentarios {
     text-align: center;
 }
 
-.area-comentarios h2 {
+.Tela.livro .area-comentarios h2 {
     color: #416c47;
     margin: 20px 0;
 }
 
-.area-comentarios textarea {
+.Tela.livro .area-comentarios textarea {
     width: 80%;
     height: 100px;
 
@@ -668,7 +670,7 @@ body {
 
 /* BOTÃO COMENTAR */
 
-.comentar {
+.Tela.livro .comentar {
     display: block;
 
     margin: 10px auto 25px;
@@ -685,14 +687,14 @@ body {
     cursor: pointer;
 }
 
-.comentar:hover {
+.Tela.livro .comentar:hover {
     background-color: #416c47;
 }
 
 
 /* TÍTULO DOS COMENTÁRIOS */
 
-.titulo-comentarios {
+.Tela.livro .titulo-comentarios {
     text-align: left;
 
     border-bottom: 2px solid #dcebdc;
@@ -703,7 +705,7 @@ body {
 
 /* COMENTÁRIOS DOS USUÁRIOS */
 
-.comentario {
+.Tela.livro .comentario {
     border: 1px solid #ccc;
     border-radius: 10px;
 
@@ -713,7 +715,7 @@ body {
     text-align: left;
 }
 
-.usuario {
+.Tela.livro .usuario {
     display: flex;
     align-items: center;
 
@@ -723,7 +725,7 @@ body {
     margin-bottom: 12px;
 }
 
-.avatar {
+.Tela.livro .avatar {
     background-color: #dcebdc;
 
     width: 35px;
@@ -736,14 +738,14 @@ body {
     border-radius: 50%;
 }
 
-.estrelas {
+.Tela.livro .estrelas {
     color: #d69c20;
 }
 
 
 /* RODAPÉ */
 
-.rodape {
+.Tela.livro .rodape {
     background-color: #416c47;
     color: white;
 
@@ -753,7 +755,7 @@ body {
     line-height: 1.8;
 }
 
-.logo-rodape {
+.Tela.livro .logo-rodape {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -764,80 +766,17 @@ body {
     font-family: Georgia, serif;
 }
 
-.logo-rodape img {
+.Tela.livro .logo-rodape img {
     width: 40px;
     height: 40px;
 
     object-fit: contain;
 }
 
-.direitos {
+.Tela.livro .direitos {
     margin-top: 10px;
     font-size: 13px;
 }
 
 
-/* RESPONSIVIDADE */
-
-@media (max-width: 600px) {
-
-    .cabecalho {
-        flex-wrap: wrap;
-        padding: 12px 15px;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    .cabecalho input {
-        width: 100%;
-    }
-
-    .menu-lateral {
-        top: 100px;
-        left: 15px;
-    }
-
-    .layout-principal {
-        margin: 15px 0;
-        padding: 0 10px;
-    }
-
-    .container {
-        padding: 15px;
-    }
-
-    .informacoes-livro {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .detalhes {
-        width: 100%;
-        text-align: center;
-    }
-
-    .linha-acoes {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .acoes {
-        width: 100%;
-    }
-
-    .acoes button {
-        width: 100%;
-    }
-
-    .area-comentarios textarea {
-        width: 100%;
-    }
-
-}
-
-
 /*---------------------------------------*/
-
-
