@@ -345,3 +345,499 @@ button.mainSuportButton:hover {
     margin-top: 20px;
 }
 /*---------------------------------------*/
+
+
+/*-------------TELA-LIVRO-------------*/
+
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #eeeeee;
+}
+
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background-color: #4f8055;
+    color: white;
+
+    padding: 12px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.cabecalho input {
+    padding: 9px 15px;
+
+    border: none;
+    border-radius: 20px;
+
+    outline: none;
+}
+
+
+/* LOGOTIPO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+
+    object-fit: contain;
+}
+
+
+/* ÍCONES DO CABEÇALHO */
+
+.icones {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icones a {
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+}
+
+.icones img {
+    width: 28px;
+    height: 28px;
+
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.icones a:hover {
+    opacity: 0.7;
+}
+
+
+/* MENU NO CANTO ESQUERDO ABAIXO DO CABEÇALHO */
+
+.menu-lateral {
+    position: absolute;
+
+    top: 100px;
+    left: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 10;
+}
+
+.menu-lateral a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-lateral img {
+    width: 35px;
+    height: 35px;
+
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.menu-lateral a:hover {
+    opacity: 0.6;
+}
+
+
+/* LAYOUT PRINCIPAL */
+
+.layout-principal {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+
+    max-width: 1100px;
+
+    margin-left: 20%;
+    margin-right: 20%;
+
+    padding: 0 10px;
+}
+
+
+/* CONTEÚDO PRINCIPAL */
+
+.container {
+    background-color: white;
+
+    flex: 1;
+    min-width: 0;
+
+    padding: 25px;
+
+    border-radius: 10px;
+}
+
+
+/* INFORMAÇÕES DO LIVRO */
+
+.informacoes-livro {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.capa-livro {
+    width: 150px;
+    height: 210px;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+
+    box-shadow: 0 3px 8px #999;
+}
+
+
+/* DETALHES DO LIVRO */
+
+.detalhes {
+    flex: 1;
+    min-width: 0;
+}
+
+.detalhes h2 {
+    color: #355f3c;
+    margin-bottom: 12px;
+}
+
+.detalhes p {
+    margin: 10px 0;
+}
+
+
+/* CATEGORIAS */
+
+.categorias span {
+    display: inline-block;
+
+    background-color: #dcebdc;
+
+    padding: 6px 12px;
+    margin: 5px 3px;
+
+    border-radius: 15px;
+}
+
+
+/* AVALIAÇÃO E BOTÕES DE EDIÇÃO */
+
+.linha-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.avaliacao {
+    color: #d69c20;
+    white-space: nowrap;
+}
+
+.botoes-edicao {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    margin-left: 5px;
+}
+
+.botoes-edicao button {
+    background: none;
+    border: none;
+
+    color: #416c47;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.botoes-edicao button:hover {
+    opacity: 0.6;
+}
+
+
+/* BOTÕES RENOVAR E RESERVAR */
+
+.acoes {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.acoes button {
+    background-color: #6b9d70;
+    color: white;
+
+    border: none;
+
+    padding: 11px 25px;
+
+    border-radius: 6px;
+
+    min-width: 120px;
+
+    cursor: pointer;
+}
+
+.acoes button:hover {
+    background-color: #416c47;
+}
+
+
+/* DESCRIÇÃO DO LIVRO */
+
+.descricao {
+    background-color: #f1f4f1;
+
+    padding: 20px;
+    margin: 25px 0;
+
+    border-radius: 10px;
+
+    line-height: 1.6;
+}
+
+.descricao h3 {
+    color: #355f3c;
+    margin-bottom: 10px;
+}
+
+
+/* ÁREA DE COMENTÁRIOS */
+
+.area-comentarios {
+    text-align: center;
+}
+
+.area-comentarios h2 {
+    color: #416c47;
+    margin: 20px 0;
+}
+
+.area-comentarios textarea {
+    width: 80%;
+    height: 100px;
+
+    padding: 12px;
+
+    border: 1px solid #aaa;
+    border-radius: 6px;
+
+    resize: vertical;
+}
+
+
+/* BOTÃO COMENTAR */
+
+.comentar {
+    display: block;
+
+    margin: 10px auto 25px;
+
+    background-color: #6b9d70;
+    color: white;
+
+    border: none;
+
+    padding: 10px 22px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.comentar:hover {
+    background-color: #416c47;
+}
+
+
+/* TÍTULO DOS COMENTÁRIOS */
+
+.titulo-comentarios {
+    text-align: left;
+
+    border-bottom: 2px solid #dcebdc;
+
+    padding-bottom: 8px;
+}
+
+
+/* COMENTÁRIOS DOS USUÁRIOS */
+
+.comentario {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+
+    padding: 15px;
+    margin: 12px 0;
+
+    text-align: left;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 12px;
+}
+
+.avatar {
+    background-color: #dcebdc;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+}
+
+.estrelas {
+    color: #d69c20;
+}
+
+
+/* RODAPÉ */
+
+.rodape {
+    background-color: #416c47;
+    color: white;
+
+    padding: 25px;
+
+    text-align: center;
+    line-height: 1.8;
+}
+
+.logo-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-size: 22px;
+    font-family: Georgia, serif;
+}
+
+.logo-rodape img {
+    width: 40px;
+    height: 40px;
+
+    object-fit: contain;
+}
+
+.direitos {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        flex-wrap: wrap;
+        padding: 12px 15px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .cabecalho input {
+        width: 100%;
+    }
+
+    .menu-lateral {
+        top: 100px;
+        left: 15px;
+    }
+
+    .layout-principal {
+        margin: 15px 0;
+        padding: 0 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .informacoes-livro {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .detalhes {
+        width: 100%;
+        text-align: center;
+    }
+
+    .linha-acoes {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .acoes {
+        width: 100%;
+    }
+
+    .acoes button {
+        width: 100%;
+    }
+
+    .area-comentarios textarea {
+        width: 100%;
+    }
+
+}
+
+
+/*---------------------------------------*/
+
+
