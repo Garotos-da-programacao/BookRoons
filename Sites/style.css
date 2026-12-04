@@ -443,239 +443,274 @@ body{
   }
 /* --------------------------------------------------------------------*/
 
-/*-------------------cadastro------------------------*/
+/*-------------------------Home agendamentos de salas-------------------------------------*/
 
-#titulo {
-    background-color: rgb(97, 97, 97);
-    margin-top: 0px;
-    border: 2.5px solid black;
-    padding: 20px;
-    text-align: center;
-    font-size: 55px;  
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.formulario {
+.home-reservas-pagina {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    min-height: 100vh;
     display: flex;
-    gap: 10px;
     flex-direction: column;
-    font-size: 20px;
-    width: 50%;
-    max-width: 1200px;
-    margin: 0 auto;
-    margin-top: 100px;
 }
 
-.formulario input {
-    padding: 10px;
-    border: 1px solid black;
-    border-radius: 40px;
-}
-
-.botao-cadastro {
-    display: flex;
-    padding: 7px;
-    font-size: 16px;
-    justify-self: center;
-}
-
-button.botao-cadastro:first-of-type {
-    font-size: 20px;
-    width: 400px;
-    justify-content: center;
-    margin-top: 90px;
-}
-
-button.botao-cadastro:last-of-type {
-    font-size: 20px;
-    width: 400px;
-    margin-top: 30px;
-    justify-content: center;
-}
-
-#separacao-entre-botoes {
-    text-align: center;
-    margin-top:35px ;
-    font-size: 25px;
-    color: gray
-}
-
-/*-----------------------------------------------------------------*/
-
-/*-----------------------tela-suporte------------------------*/
-.headerTelaSuporte {
+/* ==================== CABEÇALHO ==================== */
+.home-reservas-cabecalho {
+    background: linear-gradient(90deg, #163b8c 0%, #2a65db 50%, #163b8c 100%);
+    height: 115px;
     display: flex;
     align-items: center;
-    gap: 20px;
-    width: 100%; 
-    background-color: rgb(86, 86, 90);
-    font-size: 25px;
-    box-shadow: 2px 2px 10px black;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
 }
 
-.iconeNavSuporte {
-    width: 42px;       
-    height: auto;      
-    display: block;    
-}
-body.telaSuporte{
-    margin: 0;
+.home-reservas-titulo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    font-weight: normal;
+    color: #ffffff;
+    letter-spacing: 1px;
 }
 
-a.linkTelaSuporte {
+.home-reservas-icones-topo {
+    position: absolute;
+    right: 35px;
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.home-reservas-link-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
 }
 
-nav.navTelaSuporte {
-    display: flex;
-    justify-content: space-between; 
-    align-items: center;            
-    width: 100%;                    
-    padding: 0 30px;                
-    box-sizing: border-box;
+.home-reservas-icone-ajuda {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    margin-bottom: 4px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-nav ul.navTelaSuporte {
-    display: flex;
-    justify-content: space-between;
-    list-style: none;
-    padding: 0 30px;
+.home-reservas-icone-ajuda:hover {
+    transform: scale(1.12);
+    opacity: 0.85;
 }
-.formSuporte {
+
+.home-reservas-icone-perfil {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-reservas-icone-perfil:hover {
+    transform: scale(1.08);
+}
+
+/* ==================== CONTEÚDO PRINCIPAL ==================== */
+.home-reservas-conteudo {
+    flex: 1;
+    padding: 20px 35px 50px 35px;
+}
+
+.home-reservas-menu-topo {
+    display: flex;
+    align-items: center;
+}
+
+.home-reservas-icone-menu {
+    width: 42px;
+    height: 32px;
+    object-fit: contain;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.home-reservas-icone-menu:hover {
+    transform: scale(1.1);
+    opacity: 0.75;
+}
+
+/* Barra de Pesquisa */
+.home-reservas-barra-pesquisa {
+    max-width: 610px;
+    width: 100%;
+    margin: 15px auto 45px auto;
+    border: 1.5px solid #555555;
+    border-radius: 12px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.home-reservas-barra-pesquisa:hover,
+.home-reservas-barra-pesquisa:focus-within {
+    border-color: #163b8c;
+    box-shadow: 0 4px 12px rgba(22, 59, 140, 0.22);
+    transform: translateY(-1px);
+}
+
+.home-reservas-icone-lupa {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.home-reservas-barra-pesquisa:hover .home-reservas-icone-lupa,
+.home-reservas-barra-pesquisa:focus-within .home-reservas-icone-lupa {
+    transform: scale(1.08);
+}
+
+.home-reservas-campo-pesquisa {
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 14px;
+    font-size: 20px;
+    color: #333333;
+}
+
+.home-reservas-campo-pesquisa::placeholder {
+    color: #777777;
+}
+
+/* Cards de Salas */
+.home-reservas-container-cards {
+    display: flex;
+    justify-content: flex-start; /* Faz os cards começarem sempre pela esquerda */
+    gap: 45px;
+    flex-wrap: wrap;
+    max-width: 1195px; /* Largura exata de 4 cards (265px) + 3 espaços (45px) */
+    margin: 0 auto;    /* Mantém o bloco inteiro centralizado na página */
+}
+
+.home-reservas-card {
+    width: 265px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
+    background-color: #efefef;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-reservas-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 22px rgba(22, 59, 140, 0.28);
+}
+
+.home-reservas-card-topo {
+    background-color: #1f2d4d;
+    padding: 16px 16px 14px 16px;
+    text-align: center;
+    transition: background-color 0.25s ease;
+}
+
+.home-reservas-card:hover .home-reservas-card-topo {
+    background-color: #273b66;
+}
+
+.home-reservas-card-imagem {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 14px;
+    background-color: #b8bcc2;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.home-reservas-card:hover .home-reservas-card-imagem {
+    transform: scale(1.03);
+    filter: brightness(1.06);
+}
+
+.home-reservas-card-titulo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+.home-reservas-card-corpo {
+    padding: 16px 16px 26px 16px;
+    color: #000000;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.home-reservas-card-capacidade {
+    margin-bottom: 14px;
+}
+
+/* ==================== RODAPÉ ==================== */
+.home-reservas-rodape {
+    background: linear-gradient(90deg, #163b8c 0%, #2a65db 50%, #163b8c 100%);
+    color: #ffffff;
+    min-height: 135px;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Agrupa os 3 blocos no centro do rodapé */
+    gap: 150px;              /* Controla a distância entre links, textos e logo */
+    flex-wrap: wrap;
+}
+
+.home-reservas-rodape-links {
     display: flex;
     flex-direction: column;
-    align-items: center;      
-    gap: 15px;
-    margin-top: 40px;
-    width: 100%;             
-}
-
-input.mainTelaSuport {
-    display: block;
-    width: 50%;
-    height: 40px;
-    border-width: 2px;
-    border: 1px solid black;
-    border-radius: 40px;
-    padding: 0 12px;
-    box-sizing: border-box;
-    margin: 0 auto 15px auto;     
-}
-
-textarea.mainSuportCommentBox {
-    display: block;
-    width: 40%;
-    height: 300px;
-    padding: 12px;
-    box-sizing: border-box;
-    resize: none;
-    font-family: sans-serif;
-    margin: 5px auto 5px auto;  
-}
-
-button.mainSuportButton {
-    display: block;
-    width: 50%;
-    height: 40px;
-    background-color: green;
-    color: aliceblue;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    margin: 10px auto 0 auto;     
-}
-/*----------------------------------------------------*/
-
-/*-------------tela-Login-------------*/
-
-#login-titulo {
-     text-align: center;
-     background-color: #878787;
-     font-family: 'Times New Roman', Times, serif;
-     font-size:40px;
-     padding: 25px;
-     color: #000000;
-     box-shadow: 3px 2px 10px;       
-}
-
-#login-subtitulo {
-     text-align: center;
-     margin-top: 20px;
-     font-family: 'Times New Roman', Times, serif;
-     font-size: 25px;
-     color: #030303;
-}
-.label-login {
-    display: block;
-    text-align:left ;
-    width: 55%; 
-    margin: 20px auto; 
-    margin-top: 1px;
-}
-
-.input-login {
-    display: block;
-    width: 100%; 
-    box-sizing: border-box; 
-    font-style: italic;
-    padding: 10px;
-    margin-top: 15px; 
+    gap: 10px;
     font-size: 15px;
-    color: rgb(0, 0, 0);
-    border: 1px solid black;
-    border-radius: 30px;
+    font-weight: normal;
 }
 
-#login-botao {
-    display: block;
-    width: 20%;
-    padding: 10px;
-    margin: 20px auto;
-    margin-top: 20px;
-    font-size: 16px;
-    background-color: #4CAF50;
-    color: rgb(255, 255, 255);
-    border:  1px solid black;
-    border-radius: 20px;
-    cursor: pointer;
+.home-reservas-rodape-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
 }
-#login-google {
-    display: block;
-    width: 20%;
-    padding: 10px;
-    margin: 20px auto;
-    margin-top: 20px;
-    font-size: 16px;
-    background-color: #4285F4;
-    color: white;
-    border: 1px solid black;
-    border-radius: 20px;
-    cursor: pointer;
+
+.home-reservas-rodape-link:hover {
+    text-decoration: underline;
+    opacity: 0.85;
 }
-#esqueci-senha {
-  display: inline-block; 
-  vertical-align: middle; 
-  padding: 10px 20px;
-  margin-top: 8px;
-  font-size: 16px;
-  color: rgb(0, 0, 0);
-  border: 1px solid black;
-  border-radius: 20px;
-  cursor: pointer;
-}
-.aluno-professor {
-  display: flex;   
-  align-items: center;
-  justify-content: center;
-  flex-direction: row;
-  width: 85%; 
-  border: none;
-  text-align: left;        
-  margin-left: 80px ;       
-  gap: 15px;
-}
-#separar-ou {
+
+.home-reservas-rodape-info {
     text-align: center;
-    font-size: 20px;
-    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.8;
 }
-/*---------------------------------------*/
+
+.home-reservas-rodape-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-reservas-logo-imagem {
+    width: 115px;
+    height: 100px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.home-reservas-logo-imagem:hover {
+    transform: scale(1.05);
+}
