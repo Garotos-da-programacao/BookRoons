@@ -3,230 +3,722 @@ body{
     margin: 0px;
 }
 
-/* ---------------------home-Biblioteca------------------------------------*/
-#menu-home{
+/*=========================================================================
+---------------------home-Biblioteca------------------------------------<>
+===========================================================================*/
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  body {
+    background-color: #e6e6e6;
+    color: #111;
+  }
+  
+  /* CABEÇALHO */
+  .home-biblioteca-topo {
+    background: linear-gradient(180deg, #4e7446 0%, #68905f 50%, #4e7446 100%);
+    height: 115px;
+    padding: 0 40px;
     display: flex;
-    list-style-type: none;
-    margin-right: 80px;
-    gap: 30px;
-}
-
-input.input-pesquisa{
-    margin-left: 70px;
-    width: 300px;
-    height: 30px;
-    border: 1px solid black;
-    border-radius: 40px;
-    padding-left: 15px;
-
-}
-
-.cabeçalho{
-    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #3f5e39;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
     position: relative;
-    text-align: justify;
-    padding: 0px;
-    margin: auto;
-    justify-content: space-between; 
-    align-items: center;
-    background-color: rgb(82, 82, 82);
-    box-shadow: 1px 1px 10px black;
-}
-
-h1.titulo{
+    z-index: 10;
+  }
+  
+  .home-biblioteca-caixa-pesquisa {
+    background-color: #fff;
+    width: 265px;
+    height: 36px;
+    border-radius: 25px;
+    padding: 0 15px;
     display: flex;
     align-items: center;
-    font-size: 70px;
-    margin: 30px 0px;
-}
-
-section.destaque{
+    gap: 10px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22), 0 3px 8px rgba(0, 0, 0, 0.22);
+    &:hover{border: 1px solid black};
+  }
+  
+  .home-biblioteca-icone-lupa {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+  
+  .home-biblioteca-caixa-pesquisa input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+    background: transparent;
+  }
+  
+  .home-biblioteca-marca {
     display: flex;
-    justify-content: space-between; 
     align-items: center;
-}
-h2.destaque{
+    gap: 14px;
+  }
+  
+  .home-biblioteca-logo-topo {
+    width: 85px;
+    height: 75px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+  }
+  
+  .home-biblioteca-marca h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 52px;
+    font-weight: normal;
+    color: #000;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  }
+  
+  .home-biblioteca-acoes-topo {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  
+  .home-biblioteca-icone-acao {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    transition: transform 0.2s ease;
+  }
+  
+  .home-biblioteca-icone-acao:hover {
+    transform: scale(1.08);
+  }
+  
+  .home-biblioteca-icone-perfil {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease;
+  }
+  
+  .home-biblioteca-icone-perfil:hover {
+    transform: scale(1.05);
+  }
+  
+  /* LAYOUT DO CORPO */
+  .home-biblioteca-area-geral {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .home-biblioteca-menu-lateral {
+    position: absolute;
+    left: 30px;
+    top: 26px;
+  }
+  
+  .home-biblioteca-botao-menu {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .home-biblioteca-botao-menu img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  }
+  
+  .home-biblioteca-container-principal {
+    width: 960px;
+    background-color: #f7f7f7;
+    border-left: 1px solid #888;
+    border-right: 1px solid #888;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+  }
+  
+  /* SEÇÃO DESTAQUE */
+  .home-biblioteca-secao-destaque {
+    background: linear-gradient(180deg, #e5f6e1 0%, #c6dbc2 100%);
+    border-bottom: 1px solid #777;
+    padding: 14px 24px 28px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  
+  .home-biblioteca-secao-destaque h2 {
     text-align: center;
-    margin: 0px auto;
-    font-size: 35px;
-
-}
-
-#biblioteca{
-        width: 900px;
-        padding: 0px 100px;
-        margin: auto;
-        min-height: 79vh;
-        height: auto;
-        margin-top: 0px;
-        background: rgb(223, 223, 223);
-        gap: 30px;
-        box-shadow: 2px 2px 20px black;
-}
-
-div.livro{
-    width: 200px;
-    height: 250px;
-    background-color: rgb(145, 145, 145);
-    text-align: center;
-    border-radius: 10px;
-} 
-
-h4.livro{
-    margin: 0px;
-}
-
-#cards{
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+  
+  .home-biblioteca-conteudo-destaque {
     display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
+    align-items: center;
+    justify-content: space-between;
+  }
 
+  .home-biblioteca-titulo-destaque {
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-bottom: 18px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .home-biblioteca-titulo-destaque:hover {
+    color: #424242;
+    transform: scale(1.02);
+    cursor: pointer;
+  }
+  
+  .home-biblioteca-seta {
+    font-size: 34px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 10px;
+    border: none;
+    background: transparent;
+    color: #111;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+  }
+  
+  .home-biblioteca-seta:hover {
+    transform: scale(1.15);
+  }
+  
+  .home-biblioteca-livro-destaque {
+    display: none;
+    align-items: center;
+    gap: 28px;
+    max-width: 780px;
+    width: 100%;
+  }
+
+  .home-biblioteca-livro-destaque.ativo {
+    display: flex;
+    animation: fadeDestaque 0.35s ease;
+  }
+
+  @keyframes fadeDestaque {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .home-biblioteca-capa-destaque {
+    width: 170px;
+    height: 225px;
+    object-fit: cover;
+    background-color: #fff;
+    border: 1px solid #999;
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35), 0 3px 6px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .home-biblioteca-capa-destaque:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28), 0 4px 8px rgba(0, 0, 0, 0.16);
+  }
+  
+  .home-biblioteca-descricao-destaque p {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  
+  /* VITRINES */
+  .home-biblioteca-vitrine {
+    padding: 24px 16px 22px;
+  }
+  
+  .home-biblioteca-titulo-vitrine {
+    font-size: 23px;
+    font-weight: bold;
+    display: inline-block;
+    min-width: 280px;
+    border-bottom: 2px solid #777;
+    padding-bottom: 4px;
+    margin-bottom: 18px;
+    margin-left: 14px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .home-biblioteca-carrossel-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+  
+  .home-biblioteca-lista-cards {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 5px 12px 26px 12px;
+    flex: 1;
+    scrollbar-width: none; /* Oculta barra de rolagem no Firefox */
+  }
+
+  .home-biblioteca-lista-cards::-webkit-scrollbar {
+    display: none; /* Oculta barra de rolagem no Chrome/Edge/Safari */
+  }
+
+  .home-biblioteca-seta-direita,
+  .home-biblioteca-seta-esquerda {
+    font-size: 23px;
+    opacity: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 8px 4px;
+    flex-shrink: 0;
+    color: #111;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.25s ease, transform 0.2s ease;
+  }
+
+  .home-biblioteca-seta-direita:hover,
+  .home-biblioteca-seta-esquerda:hover {
+    transform: scale(1.2);
+  }
+
+  .home-biblioteca-carrossel-wrapper:hover .home-biblioteca-seta-direita,
+  .home-biblioteca-carrossel-wrapper:hover .home-biblioteca-seta-esquerda {
+    opacity: 1;
+  } 
+  
+  .home-biblioteca-linha-divisoria {
+    width: 1px;
+    height: 205px;
+    align-self: center;
+    flex-shrink: 0;
+    background-color: #888;
+    box-shadow: 1px 0 3px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* CARDS DOS LIVROS */
+  .home-biblioteca-card {
+    width: 196px;
+    flex-shrink: 0;
+    background-color: #ececec;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2), 0 2px 5px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .home-biblioteca-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28), 0 4px 8px rgba(0, 0, 0, 0.16);
+  }
+  
+  .home-biblioteca-capa-card {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+    background-color: #5d8057;
+    border-bottom: 1px solid #333;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+  
+  .home-biblioteca-card-info {
+    padding: 8px 12px 14px;
+  }
+
+  .home-biblioteca-capa-wrapper {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    background-color: #5d8057;
+    border-bottom: 1px solid #333;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  .home-biblioteca-titulo-livro {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 8px 16px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    font-weight: normal;
+    text-align: center;
+    line-height: 1.25;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 100%);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    z-index: 2;
+  }
+  
+  .home-biblioteca-estrelas {
+    text-align: center;
+    font-size: 18px;
+    color: #f5b800;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  
+  .home-biblioteca-estrela-cinza {
+    color: #777;
+  }
+  
+  .home-biblioteca-resumo {
+    font-size: 13px;
+    line-height: 1.35;
+    color: #222;
+  }
+  
+  /* RODAPÉ */
+  .home-biblioteca-rodape {
+    background: linear-gradient(180deg, #4e7446 0%, #68905f 50%, #4e7446 100%);
+    border-top: 2px solid #3f5e39;
+    padding: 22px 40px;
+    color: #fff;
+    font-size: 15px;
+    box-shadow: 0 -5px 14px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 10;
+  }
+  
+  .home-biblioteca-rodape-conteudo {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .home-biblioteca-rodape-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .home-biblioteca-rodape-links a {
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  
+  .home-biblioteca-rodape-links a:hover {
+    text-decoration: underline;
+  }
+  
+  .home-biblioteca-rodape-textos {
+    text-align: center;
+    line-height: 1.9;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  
+  .home-biblioteca-logo-rodape {
+    width: 110px;
+    height: 95px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+  }
 /* --------------------------------------------------------------------*/
 
-/*-------------------cadastro------------------------*/
 
-#titulo {
-    background-color: rgb(97, 97, 97);
-    margin-top: 0px;
-    border: 2.5px solid black;
-    padding: 20px;
-    text-align: center;
-    font-size: 55px;  
-}
+/*========================================================================================
+-------------------------Home agendamentos de salas-------------------------------------<>
+==========================================================================================*/
 
-.formulario {
+.home-reservas-pagina {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    min-height: 100vh;
     display: flex;
-    gap: 10px;
     flex-direction: column;
-    font-size: 20px;
-    width: 50%;
-    max-width: 1200px;
-    margin: 0 auto;
-    margin-top: 100px;
 }
 
-.formulario input {
-    padding: 10px;
-    border: 1px solid black;
-    border-radius: 40px;
-}
-
-.botao-cadastro {
-    display: flex;
-    padding: 7px;
-    font-size: 16px;
-    justify-self: center;
-}
-
-button.botao-cadastro:first-of-type {
-    font-size: 20px;
-    width: 400px;
-    justify-content: center;
-    margin-top: 90px;
-}
-
-button.botao-cadastro:last-of-type {
-    font-size: 20px;
-    width: 400px;
-    margin-top: 30px;
-    justify-content: center;
-}
-
-#separacao-entre-botoes {
-    text-align: center;
-    margin-top:35px ;
-    font-size: 25px;
-    color: gray
-}
-
-/*-----------------------------------------------------------------*/
-
-/*-----------------------tela-suporte------------------------*/
-.headerTelaSuporte {
+/* ----------------------------- CABEÇALHO ---------------------------- */
+.home-reservas-cabecalho {
+    background: linear-gradient(90deg, #163b8c 0%, #2a65db 50%, #163b8c 100%);
+    height: 115px;
     display: flex;
     align-items: center;
-    gap: 20px;
-    width: 100%; 
-    background-color: rgb(86, 86, 90);
-    font-size: 25px;
-    box-shadow: 2px 2px 10px black;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
 }
 
-.iconeNavSuporte {
-    width: 42px;       
-    height: auto;      
-    display: block;    
-}
-body.telaSuporte{
-    margin: 0;
+.home-reservas-titulo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    font-weight: normal;
+    color: #ffffff;
+    letter-spacing: 1px;
 }
 
-a.linkTelaSuporte {
+.home-reservas-icones-topo {
+    position: absolute;
+    right: 35px;
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.home-reservas-link-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
 }
 
-nav.navTelaSuporte {
-    display: flex;
-    justify-content: space-between; 
-    align-items: center;            
-    width: 100%;                    
-    padding: 0 30px;                
-    box-sizing: border-box;
+.home-reservas-icone-ajuda {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    margin-bottom: 4px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-nav ul.navTelaSuporte {
-    display: flex;
-    justify-content: space-between;
-    list-style: none;
-    padding: 0 30px;
+.home-reservas-icone-ajuda:hover {
+    transform: scale(1.12);
+    opacity: 0.85;
 }
-.formSuporte {
+
+.home-reservas-icone-perfil {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-reservas-icone-perfil:hover {
+    transform: scale(1.08);
+}
+
+/* ----------------------- CONTEÚDO PRINCIPAL---------------------- */
+.home-reservas-conteudo {
+    flex: 1;
+    padding: 20px 35px 50px 35px;
+}
+
+.home-reservas-menu-topo {
+    display: flex;
+    align-items: center;
+}
+
+.home-reservas-icone-menu {
+    width: 42px;
+    height: 32px;
+    object-fit: contain;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.home-reservas-icone-menu:hover {
+    transform: scale(1.1);
+    opacity: 0.75;
+}
+
+/* Barra de Pesquisa */
+.home-reservas-barra-pesquisa {
+    max-width: 610px;
+    width: 100%;
+    margin: 15px auto 45px auto;
+    border: 1.5px solid #555555;
+    border-radius: 12px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.home-reservas-barra-pesquisa:hover,
+.home-reservas-barra-pesquisa:focus-within {
+    border-color: #163b8c;
+    box-shadow: 0 4px 12px rgba(22, 59, 140, 0.22);
+    transform: translateY(-1px);
+}
+
+.home-reservas-icone-lupa {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.home-reservas-barra-pesquisa:hover .home-reservas-icone-lupa,
+.home-reservas-barra-pesquisa:focus-within .home-reservas-icone-lupa {
+    transform: scale(1.08);
+}
+
+.home-reservas-campo-pesquisa {
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 14px;
+    font-size: 20px;
+    color: #333333;
+}
+
+.home-reservas-campo-pesquisa::placeholder {
+    color: #777777;
+}
+
+/* Cards de Salas */
+.home-reservas-container-cards {
+    display: flex;
+    justify-content: flex-start; /* Faz os cards começarem sempre pela esquerda */
+    gap: 45px;
+    flex-wrap: wrap;
+    max-width: 1195px; /* Largura exata de 4 cards (265px) + 3 espaços (45px) */
+    margin: 0 auto;    /* Mantém o bloco inteiro centralizado na página */
+}
+
+.home-reservas-card {
+    width: 265px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
+    background-color: #efefef;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-reservas-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 22px rgba(22, 59, 140, 0.28);
+}
+
+.home-reservas-card-topo {
+    background-color: #1f2d4d;
+    padding: 16px 16px 14px 16px;
+    text-align: center;
+    transition: background-color 0.25s ease;
+}
+
+.home-reservas-card:hover .home-reservas-card-topo {
+    background-color: #273b66;
+}
+
+.home-reservas-card-imagem {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 14px;
+    background-color: #b8bcc2;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.home-reservas-card:hover .home-reservas-card-imagem {
+    transform: scale(1.03);
+    filter: brightness(1.06);
+}
+
+.home-reservas-card-titulo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+.home-reservas-card-corpo {
+    padding: 16px 16px 26px 16px;
+    color: #000000;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.home-reservas-card-capacidade {
+    margin-bottom: 14px;
+}
+
+/* ----------------------------------- RODAPÉ ------------------------------------ */
+.home-reservas-rodape {
+    background: linear-gradient(90deg, #163b8c 0%, #2a65db 50%, #163b8c 100%);
+    color: #ffffff;
+    min-height: 135px;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Agrupa os 3 blocos no centro do rodapé */
+    gap: 150px;              /* Controla a distância entre links, textos e logo */
+    flex-wrap: wrap;
+}
+
+.home-reservas-rodape-links {
     display: flex;
     flex-direction: column;
-    align-items: center;      
-    gap: 15px;
-    margin-top: 40px;
-    width: 100%;             
+    gap: 10px;
+    font-size: 15px;
+    font-weight: normal;
 }
 
-input.mainTelaSuport {
+.home-reservas-rodape-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.home-reservas-rodape-link:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+.home-reservas-rodape-info {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.home-reservas-rodape-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-reservas-logo-imagem {
+    width: 115px;
+    height: 100px;
+    object-fit: contain;
     display: block;
-    width: 50%;
-    height: 40px;
-    border-width: 2px;
-    border: 1px solid black;
-    border-radius: 40px;
-    padding: 0 12px;
-    box-sizing: border-box;
-    margin: 0 auto 15px auto;     
+    transition: transform 0.25s ease;
 }
 
-textarea.mainSuportCommentBox {
-    display: block;
-    width: 40%;
-    height: 300px;
-    padding: 12px;
-    box-sizing: border-box;
-    resize: none;
-    font-family: sans-serif;
-    margin: 5px auto 5px auto;  
+.home-reservas-logo-imagem:hover {
+    transform: scale(1.05);
 }
+/*------------------------------------------------------------------------*/
 
-button.mainSuportButton {
-    display: block;
-    width: 50%;
-    height: 40px;
-    background-color: green;
-    color: aliceblue;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    margin: 10px auto 0 auto;     
-}
-/*----------------------------------------------------*/
+/*==========================================================
+-----------------------------------tela-Login-------------<>
+===========================================================*/
 
-/*-------------tela-Login-------------*/
 .login-pagina,
 .login-pagina * {
   margin: 0;
@@ -474,7 +966,10 @@ body.login-pagina {
 }
 /*---------------------------------------*/
 
-/*-----------------------tela-suporte-salas------------------------*/
+/*===============================================================================
+------------------------------------------tela-suporte-salas-----------------------<>
+=======================================================================================*/
+
 .body-suporte-salas,
 .body-suporte-salas * {
   box-sizing: border-box;
