@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRoons - Agendamentos</title>
+  <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="body-agendamentos">
+
+  <!-- Cabeçalho -->
+  <header class="header-agendamentos">
+    <div class="espaco-header-agendamentos"></div>
+
+    <div class="logo-agendamentos">
+      <img class="icone-logo-agendamentos" src="../Bookroom.ico" alt="Logo BookRoons">
+      <h1 class="titulo-logo-agendamentos">BookRoons</h1>
+    </div>
+
+    <div class="acoes-header-agendamentos">
+      <button type="button" class="btn-icone-agendamentos btn-ajuda-agendamentos" title="Ajuda">?</button>
+      <button type="button" class="btn-perfil-agendamentos" title="Perfil">&#128100;</button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <div class="layout-agendamentos">
+
+    <!-- Barra Lateral Esquerda -->
+    <aside class="sidebar-agendamentos">
+      <button type="button" class="btn-menu-agendamentos" title="Menu">&#9776;</button>
+    </aside>
+
+    <!-- Área Central do Formulário -->
+    <main class="main-agendamentos">
+      <form class="form-agendamentos" action="#" method="POST">
+
+        <!-- Parte Superior: Imagem da Sala + Campos -->
+        <div class="topo-form-agendamentos">
+
+          <!-- Upload / Prévia da Sala -->
+          <label class="sala-upload-agendamentos" title="Clique para enviar uma foto da sala ou laboratório">
+            <input type="file" class="input-arquivo-agendamentos" accept="image/*">
+            <span class="icone-sala-agendamentos">&#128300;&#129514;</span>
+          </label>
+
+          <!-- Campos à Direita -->
+          <div class="campos-direita-agendamentos">
+            <input type="text" class="input-nome-sala-agendamentos" name="nome-sala" placeholder="Nome do laboratório" required>
+
+            <div class="linha-capacidade-agendamentos">
+              <label for="capacidade-agendamentos" class="label-capacidade-agendamentos">Capacidade de pessoas:</label>
+              <input type="number" id="capacidade-agendamentos" class="input-capacidade-agendamentos" name="capacidade" value="" min="1">
+            </div>
+
+            <!-- Equipamentos (linha inicial + 1 bloco extra via checkbox/CSS) -->
+            <div class="lista-equipamentos-agendamentos">
+              <input type="checkbox" id="toggle-equipamento-agendamentos" class="toggle-equipamento-agendamentos">
+
+              <div class="linha-equipamento-agendamentos">
+                <input type="number" class="input-qtd-equipamento-agendamentos" name="qtd-equipamento[]" placeholder="Qtd" min="1" title="Quantidade do equipamento">
+                <span class="separador-x-agendamentos">x</span>
+                <input type="text" class="input-nome-equipamento-agendamentos" name="nome-equipamento[]" placeholder="Equipamentos">
+                <label for="toggle-equipamento-agendamentos" class="btn-mais-equipamento-agendamentos" title="Mostrar/ocultar campo extra de equipamento">+</label>
+              </div>
+
+              <div class="linha-equipamento-extra-agendamentos">
+                <input type="number" class="input-qtd-equipamento-agendamentos" name="qtd-equipamento[]" placeholder="Qtd" min="1" title="Quantidade do equipamento">
+                <span class="separador-x-agendamentos">x</span>
+                <input type="text" class="input-nome-equipamento-agendamentos" name="nome-equipamento[]" placeholder="Equipamentos">
+              </div>
+            </div>
+
+            <!-- Botões Limpar e Concluir -->
+            <div class="botoes-agendamentos">
+              <button type="reset" class="btn-limpar-agendamentos">Limpar</button>
+              <button type="submit" class="btn-concluir-agendamentos">Concluir</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Parte Inferior: Descrição da Sala -->
+        <textarea class="textarea-descricao-agendamentos" name="descricao" placeholder="Digite uma descrição da sala..." required></textarea>
+
+      </form>
+    </main>
+
+    <!-- Barra Lateral Direita (Início) -->
+    <aside class="sidebar-direita-agendamentos">
+      <a href="biblioteca.html" class="btn-home-agendamentos" title="Início">&#8962;</a>
+    </aside>
+
+  </div>
+
+</body>
+</html>
