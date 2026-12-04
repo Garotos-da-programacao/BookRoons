@@ -743,8 +743,6 @@ body.login-pagina {
   display: flex;
   flex-direction: column;
 }
-
-/* Cabeçalho verde com radial-gradient acima da sombra */
 .login-cabecalho {
   position: relative;
   z-index: 2;
@@ -772,7 +770,6 @@ body.login-pagina {
   font-size: 2.1rem;
 }
 
-/* Layout em 2 colunas até o fim da tela */
 .login-grade {
   flex: 1;
   display: grid;
@@ -780,7 +777,6 @@ body.login-pagina {
   min-height: calc(100vh - 96px);
 }
 
-/* Coluna esquerda: formulário */
 .login-coluna-formulario {
   display: flex;
   align-items: center;
@@ -812,7 +808,6 @@ body.login-pagina {
   align-items: center;
 }
 
-/* Seletor Aluno / Professor com :checked */
 .login-seletor-perfil {
   display: inline-flex;
   border: 1px solid #333333;
@@ -845,7 +840,6 @@ body.login-pagina {
   font-weight: 600;
 }
 
-/* Campos arredondados */
 .login-campo {
   width: 100%;
   height: 42px;
@@ -886,7 +880,6 @@ body.login-pagina {
   text-decoration: underline;
 }
 
-/* Botão Efetuar Login */
 .login-botao-entrar {
   background-color: #77ad63;
   color: #111111;
@@ -910,7 +903,6 @@ body.login-pagina {
   color: #111111;
 }
 
-/* Botão Continuar com Google */
 .login-botao-google {
   width: 100%;
   height: 44px;
@@ -940,7 +932,6 @@ body.login-pagina {
   display: block;
 }
 
-/* Coluna direita: sombra projetada para a esquerda sobre o fundo branco */
 .login-coluna-imagem {
   position: relative;
   z-index: 1;
