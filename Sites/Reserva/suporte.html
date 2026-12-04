@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRoons - Suporte</title>
+  <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="body-suporte-salas">
+
+  <!-- Cabeçalho -->
+  <header class="header-suporte-salas">
+    <div class="espaco-header-suporte-salas"></div>
+
+    <div class="logo-suporte-salas">
+      <img class="icone-logo-suporte-salas" src="../Bookroom.ico" alt="Logo BookRoons">
+      <h1 class="titulo-logo-suporte-salas">BookRoons</h1>
+    </div>
+
+    <div class="acoes-header-suporte-salas">
+      <button type="button" class="btn-icone-suporte-salas btn-ajuda-suporte-salas" title="Ajuda">?</button>
+      <button type="button" class="btn-icone-suporte-salas" title="Notificações">&#128276;</button>
+      <button type="button" class="btn-perfil-suporte-salas" title="Perfil">&#128100;</button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <div class="layout-suporte-salas">
+
+    <!-- Barra Lateral Esquerda -->
+    <aside class="sidebar-suporte-salas">
+      <button type="button" class="btn-menu-suporte-salas" title="Menu">&#9776;</button>
+    </aside>
+
+    <!-- Área Central -->
+    <main class="main-suporte-salas">
+
+      <div class="cabecalho-pagina-suporte-salas">
+        <h2 class="titulo-pagina-suporte-salas">Central de Suporte</h2>
+        <p class="subtitulo-pagina-suporte-salas">Teve algum problema ou sugestão? Envie uma mensagem para nossa equipe.</p>
+      </div>
+
+      <div class="conteudo-grid-suporte-salas">
+
+        <!-- Coluna Esquerda: Formulário -->
+        <section class="card-form-suporte-salas">
+          <h3 class="titulo-secao-suporte-salas">Envie sua mensagem</h3>
+
+          <form class="form-suporte-salas" action="#" method="POST">
+            <div class="campo-suporte-salas">
+              <label for="nome-suporte" class="label-suporte-salas">Nome completo</label>
+              <input type="text" id="nome-suporte" class="input-suporte-salas" name="nome" placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="linha-dupla-suporte-salas">
+              <div class="campo-suporte-salas">
+                <label for="email-suporte" class="label-suporte-salas">E-mail</label>
+                <input type="email" id="email-suporte" class="input-suporte-salas" name="email" placeholder="seuemail@exemplo.com" required>
+              </div>
+
+              <div class="campo-suporte-salas">
+                <label for="telefone-suporte" class="label-suporte-salas">Telefone</label>
+                <input type="tel" id="telefone-suporte" class="input-suporte-salas" name="telefone" placeholder="(00) 00000-0000">
+              </div>
+            </div>
+
+            <div class="campo-suporte-salas">
+              <label for="assunto-suporte" class="label-suporte-salas">Assunto</label>
+              <select id="assunto-suporte" class="select-suporte-salas" name="assunto" required>
+                <option value="">Selecione um assunto...</option>
+                <option value="conta">Problemas com minha conta</option>
+                <option value="livro">Erro ao cadastrar livro</option>
+                <option value="acervo">Dúvida sobre o acervo</option>
+                <option value="sugestao">Sugestão de melhoria</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="campo-suporte-salas">
+              <label for="mensagem-suporte" class="label-suporte-salas">Mensagem</label>
+              <textarea id="mensagem-suporte" class="textarea-suporte-salas" name="mensagem" placeholder="Descreva com detalhes como podemos ajudar..." required></textarea>
+            </div>
+
+            <div class="botoes-form-suporte-salas">
+              <button type="reset" class="btn-limpar-suporte-salas">Limpar</button>
+              <button type="submit" class="btn-enviar-suporte-salas">Enviar mensagem</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Coluna Direita: Contato + Dúvidas Frequentes -->
+        <aside class="coluna-info-suporte-salas">
+
+          <div class="card-info-suporte-salas">
+            <h3 class="titulo-secao-suporte-salas">Canais de Atendimento</h3>
+            <p class="texto-info-suporte-salas"><strong>E-mail:</strong> Book&amp;roons@gmail.com</p>
+            <p class="texto-info-suporte-salas"><strong>Telefone:</strong> +99 45 91234-1232</p>
+            <p class="texto-info-suporte-salas"><strong>Horário:</strong> Seg. a Sex., das 08h às 18h</p>
+          </div>
+
+          <div class="card-faq-suporte-salas">
+            <h3 class="titulo-secao-suporte-salas">Dúvidas Frequentes</h3>
+
+            <details class="item-faq-suporte-salas">
+              <summary class="pergunta-faq-suporte-salas">Como cadastro um novo livro?</summary>
+              <p class="resposta-faq-suporte-salas">Acesse a aba de Cadastro de Livro pelo menu lateral, preencha o título, autor, gênero, avaliação e clique em Concluir.</p>
+            </details>
+
+            <details class="item-faq-suporte-salas">
+              <summary class="pergunta-faq-suporte-salas">Esqueci minha senha, o que faço?</summary>
+              <p class="resposta-faq-suporte-salas">Envie uma mensagem pelo formulário ao lado selecionando "Problemas com minha conta" para solicitar a redefinição.</p>
+            </details>
+
+            <details class="item-faq-suporte-salas">
+              <summary class="pergunta-faq-suporte-salas">Posso editar uma avaliação depois?</summary>
+              <p class="resposta-faq-suporte-salas">Sim, basta abrir o livro no acervo da Biblioteca e atualizar a nota desejada.</p>
+            </details>
+          </div>
+
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Margem Lateral Direita -->
+    <div class="margem-direita-suporte-salas"></div>
+
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="footer-suporte-salas">
+    <div class="links-footer-suporte-salas">
+      <a href="#" class="link-footer-suporte-salas">Git-hub</a>
+      <a href="#" class="link-footer-suporte-salas">Ajuda</a>
+    </div>
+
+    <div class="contato-footer-suporte-salas">
+      <p class="texto-footer-suporte-salas">E-mail: Book&amp;roons@gmail.com</p>
+      <p class="texto-footer-suporte-salas">Telefone: +99 45 91234-1232</p>
+      <p class="texto-footer-suporte-salas">Todos os direitos reservados ao BookRoons</p>
+    </div>
+
+    <img class="logo-footer-suporte-salas" src="../Bookroom.ico" alt="Logo BookRoons">
+  </footer>
+
+</body>
+</html>
