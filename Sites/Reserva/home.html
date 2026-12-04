@@ -1,14 +1,112 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRooms</title>
-
-    <link rel="shortcut icon" href="../Bookroom.ico" type="image/x-icon">
+    <title>Agendamentos - BookRooms</title>
     <link rel="stylesheet" href="../style.css">
 </head>
-<body>
-    
+<body class="home-reservas-pagina">
+
+    <!-- Cabeçalho -->
+    <header class="home-reservas-cabecalho">
+        <h1 class="home-reservas-titulo">Agendamentos</h1>
+
+        <div class="home-reservas-icones-topo">
+            <a href="#" class="home-reservas-link-icone" title="Ajuda">
+                <img src="../imagens/ajuda_icon.png" alt="Ajuda" class="home-reservas-icone-ajuda">
+            </a>
+            <a href="#" class="home-reservas-link-icone" title="Perfil">
+                <img src="../imagens/user_icon.webp" alt="Perfil" class="home-reservas-icone-perfil">
+            </a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="home-reservas-conteudo">
+        <!-- Ícone de Menu -->
+        <div class="home-reservas-menu-topo">
+            <a href="#" class="home-reservas-link-icone" title="Menu">
+                <img src="../imagens/menu_icon.png" alt="Menu" class="home-reservas-icone-menu">
+            </a>
+        </div>
+
+        <!-- Barra de Pesquisa -->
+        <div class="home-reservas-barra-pesquisa">
+            <img src="../imagens/lupa_icone.png" alt="Pesquisar" class="home-reservas-icone-lupa">
+            <input type="text" placeholder="Pesquisar" class="home-reservas-campo-pesquisa">
+        </div>
+
+        <!-- Grade de Cards de Salas -->
+        <section class="home-reservas-container-cards">
+            <!-- Card 1 -->
+            <div class="home-reservas-card">
+                <div class="home-reservas-card-topo">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAPd1G8WYwpr8jyjDmsPbHD-Qia8m1wGzhNfoS2E-h4YaFJxLaJR-qehCd&s=10" alt="Maker" class="home-reservas-card-imagem">
+                    <h2 class="home-reservas-card-titulo">Maker</h2>
+                </div>
+                <div class="home-reservas-card-corpo">
+                    <p class="home-reservas-card-capacidade"><strong>Capacidade:</strong> 29 Pessoas</p>
+                    <p class="home-reservas-card-descricao"><strong>Descrição:</strong> Possui ferramentas para utensílio manual como...</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="home-reservas-card">
+                <div class="home-reservas-card-topo">
+                    <img src="https://media.istockphoto.com/id/1495883682/pt/foto/modern-classroom-with-computer-monitors-situated-on-desks.jpg?s=612x612&w=0&k=20&c=V9fCL6UlhFp1SJ0OKr6DHv7Le9R2uClwSR-PdBAh6UQ=" alt="Informática" class="home-reservas-card-imagem">
+                    <h2 class="home-reservas-card-titulo">Informática</h2>
+                </div>
+                <div class="home-reservas-card-corpo">
+                    <p class="home-reservas-card-capacidade"><strong>Capacidade:</strong> 23 Pessoas</p>
+                    <p class="home-reservas-card-descricao"><strong>Descrição:</strong> Possui ferramentas para utensílio manual como...</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="home-reservas-card">
+                <div class="home-reservas-card-topo">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNoXAUqQhegkVP1MwVUVhLfWvVpSH0PqgfJB6GG12AJw&s=10" alt="Laboratório" class="home-reservas-card-imagem">
+                    <h2 class="home-reservas-card-titulo">laboratório</h2>
+                </div>
+                <div class="home-reservas-card-corpo">
+                    <p class="home-reservas-card-capacidade"><strong>Capacidade:</strong> 35 Pessoas</p>
+                    <p class="home-reservas-card-descricao"><strong>Descrição:</strong> Possui ferramentas para utensílio manual como...</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="home-reservas-card">
+                <div class="home-reservas-card-topo">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6i9pH1HJ7or742HiOtfDkFwykuwDhu-M00UG8YscR4FEZbM3r6UEqXCTI&s=10" alt="Auditório" class="home-reservas-card-imagem">
+                    <h2 class="home-reservas-card-titulo">Auditório</h2>
+                </div>
+                <div class="home-reservas-card-corpo">
+                    <p class="home-reservas-card-capacidade"><strong>Capacidade:</strong> 35 Pessoas</p>
+                    <p class="home-reservas-card-descricao"><strong>Descrição:</strong> Possui ferramentas para utensílio manual como...</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="home-reservas-rodape">
+        <div class="home-reservas-rodape-links">
+            <a href="https://github.com/Garotos-da-programacao/BookRoons" class="home-reservas-rodape-link">Git-hub</a>
+            <a href="" class="home-reservas-rodape-link">Ajuda</a>
+        </div>
+
+        <div class="home-reservas-rodape-info">
+            <p>E-mail: Book&amp;roons@gmail.com</p>
+            <p>Telefone: +99 45 91234-1232</p>
+            <p>Todos os direitos reservados ao BookRooms</p>
+        </div>
+
+        <div class="home-reservas-rodape-logo">
+            <img src="../imagens/icone_site.png" alt="Logo BookRooms" class="home-reservas-logo-imagem">
+        </div>
+    </footer>
+
 </body>
 </html>
