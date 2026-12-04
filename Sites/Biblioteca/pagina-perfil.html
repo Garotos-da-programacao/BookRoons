@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRoons - Perfil</title>
+  <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="body-perfil">
+
+  <!-- Cabeçalho -->
+  <header class="header-perfil">
+    <!-- Informações do Usuário (Esquerda) -->
+    <div class="usuario-header-perfil">
+      <div class="avatar-usuario-perfil">&#128100;</div>
+      <div class="dados-usuario-perfil">
+        <p class="nome-usuario-perfil">Marcio Ribeiro da Silva</p>
+        <p class="email-usuario-perfil">Marcio_ribeiro@gmail.com</p>
+      </div>
+    </div>
+
+    <!-- Logo Central -->
+    <div class="logo-perfil">
+      <img class="icone-logo-perfil" src="../Bookroom.ico" alt="Logo BookRoons">
+      <h1 class="titulo-logo-perfil">BookRoons</h1>
+    </div>
+
+    <!-- Ações e Pesquisa (Direita) -->
+    <div class="direita-header-perfil">
+      <div class="acoes-header-perfil">
+        <button type="button" class="btn-icone-perfil btn-ajuda-perfil" title="Ajuda">?</button>
+        <button type="button" class="btn-icone-perfil" title="Notificações">&#128276;</button>
+      </div>
+      <div class="busca-header-perfil">
+        <span class="icone-busca-perfil">&#128269;</span>
+        <input type="text" class="input-busca-perfil" placeholder="Pesquisar...">
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-perfil">
+
+    <!-- Seção 1: Livros Pendentes -->
+    <section class="secao-pendentes-perfil">
+      <div class="topo-pendentes-perfil">
+        <h2 class="titulo-secao-perfil">Livros pendentes</h2>
+        <button type="button" class="btn-menu-perfil" title="Menu">&#9776;</button>
+      </div>
+
+      <div class="lista-pendentes-perfil">
+
+        <!-- Card Pendente Normal -->
+        <article class="card-pendente-perfil">
+          <div class="corpo-pendente-perfil">
+            <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Quixote">
+            <div class="info-pendente-perfil">
+              <p class="label-devolucao-perfil">Data de devolução</p>
+              <time class="data-devolucao-perfil" datetime="2026-12-18">18/12/2026</time>
+              <div class="botoes-pendente-perfil">
+                <button type="button" class="btn-verde-perfil">Renovar</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="divisor-vertical-perfil"></div>
+
+        <!-- Card Pendente Atrasado -->
+        <article class="card-pendente-perfil">
+          <div class="faixa-atrasado-perfil">/ &nbsp;&nbsp; ATRASADO &nbsp;&nbsp; /</div>
+          <div class="corpo-pendente-perfil">
+            <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Casmurro">
+            <div class="info-pendente-perfil">
+              <p class="label-devolucao-perfil">Data de devolução</p>
+              <time class="data-devolucao-perfil" datetime="2026-11-20">20/11/2026</time>
+              <div class="botoes-pendente-perfil">
+                <button type="button" class="btn-verde-perfil">Renovar</button>
+                <a href="suporte.html" class="btn-verde-perfil">Suporte</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Seção 2: Favoritos e Histórico -->
+    <section class="secao-acervo-perfil">
+
+      <!-- Favoritos -->
+      <div class="bloco-lista-perfil">
+        <h2 class="titulo-secao-perfil">Favoritos</h2>
+        <div class="grid-cards-perfil">
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Quixote">
+            <p class="titulo-card-perfil">O Engenhoso Fidalgo Dom Quixote de la Mancha</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Casmurro">
+            <p class="titulo-card-perfil">Dom Casmurro</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Pequeno Príncipe">
+            <p class="titulo-card-perfil">O Pequeno Príncipe</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa 1984">
+            <p class="titulo-card-perfil">1984</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Jogos Vorazes">
+            <p class="titulo-card-perfil">Jogos Vorazes</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Memórias Póstumas de Brás Cubas">
+            <p class="titulo-card-perfil">Memórias Póstumas de Brás Cubas</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Orgulho e Preconceito">
+            <p class="titulo-card-perfil">Orgulho e Preconceito</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa A Metamorfose">
+            <p class="titulo-card-perfil">A Metamorfose</p>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Histórico -->
+      <div class="bloco-lista-perfil">
+        <h2 class="titulo-secao-perfil">Histórico</h2>
+        <div class="grid-cards-perfil">
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Cortiço">
+            <p class="titulo-card-perfil">O Cortiço</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Capitães da Areia">
+            <p class="titulo-card-perfil">Capitães da Areia</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa A Revolução dos Bichos">
+            <p class="titulo-card-perfil">A Revolução dos Bichos</p>
+          </article>
+
+          <article class="card-livro-perfil">
+            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Hobbit">
+            <p class="titulo-card-perfil">O Hobbit</p>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer-perfil">
+    <div class="links-footer-perfil">
+      <a href="#" class="link-footer-perfil">Git-hub</a>
+      <a href="suporte.html" class="link-footer-perfil">Ajuda</a>
+    </div>
+
+    <div class="contato-footer-perfil">
+      <p class="texto-footer-perfil">E-mail: Book&amp;roons@gmail.com</p>
+      <p class="texto-footer-perfil">Telefone: +99 45 91234-1232</p>
+      <p class="texto-footer-perfil">Todos os direitos reservados ao BookRoons</p>
+    </div>
+
+    <img class="logo-footer-perfil" src="../Bookroom.ico" alt="Logo BookRoons">
+  </footer>
+
+</body>
+</html>

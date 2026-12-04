@@ -1,33 +1,49 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRooms</title>
-
-    <link rel="shortcut icon" href="../Bookroom.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRoons - Cadastro</title>
+  <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css">
 </head>
-<body>
-    <header>
-        <h1 id="titulo">Cadastro</h1>
-    </header>
+<body class="body-cadastro">
 
-    <main>
+  <!-- Cabeçalho -->
+  <header class="header-cadastro">
+    <div class="logo-cadastro">
+      <img class="icone-logo-cadastro" src="../Bookroom.ico" alt="Logo BookRoons">
+      <h1 class="titulo-logo-cadastro">BookRoons</h1>
+    </div>
+  </header>
 
-        <form class="formulario">
-            <label for="usuario">Informações de contato</label>
-            <input type="text" id="usuario" name="usuario" placeholder="Telefone/Email">
+  <!-- Conteúdo Principal -->
+  <main class="main-cadastro">
+    
+    <!-- Lado Esquerdo: Formulário -->
+    <section class="secao-form-cadastro">
+      <div class="box-form-cadastro">
+        <h2 class="titulo-cadastro">Cadastro</h2>
 
-            <label for="senha">Senha</label>
-            <input type="password" id="senha" name="senha" placeholder="Senha " >
-
+        <form class="form-cadastro" action="#" method="POST">
+          <input type="text" class="input-cadastro" name="email-telefone" placeholder="Email/Telefone" required>
+          <input type="password" class="input-cadastro" name="senha" placeholder="Senha" required>
+          <button type="submit" onclick="window.location.href='index.html'"class="btn-enviar-cadastro">Cadastrar-se</button>
         </form>
 
-       
-        <button type="submit" class="botao-cadastro" >Cadastrar com Google</button>
-        <p id="separacao-entre-botoes">OU</p>
-        <button type="submit" class="botao-cadastro" >Cadastrar</button>
+        <p class="ou-cadastro">OU</p>
 
-    </main>
+        <button type="button" class="btn-google-cadastro">
+          <span>Continuar com Google</span>
+          <img class="icone-google-cadastro" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Logo do Google" width="28" height="28">
+        </button>
+      </div>
+    </section>
+
+    <!-- Lado Direito: Imagem -->
+    <section class="secao-imagem-cadastro"></section>
+
+  </main>
+
+</body>
 </html>

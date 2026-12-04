@@ -1,14 +1,191 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRooms</title>
-
-    <link rel="shortcut icon" href="../Bookroom.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRoons - Biblioteca</title>
+  <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="body-biblioteca">
+
+  <!-- Cabeçalho -->
+  <header class="header-biblioteca">
+    <div class="espaco-header-biblioteca"></div>
+
+    <div class="logo-biblioteca">
+      <img class="icone-logo-biblioteca" src="../Bookroom.ico" alt="Logo BookRoons">
+      <h1 class="titulo-logo-biblioteca">Biblioteca</h1>
+    </div>
+
+    <div class="acoes-header-biblioteca">
+      <button type="button" class="btn-icone-biblioteca btn-ajuda-biblioteca" title="Ajuda">?</button>
+      <button type="button" class="btn-icone-biblioteca" title="Notificações">&#128276;</button>
+      <button type="button" class="btn-perfil-biblioteca" title="Perfil">&#128100;</button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <div class="layout-biblioteca">
     
+    <!-- Barra Lateral Esquerda -->
+    <aside class="sidebar-biblioteca">
+      <button type="button" class="btn-menu-biblioteca" title="Menu">&#9776;</button>
+    </aside>
+
+    <!-- Área Central do Acervo -->
+    <main class="main-biblioteca">
+
+      <!-- Barra de Pesquisa -->
+      <div class="busca-biblioteca">
+        <span class="icone-busca-biblioteca">&#128269;</span>
+        <input type="text" class="input-busca-biblioteca" placeholder="pesquisar...">
+      </div>
+
+      <!-- Filtros por Gênero -->
+      <div class="filtros-biblioteca">
+        <label class="filtro-item-biblioteca">
+          <input type="checkbox" class="checkbox-biblioteca"> Aventura
+        </label>
+        <label class="filtro-item-biblioteca">
+          <input type="checkbox" class="checkbox-biblioteca"> Ficção
+        </label>
+        <label class="filtro-item-biblioteca">
+          <input type="checkbox" class="checkbox-biblioteca"> Romance
+        </label>
+        <label class="filtro-item-biblioteca">
+          <input type="checkbox" class="checkbox-biblioteca"> Ação
+        </label>
+        <label class="filtro-item-biblioteca">
+          <input type="checkbox" class="checkbox-biblioteca"> Comédia
+        </label>
+        <label class="filtro-item-biblioteca">
+          <input type="checkbox" class="checkbox-biblioteca"> Paródia
+        </label>
+      </div>
+
+      <!-- Grade de Livros (8 cards) -->
+      <section class="grid-livros-biblioteca">
+
+        <!-- Card 1 -->
+        <article class="card-livro-biblioteca">
+          <div class="topo-card-biblioteca">
+            <h3 class="titulo-livro-biblioteca">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+            <img class="capa-livro-biblioteca" src="../capa-livro.jpg" alt="Capa do livro">
+          </div>
+          <div class="base-card-biblioteca">
+            <div class="estrelas-biblioteca">★★★★<span class="estrela-vazia-biblioteca">★</span></div>
+            <p class="descricao-livro-biblioteca">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card-livro-biblioteca">
+          <div class="topo-card-biblioteca">
+            <h3 class="titulo-livro-biblioteca">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+            <img class="capa-livro-biblioteca" src="../capa-livro.jpg" alt="Capa do livro">
+          </div>
+          <div class="base-card-biblioteca">
+            <div class="estrelas-biblioteca">★★★★<span class="estrela-vazia-biblioteca">★</span></div>
+            <p class="descricao-livro-biblioteca">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card-livro-biblioteca">
+          <div class="topo-card-biblioteca">
+            <h3 class="titulo-livro-biblioteca">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+            <img class="capa-livro-biblioteca" src="../capa-livro.jpg" alt="Capa do livro">
+          </div>
+          <div class="base-card-biblioteca">
+            <div class="estrelas-biblioteca">★★★★<span class="estrela-vazia-biblioteca">★</span></div>
+            <p class="descricao-livro-biblioteca">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card-livro-biblioteca">
+          <div class="topo-card-biblioteca">
+            <h3 class="titulo-livro-biblioteca">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+            <img class="capa-livro-biblioteca" src="../capa-livro.jpg" alt="Capa do livro">
+          </div>
+          <div class="base-card-biblioteca">
+            <div class="estrelas-biblioteca">★★★★<span class="estrela-vazia-biblioteca">★</span></div>
+            <p class="descricao-livro-biblioteca">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card-livro-biblioteca">
+          <div class="topo-card-biblioteca">
+            <h3 class="titulo-livro-biblioteca">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+            <img class="capa-livro-biblioteca" src="../capa-livro.jpg" alt="Capa do livro">
+          </div>
+          <div class="base-card-biblioteca">
+            <div class="estrelas-biblioteca">★★★★<span class="estrela-vazia-biblioteca">★</span></div>
+            <p class="descricao-livro-biblioteca">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card-livro-biblioteca">
+          <div class="topo-card-biblioteca">
+            <h3 class="titulo-livro-biblioteca">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+            <img class="capa-livro-biblioteca" src="../capa-livro.jpg" alt="Capa do livro">
+          </div>
+          <div class="base-card-biblioteca">
+            <div class="estrelas-biblioteca">★★★★<span class="estrela-vazia-biblioteca">★</span></div>
+            <p class="descricao-livro-biblioteca">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="card-livro-biblioteca">
+          <div class="topo-card-biblioteca">
+            <h3 class="titulo-livro-biblioteca">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+            <img class="capa-livro-biblioteca" src="../capa-livro.jpg" alt="Capa do livro">
+          </div>
+          <div class="base-card-biblioteca">
+            <div class="estrelas-biblioteca">★★★★<span class="estrela-vazia-biblioteca">★</span></div>
+            <p class="descricao-livro-biblioteca">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="card-livro-biblioteca">
+          <div class="topo-card-biblioteca">
+            <h3 class="titulo-livro-biblioteca">O Engenhoso Fidalgo Dom Quixote da Mancha</h3>
+            <img class="capa-livro-biblioteca" src="../capa-livro.jpg" alt="Capa do livro">
+          </div>
+          <div class="base-card-biblioteca">
+            <div class="estrelas-biblioteca">★★★★<span class="estrela-vazia-biblioteca">★</span></div>
+            <p class="descricao-livro-biblioteca">Jogos Vorazes (2008), de Suzanne Collins, acompanha Katniss Everdeen em um...</p>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Margem Lateral Direita -->
+    <div class="margem-direita-biblioteca"></div>
+
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="footer-biblioteca">
+    <div class="links-footer-biblioteca">
+      <a href="#" class="link-footer-biblioteca">Git-hub</a>
+      <a href="#" class="link-footer-biblioteca">Ajuda</a>
+    </div>
+
+    <div class="contato-footer-biblioteca">
+      <p class="texto-footer-biblioteca">E-mail: Book&amp;roons@gmail.com</p>
+      <p class="texto-footer-biblioteca">Telefone: +99 45 91234-1232</p>
+      <p class="texto-footer-biblioteca">Todos os direitos reservados ao BookRoons</p>
+    </div>
+
+    <img class="logo-footer-biblioteca" src="../Bookroom.ico" alt="Logo BookRoons">
+  </footer>
+
 </body>
 </html>
