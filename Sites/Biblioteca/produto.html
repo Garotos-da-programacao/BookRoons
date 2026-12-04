@@ -72,18 +72,26 @@
 
                 <div class="detalhes">
 
-                    <h2>O engenhoso fidalgo Dom Quixote de la Mancha</h2>
+                    <h2 id="titulo-livro">
+                        O engenhoso fidalgo Dom Quixote de la Mancha
+                    </h2>
 
-                    <p><strong>Autor:</strong> Miguel de Cervantes</p>
+                    <p>
+                        <strong>Autor:</strong>
+                        <span id="autor-livro">Miguel de Cervantes</span>
+                    </p>
 
                     <p><strong>Categorias:</strong></p>
 
-                    <div class="categorias">
+                    <div class="categorias" id="categorias-livro">
                         <span>Romance</span>
                         <span>Paródia</span>
                     </div>
 
-                    <p><strong>Disponibilidade:</strong> 15 disponíveis</p>
+                    <p>
+                        <strong>Disponibilidade:</strong>
+                        <span id="disponibilidade-livro">15</span> disponíveis
+                    </p>
 
                     <!-- AVALIAÇÃO E EDIÇÃO -->
 
@@ -95,11 +103,11 @@
 
                         <div class="botoes-edicao">
 
-                            <button type="button" title="Editar">
+                            <button id="botao-editar" type="button" title="Editar">
                                 <img src="imagens/images (1).png" alt="Editar">
                             </button>
 
-                            <button type="button" title="Excluir">
+                            <button id="botao-excluir" type="button" title="Excluir">
                                 <img src="imagens/images.png" alt="Excluir">
                             </button>
 
@@ -113,9 +121,13 @@
 
                 <div class="acoes">
 
-                    <button type="button">Renovar livro</button>
+                    <button id="botao-renovar" type="button">
+                        Renovar livro
+                    </button>
 
-                    <button type="button">Reservar livro</button>
+                    <button id="botao-reservar" type="button">
+                        Reservar livro
+                    </button>
 
                 </div>
 
@@ -146,9 +158,12 @@
 
                 <h2>Deixe sua avaliação</h2>
 
-                <textarea placeholder="Escreva seu comentário..."></textarea>
+                <textarea id="campo-comentario"
+                    placeholder="Escreva seu comentário..."></textarea>
 
-                <button class="comentar" type="button">Comentar</button>
+                <button class="comentar" id="botao-comentar" type="button">
+                    Comentar
+                </button>
 
                 <h3 class="titulo-comentarios">
                     Comentários dos usuários
@@ -252,77 +267,113 @@
     </footer>
 
 
-    <!-- JAVASCRIPT DOS LIKES E DISLIKES -->
+    <!-- POP-UP DE CONFIRMAÇÃO E MENSAGENS -->
 
-    <script>
+    <div class="fundo-pop-up" id="pop-up-confirmacao" hidden>
 
-        const comentarios = document.querySelectorAll(".comentario");
+        <div class="pop-up">
 
-        comentarios.forEach(function(comentario) {
+            <button class="fechar-pop-up" id="fechar-confirmacao"
+                type="button" aria-label="Fechar">×</button>
 
-            const botaoCurtir = comentario.querySelector(".curtir");
-            const botaoNaoCurtir = comentario.querySelector(".nao-curtir");
+            <h2 id="titulo-pop-up">Confirmar ação</h2>
 
-            let voto = "";
+            <p id="mensagem-pop-up">
+                Deseja continuar?
+            </p>
 
-            botaoCurtir.addEventListener("click", function() {
+            <div class="botoes-pop-up">
 
-                const contador = botaoCurtir.querySelector("span");
-                const contadorNegativo = botaoNaoCurtir.querySelector("span");
+                <button class="botao-cancelar" id="cancelar-pop-up"
+                    type="button">
+                    Cancelar
+                </button>
 
-                if (voto === "curtir") {
+                <button class="botao-confirmar" id="confirmar-pop-up"
+                    type="button">
+                    Confirmar
+                </button>
 
-                    contador.textContent = Number(contador.textContent) - 1;
-                    voto = "";
+            </div>
 
-                } else {
+        </div>
 
-                    if (voto === "nao-curtir") {
-                        contadorNegativo.textContent =
-                            Number(contadorNegativo.textContent) - 1;
-                    }
-
-                    contador.textContent = Number(contador.textContent) + 1;
-                    voto = "curtir";
-
-                }
-
-                botaoCurtir.classList.toggle("ativo", voto === "curtir");
-                botaoNaoCurtir.classList.toggle("ativo", voto === "nao-curtir");
-
-            });
+    </div>
 
 
-            botaoNaoCurtir.addEventListener("click", function() {
+    <!-- POP-UP DE EDIÇÃO -->
 
-                const contador = botaoNaoCurtir.querySelector("span");
-                const contadorPositivo = botaoCurtir.querySelector("span");
+    <div class="fundo-pop-up" id="pop-up-edicao" hidden>
 
-                if (voto === "nao-curtir") {
+        <div class="pop-up pop-up-edicao">
 
-                    contador.textContent = Number(contador.textContent) - 1;
-                    voto = "";
+            <button class="fechar-pop-up" id="fechar-edicao"
+                type="button" aria-label="Fechar">×</button>
 
-                } else {
+            <h2>Editar livro</h2>
 
-                    if (voto === "curtir") {
-                        contadorPositivo.textContent =
-                            Number(contadorPositivo.textContent) - 1;
-                    }
+            <p>Altere as informações do livro abaixo.</p>
 
-                    contador.textContent = Number(contador.textContent) + 1;
-                    voto = "nao-curtir";
+            <form id="form-edicao">
 
-                }
+                <label for="editar-titulo">Título do livro</label>
+                <input type="text" id="editar-titulo" required>
 
-                botaoCurtir.classList.toggle("ativo", voto === "curtir");
-                botaoNaoCurtir.classList.toggle("ativo", voto === "nao-curtir");
+                <label for="editar-autor">Autor</label>
+                <input type="text" id="editar-autor" required>
 
-            });
+                <label for="editar-categorias">Categorias</label>
 
-        });
+                <div class="selecao-categorias">
 
-    </script>
+                    <select id="editar-categorias">
+                        <option value="">Selecione uma categoria</option>
+                    </select>
+
+                    <button type="button" id="adicionar-categoria">
+                        Adicionar
+                    </button>
+
+                </div>
+
+                <div id="categorias-selecionadas"></div>
+
+                <label for="editar-descricao">Descrição do livro</label>
+
+                <textarea id="editar-descricao"
+                    placeholder="Digite a descrição do livro..."
+                    rows="4" required></textarea>
+
+                <label for="editar-disponibilidade">
+                    Quantidade disponível
+                </label>
+
+                <input type="number" id="editar-disponibilidade"
+                    min="0" required>
+
+                <div class="botoes-pop-up">
+
+                    <button class="botao-cancelar" id="cancelar-edicao"
+                        type="button">
+                        Cancelar
+                    </button>
+
+                    <button class="botao-confirmar" type="submit">
+                        Salvar alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../script.js"></script>
 
 </body>
 
