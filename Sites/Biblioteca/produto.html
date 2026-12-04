@@ -1,14 +1,379 @@
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRooms</title>
 
-    <link rel="shortcut icon" href="../Bookroom.ico" type="image/x-icon">
+    <title>BookRooms - Livro</title>
+
     <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../Bookroom.ico" type="image/x-icon">
 </head>
-<body>
-    
+
+<body class="Tela livro">
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+<input type="text" placeholder="Pesquisar livros...">
+        <div class="logo">
+            <img src="imagens/IconeBookroons.png" alt="Logo BookRooms">
+            <span>BookRooms</span>
+        </div>
+
+        <div class="icones">
+
+            <a href="ajuda.html">
+                <img src="../imagens/ajuda_icon.png" alt="Ajuda">
+            </a>
+
+            <a href="notificacoes.html">
+                <img src="../imagens/nitification_icon.png" alt="Notificações">
+            </a>
+
+            <a href="perfil.html">
+                <img src="../imagens/perfil_icon.png" alt="Perfil">
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MENU LATERAL -->
+
+    <div class="menu-lateral">
+
+        <a href="menu.html">
+            <img src="imagens/7216128.png" alt="Menu">
+        </a>
+
+    </div>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <div class="layout-principal">
+
+        <main class="container">
+
+            <!-- INFORMAÇÕES DO LIVRO -->
+
+            <section class="informacoes-livro">
+
+                <img class="capa-livro"
+                     src="imagens/Domquixote.png"
+                     alt="Capa do livro Dom Quixote">
+
+                <div class="detalhes">
+
+                    <h2 id="titulo-livro">
+                        O engenhoso fidalgo Dom Quixote de la Mancha
+                    </h2>
+
+                    <p>
+                        <strong>Autor:</strong>
+                        <span id="autor-livro">Miguel de Cervantes</span>
+                    </p>
+
+                    <p><strong>Categorias:</strong></p>
+
+                    <div class="categorias" id="categorias-livro">
+                        <span>Romance</span>
+                        <span>Paródia</span>
+                    </div>
+
+                    <p>
+                        <strong>Disponibilidade:</strong>
+                        <span id="disponibilidade-livro">15</span> disponíveis
+                    </p>
+
+                    <!-- AVALIAÇÃO E EDIÇÃO -->
+
+                    <div class="linha-acoes">
+
+                        <div class="avaliacao">
+                            ⭐⭐⭐⭐⭐ 4.0
+                        </div>
+
+                        <div class="botoes-edicao">
+
+                            <button id="botao-editar" type="button" title="Editar">
+                                <img src="imagens/images (1).png" alt="Editar">
+                            </button>
+
+                            <button id="botao-excluir" type="button" title="Excluir">
+                                <img src="imagens/images.png" alt="Excluir">
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTÕES DE AÇÃO -->
+
+                <div class="acoes">
+
+                    <button id="botao-renovar" type="button">
+                        Renovar livro
+                    </button>
+
+                    <button id="botao-reservar" type="button">
+                        Reservar livro
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- DESCRIÇÃO DO LIVRO -->
+
+            <section class="descricao">
+
+                <h3>Descrição do livro</h3>
+
+                <p>
+                    Dom Quixote é uma obra clássica da literatura espanhola,
+                    escrita por Miguel de Cervantes. A história acompanha
+                    as aventuras de um homem que, inspirado pelos livros
+                    de cavalaria, decide se tornar um cavaleiro andante.
+                    Ao lado de seu fiel companheiro Sancho Pança, vive
+                    diversas aventuras e situações inesperadas.
+                </p>
+
+            </section>
+
+
+            <!-- ÁREA DE COMENTÁRIOS -->
+
+            <section class="area-comentarios">
+
+                <h2>Deixe sua avaliação</h2>
+
+                <textarea id="campo-comentario"
+                    placeholder="Escreva seu comentário..."></textarea>
+
+                <button class="comentar" id="botao-comentar" type="button">
+                    Comentar
+                </button>
+
+                <h3 class="titulo-comentarios">
+                    Comentários dos usuários
+                </h3>
+
+
+                <!-- PRIMEIRO COMENTÁRIO -->
+
+                <div class="comentario">
+
+                    <div class="usuario">
+
+                        <span class="avatar">J</span>
+
+                        <strong>João Silva</strong>
+
+                        <span class="estrelas">⭐⭐⭐⭐⭐</span>
+
+                    </div>
+
+                    <p>
+                        Um excelente livro! A história é divertida
+                        e apresenta reflexões interessantes.
+                    </p>
+
+                    <div class="acoes-comentario">
+
+                        <button class="curtir" type="button">
+                            👍 <span>0</span>
+                        </button>
+
+                        <button class="nao-curtir" type="button">
+                            👎 <span>0</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEGUNDO COMENTÁRIO -->
+
+                <div class="comentario">
+
+                    <div class="usuario">
+
+                        <span class="avatar">M</span>
+
+                        <strong>Maria Oliveira</strong>
+
+                        <span class="estrelas">⭐⭐⭐⭐</span>
+
+                    </div>
+
+                    <p>
+                        Uma leitura muito interessante e cheia
+                        de aventuras. Recomendo!
+                    </p>
+
+                    <div class="acoes-comentario">
+
+                        <button class="curtir" type="button">
+                            👍 <span>0</span>
+                        </button>
+
+                        <button class="nao-curtir" type="button">
+                            👎 <span>0</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <div class="logo-rodape">
+
+            <img src="imagens/IconeBookroons.png" alt="Logo BookRooms">
+
+            <span>BookRooms</span>
+
+        </div>
+
+        <p>Entre em contato conosco: suporte@bookrooms.com</p>
+        <p>Email: BookRoons@gmail.com</p>
+        <p>GitHub</p>
+
+        <p class="direitos">
+            © 2026 BookRooms - Todos os direitos reservados.
+        </p>
+
+    </footer>
+
+
+    <!-- POP-UP DE CONFIRMAÇÃO E MENSAGENS -->
+
+    <div class="fundo-pop-up" id="pop-up-confirmacao" hidden>
+
+        <div class="pop-up">
+
+            <button class="fechar-pop-up" id="fechar-confirmacao"
+                type="button" aria-label="Fechar">×</button>
+
+            <h2 id="titulo-pop-up">Confirmar ação</h2>
+
+            <p id="mensagem-pop-up">
+                Deseja continuar?
+            </p>
+
+            <div class="botoes-pop-up">
+
+                <button class="botao-cancelar" id="cancelar-pop-up"
+                    type="button">
+                    Cancelar
+                </button>
+
+                <button class="botao-confirmar" id="confirmar-pop-up"
+                    type="button">
+                    Confirmar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- POP-UP DE EDIÇÃO -->
+
+    <div class="fundo-pop-up" id="pop-up-edicao" hidden>
+
+        <div class="pop-up pop-up-edicao">
+
+            <button class="fechar-pop-up" id="fechar-edicao"
+                type="button" aria-label="Fechar">×</button>
+
+            <h2>Editar livro</h2>
+
+            <p>Altere as informações do livro abaixo.</p>
+
+            <form id="form-edicao">
+
+                <label for="editar-titulo">Título do livro</label>
+                <input type="text" id="editar-titulo" required>
+
+                <label for="editar-autor">Autor</label>
+                <input type="text" id="editar-autor" required>
+
+                <label for="editar-categorias">Categorias</label>
+
+                <div class="selecao-categorias">
+
+                    <select id="editar-categorias">
+                        <option value="">Selecione uma categoria</option>
+                    </select>
+
+                    <button type="button" id="adicionar-categoria">
+                        Adicionar
+                    </button>
+
+                </div>
+
+                <div id="categorias-selecionadas"></div>
+
+                <label for="editar-descricao">Descrição do livro</label>
+
+                <textarea id="editar-descricao"
+                    placeholder="Digite a descrição do livro..."
+                    rows="4" required></textarea>
+
+                <label for="editar-disponibilidade">
+                    Quantidade disponível
+                </label>
+
+                <input type="number" id="editar-disponibilidade"
+                    min="0" required>
+
+                <div class="botoes-pop-up">
+
+                    <button class="botao-cancelar" id="cancelar-edicao"
+                        type="button">
+                        Cancelar
+                    </button>
+
+                    <button class="botao-confirmar" type="submit">
+                        Salvar alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../script.js"></script>
+
 </body>
+
 </html>
