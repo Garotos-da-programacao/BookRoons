@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRoons - Agendamentos</title>
+  <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="body-grade-agendamentos">
+
+  <!-- Cabeçalho -->
+  <header class="header-grade-agendamentos">
+    <button type="button" class="btn-menu-header-grade-agendamentos" title="Menu">&#9776;</button>
+
+    <h1 class="titulo-header-grade-agendamentos">Agendamentos</h1>
+
+    <div class="acoes-header-grade-agendamentos">
+      <button type="button" class="btn-icone-grade-agendamentos btn-ajuda-grade-agendamentos" title="Ajuda">?</button>
+      <a href="perfil.html" class="btn-perfil-grade-agendamentos" title="Perfil">&#128100;</a>
+    </div>
+  </header>
+
+  <!-- Estrutura Principal -->
+  <div class="layout-grade-agendamentos">
+
+    <!-- Barra Lateral Esquerda -->
+    <aside class="sidebar-esq-grade-agendamentos"></aside>
+
+    <!-- Área Central -->
+    <main class="main-grade-agendamentos">
+
+      <!-- Seletor de Data -->
+      <section class="pesquisa-grade-agendamentos">
+        <div class="campo-data-grade-agendamentos">
+          <label for="data-pesquisa-grade-agendamentos" class="icone-calendario-grade-agendamentos" title="Focar campo de data">&#128197;</label>
+          <input type="date" id="data-pesquisa-grade-agendamentos" class="input-data-grade-agendamentos">
+        </div>
+      </section>
+
+      <!-- Bloco 1: Manhã (com cabeçalho de Horários e Salas) -->
+      <section class="bloco-grade-agendamentos">
+        <div class="grade-linha-grade-agendamentos">
+
+          <!-- Coluna Fixa de Horários -->
+          <div class="coluna-horarios-grade-agendamentos">
+            <div class="cabecalho-horarios-grade-agendamentos">Horários</div>
+            <div class="slot-horario-grade-agendamentos">07:30 - 08:15</div>
+            <div class="slot-horario-grade-agendamentos">08:15 - 09:00</div>
+            <div class="slot-horario-grade-agendamentos">09:00 - 09:45</div>
+            <div class="slot-horario-grade-agendamentos">10:00 - 10:45</div>
+            <div class="slot-horario-grade-agendamentos">10:45 - 11:30</div>
+            <div class="slot-horario-grade-agendamentos">11:30 - 12:15</div>
+          </div>
+
+          <!-- Grade de Salas (espaços reservados para funções futuras) -->
+          <div class="tabela-salas-grade-agendamentos">
+            <div class="cabecalho-sala-grade-agendamentos">Informática</div>
+            <div class="cabecalho-sala-grade-agendamentos">Maker</div>
+            <div class="cabecalho-sala-grade-agendamentos">Laboratório</div>
+            <div class="cabecalho-sala-grade-agendamentos">Auditório</div>
+
+            <!-- Linha 1: 07:30 - 08:15 -->
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <!-- Linha 2: 08:15 - 09:00 -->
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <!-- Linha 3: 09:00 - 09:45 -->
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <!-- Linha 4: 10:00 - 10:45 -->
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <!-- Linha 5: 10:45 - 11:30 -->
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <!-- Linha 6: 11:30 - 12:15 -->
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Bloco 2: Tarde -->
+      <section class="bloco-grade-agendamentos">
+        <div class="grade-linha-grade-agendamentos">
+
+          <!-- Coluna Fixa de Horários -->
+          <div class="coluna-horarios-grade-agendamentos">
+            <div class="slot-horario-grade-agendamentos">13:30 - 14:15</div>
+            <div class="slot-horario-grade-agendamentos">14:15 - 15:00</div>
+            <div class="slot-horario-grade-agendamentos">15:15 - 16:00</div>
+            <div class="slot-horario-grade-agendamentos">16:00 - 16:45</div>
+            <div class="slot-horario-grade-agendamentos">16:45 - 17:30</div>
+          </div>
+
+          <!-- Grade de Salas (espaços reservados para funções futuras) -->
+          <div class="tabela-salas-grade-agendamentos">
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Bloco 3: Noite -->
+      <section class="bloco-grade-agendamentos">
+        <div class="grade-linha-grade-agendamentos">
+
+          <!-- Coluna Fixa de Horários -->
+          <div class="coluna-horarios-grade-agendamentos">
+            <div class="slot-horario-grade-agendamentos">18:30 - 19:15</div>
+            <div class="slot-horario-grade-agendamentos">19:15 - 20:00</div>
+            <div class="slot-horario-grade-agendamentos">20:15 - 21:00</div>
+            <div class="slot-horario-grade-agendamentos">21:00 - 21:45</div>
+            <div class="slot-horario-grade-agendamentos">21:45 - 22:30</div>
+          </div>
+
+          <!-- Grade de Salas (espaços reservados para funções futuras) -->
+          <div class="tabela-salas-grade-agendamentos">
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+            <div class="celula-sala-grade-agendamentos"></div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Barra Lateral Direita (Início) -->
+    <aside class="sidebar-dir-grade-agendamentos">
+      <a href="biblioteca.html" class="btn-home-grade-agendamentos" title="Início">&#8962;</a>
+    </aside>
+
+  </div>
+
+</body>
+</html>
