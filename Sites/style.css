@@ -311,17 +311,8 @@ body{
   }
   
   .btn-perfil-cadastro-livro {
-    background-color: #111111;
-    color: #557d4f;
+    background-color: transparent;
     border: none;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    font-size: 1.8rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
   
   /* Estrutura Central */
@@ -2011,6 +2002,7 @@ body.login-pagina {
   .layout-suporte-salas {
     grid-template-columns: 1fr;
   }
+
 
   .sidebar-suporte-salas,
   .margem-direita-suporte-salas,
@@ -4023,7 +4015,7 @@ body.login-pagina {
   .contato-footer-perfil {
     text-align: center;
   }
-  
+}
 /*-----------------------------------------------------------------*/
   
 
@@ -4503,6 +4495,8 @@ body.login-pagina {
   }
 }
 
+/*---------------------------------------------------*/
+
 /* =========================================
    ESTILOS DA planilha DE AGENDAMENTOS <>
 ==============================================*/
@@ -4533,6 +4527,7 @@ body.login-pagina {
   align-items: center;
   border-bottom: 2px solid var(--salas-borda-header);
   box-shadow: var(--salas-sombra-header);
+  padding: 0 20px;
 }
 
 .btn-menu-header-grade-agendamentos {
@@ -4810,10 +4805,7 @@ body.login-pagina {
   .sidebar-dir-grade-agendamentos {
     display: none;
   }
-
-  .header-grade-agendamentos {
-    padding: 0 20px;
-  }
+}
 
   .titulo-header-grade-agendamentos {
     font-size: 2rem;
@@ -4835,7 +4827,7 @@ body.login-pagina {
   .cabecalho-sala-grade-agendamentos {
     font-size: 0.88rem;
   }
-}
+
 
 /* =========================================
    ESTILOS das salas DE AGENDAMENTOS <>
@@ -5367,4 +5359,3 @@ body.login-pagina {
     font-size: 1.9rem;
   }
 }
-
