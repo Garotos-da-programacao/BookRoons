@@ -38,6 +38,55 @@ function homeBibliotecaMudarDestaque(direcao) {
 //----------------------------------------------------------------------
 
 
+//============================================================================
+// carrossel de livros da página de perfil
+//===========================================================================
+  
+    document.querySelectorAll('.carrossel-wrapper-perfil').forEach((wrapper) => {
+      const trilha = wrapper.querySelector('.trilha-carrossel');
+      const btnPrev = wrapper.querySelector('.seta-carrossel-perfil.esquerda');
+      const btnNext = wrapper.querySelector('.seta-carrossel-perfil.direita');
+
+      function obterPasso() {
+        const primeiroCard = trilha.firstElementChild;
+        if (!primeiroCard) return 300;
+        const estilo = window.getComputedStyle(trilha);
+        const gap = parseFloat(estilo.columnGap || estilo.gap) || 45;
+        return primeiroCard.offsetWidth + gap;
+      }
+
+      function atualizarSetas() {
+        const ultrapassouLimite = trilha.scrollWidth > trilha.clientWidth + 2;
+
+        if (!ultrapassouLimite) {
+          btnPrev.classList.add('seta-oculta');
+          btnNext.classList.add('seta-oculta');
+          return;
+        }
+
+        const noInicio = trilha.scrollLeft <= 2;
+        const noFim = trilha.scrollLeft + trilha.clientWidth >= trilha.scrollWidth - 2;
+
+        btnPrev.classList.toggle('seta-oculta', noInicio);
+        btnNext.classList.toggle('seta-oculta', noFim);
+      }
+
+      btnNext.addEventListener('click', () => {
+        trilha.scrollBy({ left: obterPasso(), behavior: 'smooth' });
+      });
+
+      btnPrev.addEventListener('click', () => {
+        trilha.scrollBy({ left: -obterPasso(), behavior: 'smooth' });
+      });
+
+      trilha.addEventListener('scroll', atualizarSetas);
+      window.addEventListener('resize', atualizarSetas);
+      new ResizeObserver(atualizarSetas).observe(trilha);
+
+      atualizarSetas();
+    });
+  //------------------------------------------------------------------------------------
+
 //=============================================
 /*---------------------------------------*/
 /* POP-UPS DA TELA DE LIVROS -------------<>*/
