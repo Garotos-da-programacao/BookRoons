@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRoons - Empréstimos</title>
+  <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="body-biblioteca">
+
+  <!-- Cabeçalho -->
+  <header class="header-biblioteca">
+    <div class="espaco-header-biblioteca"></div>
+
+    <div class="logo-biblioteca">
+      <img class="icone-logo-biblioteca" src="../Bookroom.ico" alt="Logo BookRoons">
+      <h1 class="titulo-logo-biblioteca">Biblioteca</h1>
+    </div>
+
+    <div class="acoes-header-biblioteca">
+      <button type="button" class="btn-icone-biblioteca btn-ajuda-biblioteca" title="Ajuda"><img class="icone-navegacao" src="../imagens/ajuda_icon.png" alt=""></button>
+      <button type="button" class="btn-icone-biblioteca" title="Notificações"><img class="icone-navegacao" src="../imagens/notification_icon.png" alt=""></button>
+      <button type="button" class="btn-perfil-biblioteca" title="Perfil"><img class="icone-navegacao" src="../Biblioteca/imagens/user_icon.webp" alt=""></button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <div class="layout-biblioteca">
+    
+    <!-- Barra Lateral Esquerda -->
+    <aside class="sidebar-biblioteca">
+      <button type="button" class="btn-menu-biblioteca" title="Menu"><img class="icone-navegacao" src="../imagens/Menu.Icon.png" alt=""></button>
+    </aside>
+
+    <!-- Área Central do Acervo -->
+    <main class="main-biblioteca">
+
+      <h2>Empréstimos de livros</h2>
+      <p id="sem-emprestimos" role="status">Nenhum empréstimo registrado.</p>
+      <div class="tabela-emprestimos">
+        <table>
+          <thead><tr><th>Livro</th><th>Leitor</th><th>Contato</th><th>Reserva</th><th>Retirada</th><th>Prazo de devolução</th><th>Situação</th><th>Ação</th></tr></thead>
+          <tbody id="lista-emprestimos"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Margem Lateral Direita -->
+    <div class="margem-direita-biblioteca"></div>
+
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="footer-biblioteca">
+    
+
+    <div class="contato-footer-biblioteca">
+      <p class="texto-footer-biblioteca">E-mail: Book&amp;roons@gmail.com</p>
+      <p class="texto-footer-biblioteca">Telefone: +99 45 91234-1232</p>
+      <p class="texto-footer-biblioteca">© 2026 BookRoons - Todos os direitos reservados.</p>
+    </div>
+    <div class="links-footer-biblioteca">
+      <a href="#" class="link-footer-biblioteca">Git-hub</a>
+      <a href="suporte.html" class="link-footer-biblioteca">Ajuda</a>
+    </div>
+    
+    <img class="logo-footer-biblioteca" src="../Bookroom.ico" alt="Logo BookRoons">
+      
+  </footer>
+
+
+               <script src="../script.js"></script>  
+<script>
+// O professor registra a retirada e a devolução do exemplar reservado pelo leitor.
+function preencherEmprestimos() {
+  const corpo = document.querySelector("#lista-emprestimos");
+  corpo.replaceChildren();
+  for (const livro of livros.values()) {
+    for (const movimento of livro.emprestimos) {
+      const linha = corpo.insertRow();
+      const titulo = linha.insertCell();
+      if (livro.excluido) titulo.textContent = livro.titulo;
+      else {
+        const link = document.createElement("a");
+        link.textContent = livro.titulo;
+        link.href = urlLivro(livro.id);
+        titulo.append(link);
+      }
+      for (const valor of [movimento.nome, movimento.email, dataBR(movimento.reserva), movimento.retirada ? dataBR(movimento.retirada) : "—", dataBR(movimento.devolucao), movimento.situacao]) {
+        linha.insertCell().textContent = valor;
+      }
+      const acao = linha.insertCell();
+      if (movimento.situacao === "Devolvido") continue;
+      const retirar = movimento.situacao === "Reservado";
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "btn-verde-perfil";
+      botao.textContent = retirar ? "Registrar retirada" : "Registrar devolução";
+      botao.onclick = async () => {
+        if (!professor) return;
+        if (await alterarLivro(livro.id, atual => {
+          const registro = atual.emprestimos.find(e => e.id === movimento.id);
+          if (registro.situacao !== movimento.situacao) return false;
+          registro.situacao = retirar ? "Retirado" : "Devolvido";
+          if (retirar) registro.retirada = dataLocal();
+          else atual.disponiveis++;
+        }, true)) preencherEmprestimos();
+      };
+      acao.append(botao);
+    }
+  }
+  document.querySelector("#sem-emprestimos").hidden = corpo.rows.length > 0;
+}
+if (professor) preencherEmprestimos();
+</script>
+</body>
+</html>

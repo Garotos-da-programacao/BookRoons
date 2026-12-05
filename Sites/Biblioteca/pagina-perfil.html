@@ -26,12 +26,12 @@
 
     <div class="direita-header-perfil">
       <div class="acoes-header-perfil">
-        <a href="suporte.html" type="button" class="btn-icone-perfil" title="Ajuda"><img src="../imagens/ajuda_icon.png" alt="Ajuda" width="35" height="35"></a>
-        <button type="button" class="btn-icone-perfil" title="Notificações"><img src="../imagens/notification_icon.png" alt="Notificações" width="35" height="35"></button>
+        <button type="button" class="btn-icone-perfil btn-ajuda-perfil" title="Ajuda"><img class="icone-navegacao" src="../imagens/ajuda_icon.png" alt=""></button>
+        <button type="button" class="btn-icone-perfil" title="Notificações"><img class="icone-navegacao" src="../imagens/notification_icon.png" alt=""></button>
       </div>
       <div class="busca-header-perfil">
         <span class="icone-busca-perfil">&#128269;</span>
-        <input type="text" class="input-busca-perfil" placeholder="Pesquisar...">
+        <input type="text" data-busca-livros class="input-busca-perfil" placeholder="Pesquisar...">
       </div>
     </div>
   </header>
@@ -43,7 +43,7 @@
     <section class="secao-pendentes-perfil">
       <div class="topo-pendentes-perfil">
         <h2 class="titulo-secao-perfil">Livros pendentes</h2>
-        <button type="button" class="btn-menu-perfil" title="Menu">&#9776;</button>
+        <button type="button" class="btn-menu-perfil" title="Menu"><img class="icone-navegacao" src="../imagens/Menu.Icon.png" alt=""></button>
       </div>
 
       <div class="carrossel-wrapper-perfil">
@@ -216,5 +216,56 @@
 
         <script src="../script.js"></script>
 
+<script>
+// Usa os cartões de pendências e histórico já escritos no perfil para exibir os dados do leitor.
+const pendentes = document.querySelector(".lista-pendentes-perfil");
+const historico = document.querySelectorAll(".grid-cards-perfil")[1];
+const modeloPendente = pendentes.firstElementChild.cloneNode(true);
+const modeloAtrasado = pendentes.children[1].cloneNode(true);
+const modeloHistorico = historico.firstElementChild.cloneNode(true);
+let totalPendentes = 0;
+let totalHistorico = 0;
+document.querySelector(".nome-usuario-perfil").textContent = usuarioAtual?.nome || "Visitante";
+document.querySelector(".email-usuario-perfil").textContent = usuarioAtual?.email || "";
+
+for (const livro of livros.values()) {
+  const meus = livro.emprestimos.filter(e => e.email === emailAtual);
+  if (meus.some(e => e.situacao === "Retirado" || e.situacao === "Devolvido")) {
+    const card = historico.children[totalHistorico] || modeloHistorico.cloneNode(true);
+    card.querySelector("p").textContent = livro.titulo;
+    card.querySelector("img").src = livro.capa;
+    card.querySelector("img").alt = livro.titulo;
+    if (!livro.excluido) ligarCard(card, urlLivro(livro.id));
+    if (!card.parentElement) historico.append(card);
+    totalHistorico++;
+  }
+  for (const emprestimo of meus.filter(e => e.situacao !== "Devolvido")) {
+    const retirado = emprestimo.situacao === "Retirado";
+    const atrasado = retirado && emprestimo.devolucao < dataLocal();
+    let card = pendentes.children[totalPendentes];
+    if (!card || Boolean(card.querySelector(".faixa-atrasado-perfil")) !== atrasado) {
+      const novo = (atrasado ? modeloAtrasado : modeloPendente).cloneNode(true);
+      if (card) card.replaceWith(novo);
+      else pendentes.append(novo);
+      card = novo;
+    }
+    card.querySelector("img").src = livro.capa;
+    card.querySelector("img").alt = livro.titulo;
+    const prazo = card.querySelector("time");
+    prazo.dateTime = emprestimo.devolucao;
+    prazo.textContent = dataBR(emprestimo.devolucao);
+    const botao = card.querySelector("button");
+    botao.textContent = retirado ? "Renovar" : "Ver reserva";
+    botao.disabled = Boolean(livro.excluido);
+    botao.onclick = () => location.assign(urlLivro(livro.id) + (retirado ? "&acao=renovar" : ""));
+    totalPendentes++;
+  }
+}
+// Retira os exemplos que não correspondem a um empréstimo deste leitor.
+while (pendentes.childElementCount > totalPendentes) pendentes.lastElementChild.remove();
+while (historico.childElementCount > totalHistorico) historico.lastElementChild.remove();
+if (!totalPendentes) pendentes.append("Nenhum livro pendente.");
+if (!totalHistorico) historico.append("Nenhuma retirada registrada.");
+</script>
 </body>
 </html>
