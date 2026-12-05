@@ -11,13 +11,17 @@
 
   <!-- Cabeçalho -->
   <header class="header-grade-agendamentos">
-    <button type="button" class="btn-menu-header-grade-agendamentos" title="Menu"><img class="icone-navegacao" src="../imagens/Menu.Icon.png" alt=""></button>
+    <button type="button" class="btn-menu-header-grade-agendamentos" title="Menu">
+      <img src="../imagens/Menu.Icon.png" alt="Menu" class="icone-menu-header-grade-agendamentos whidth="30" height="30">
+    </button>
 
     <h1 class="titulo-header-grade-agendamentos">Agendamentos</h1>
 
     <div class="acoes-header-grade-agendamentos">
-      <button type="button" class="btn-icone-grade-agendamentos btn-ajuda-grade-agendamentos" title="Ajuda"><img class="icone-navegacao" src="../imagens/ajuda_icon.png" alt=""></button>
-      <a href="../Biblioteca/pagina-perfil.html" class="btn-perfil-grade-agendamentos" title="Perfil"><img class="icone-navegacao" src="../Biblioteca/imagens/user_icon.webp" alt=""></a>
+      <button type="button" class="btn-icone-grade-agendamentos btn-ajuda-grade-agendamentos" title="Ajuda">?</button>
+      <a href="perfil.html" class="btn-perfil-grade-agendamentos" title="Perfil">
+        <img src="../imagens/perfil_icon.png" alt="Perfil" width="50" height="50">
+      </a>
     </div>
   </header>
 
@@ -192,51 +196,10 @@
 
     <!-- Barra Lateral Direita (Início) -->
     <aside class="sidebar-dir-grade-agendamentos">
-      <a href="home.html" class="btn-home-grade-agendamentos" title="Início">&#8962;</a>
+      <a href="biblioteca.html" class="btn-home-grade-agendamentos" title="Início">&#8962;</a>
     </aside>
 
   </div>
 
-  <script src="../script.js"></script>
-<script>
-// As colunas e os horários já estão no HTML. Ajusta a quantidade somente quando as salas mudam.
-const campoData = document.querySelector("#data-pesquisa-grade-agendamentos");
-campoData.value = parametrosSala.get("data") || dataLocal();
-const salasDaGrade = listarSalas();
-function mostrarGrade() {
-  document.querySelectorAll(".bloco-grade-agendamentos").forEach((bloco, indice) => {
-    const grade = bloco.querySelector(".tabela-salas-grade-agendamentos");
-    grade.style.gridTemplateColumns = "repeat(" + salasDaGrade.length + ", minmax(0, 1fr))";
-    let posicao = 0;
-    function proximaCelula(classe) {
-      const celula = grade.children[posicao] || grade.appendChild(document.createElement("div"));
-      posicao++;
-      celula.className = classe;
-      return celula;
-    }
-
-    if (indice === 0) {
-      for (const sala of salasDaGrade) {
-        proximaCelula("cabecalho-sala-grade-agendamentos").textContent = sala.nome;
-      }
-    }
-    // Uma linha por horário, uma coluna por sala.
-    for (const faixa of bloco.querySelectorAll(".slot-horario-grade-agendamentos")) {
-      const horario = faixa.textContent.trim();
-      for (const sala of salasDaGrade) {
-        const celula = proximaCelula("celula-sala-grade-agendamentos");
-        const responsavel = sala.agenda[campoData.value]?.[horario];
-        celula.textContent = responsavel || "";
-        celula.title = sala.nome + " · " + horario + " · " + (responsavel || "Disponível");
-        celula.setAttribute("aria-label", celula.title);
-        ligarCard(celula, "reservar-sala.html?sala=" + encodeURIComponent(sala.id) + "&data=" + campoData.value);
-      }
-    }
-    while (grade.childElementCount > posicao) grade.lastElementChild.remove();
-  });
-}
-campoData.onchange = mostrarGrade;
-mostrarGrade();
-</script>
 </body>
 </html>
