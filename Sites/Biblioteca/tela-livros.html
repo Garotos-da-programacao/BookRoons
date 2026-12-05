@@ -19,7 +19,7 @@
 
     <header class="cabecalho">
 
-<input type="text" data-busca-livros placeholder="Pesquisar livros...">
+<input type="text" placeholder="Pesquisar livros...">
         <div class="logo">
             <img src="imagens/IconeBookroons.png" alt="Logo BookRooms">
             <span>BookRoons</span>
@@ -28,15 +28,15 @@
         <div class="icones">
 
             <a href="suporte.html">
-                <img src="../imagens/ajuda_icon.png" alt="Ajuda">
+                <img src="../imagens/ajuda_icon.png" class="biblioteca-icone-acao" alt="Ajuda" width="34" height="34">
             </a>
 
-            <a href="#aba-notif" title="Notificações">
-                <img src="../imagens/notification_icon.png" alt="Notificações">
+            <a href="notificacoes.html">
+                <img src="../imagens/notification_icon.png" class="biblioteca-icone-acao" alt="Notificações">
             </a>
 
-            <a href="../Biblioteca/pagina-perfil.html">
-                <img src="imagens/user_icon.webp" alt="Perfil">
+            <a href="perfil.html">
+                <img src="../imagens/perfil_icon.png" class="biblioteca-icone-acao" alt="Perfil" width="50" height="50">
             </a>
 
         </div>
@@ -48,8 +48,8 @@
 
     <div class="menu-lateral">
 
-        <a href="#aba-menu" title="Menu">
-            <img src="../imagens/Menu.Icon.png" alt="Menu">
+        <a href="menu.html">
+            <img src="imagens/55003.png" alt="Menu">
         </a>
 
     </div>
@@ -100,7 +100,7 @@
                             ⭐⭐⭐⭐⭐ 4.0
                         </div>
 
-                        <div class="botoes-edicao" hidden>
+                        <div class="botoes-edicao">
 
                             <button id="botao-editar" type="button" title="Editar">
                                 <img src="imagens/images (1).png" alt="Editar">
@@ -190,13 +190,13 @@
 
                     <div class="acoes-comentario">
 
-                        <label class="curtir">
-                            👍 <input type="radio" name="voto-exemplo-1" value="curtir" aria-label="Curtir"> <span>0</span>
-                        </label>
+                        <button class="curtir" type="button">
+                            👍 <span>0</span>
+                        </button>
 
-                        <label class="nao-curtir">
-                            👎 <input type="radio" name="voto-exemplo-1" value="nao-curtir" aria-label="Não curtir"> <span>0</span>
-                        </label>
+                        <button class="nao-curtir" type="button">
+                            👎 <span>0</span>
+                        </button>
 
                     </div>
 
@@ -224,13 +224,13 @@
 
                     <div class="acoes-comentario">
 
-                        <label class="curtir">
-                            👍 <input type="radio" name="voto-exemplo-2" value="curtir" aria-label="Curtir"> <span>0</span>
-                        </label>
+                        <button class="curtir" type="button">
+                            👍 <span>0</span>
+                        </button>
 
-                        <label class="nao-curtir">
-                            👎 <input type="radio" name="voto-exemplo-2" value="nao-curtir" aria-label="Não curtir"> <span>0</span>
-                        </label>
+                        <button class="nao-curtir" type="button">
+                            👎 <span>0</span>
+                        </button>
 
                     </div>
 
@@ -248,7 +248,7 @@
 
     <div class="links-rodape">
         <a href="#">GitHub</a>
-        <a href="suporte.html">Ajuda</a>
+        <a href="#">Ajuda</a>
     </div>
 
     <div class="contato-rodape">
@@ -367,26 +367,6 @@
 
     </div>
 
-
-    <!-- Reserva e renovação compartilham o modelo de prazo usado na biblioteca. -->
-    <div id="modal-emprestimo" class="popup-renovar-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-prazo">
-      <form class="popup-renovar-box">
-        <button type="button" class="fechar-pop-up" aria-label="Fechar">×</button>
-        <h2 id="titulo-prazo" class="popup-renovar-titulo"></h2>
-        <div class="popup-renovar-opcoes">
-          <label>Data de reserva <input type="date" name="data" required></label>
-          <div>
-            <p class="popup-renovar-subtitulo">Tempo em posse</p>
-            <label><input type="radio" name="prazo" value="7" required> 7 dias</label>
-            <label><input type="radio" name="prazo" value="14"> 14 dias</label>
-            <label><input type="radio" name="prazo" value="21"> 21 dias</label>
-          </div>
-        </div>
-        <div class="popup-renovar-linha-data">Data de devolução/renovação <output class="visor-data-renovar"></output></div>
-        <p role="status"></p>
-        <button type="submit" class="btn-concluir-renovacao"></button>
-      </form>
-    </div>
 
     <!-- JAVASCRIPT -->
 
