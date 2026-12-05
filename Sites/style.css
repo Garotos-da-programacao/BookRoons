@@ -700,15 +700,17 @@ body{
     gap: 22px;
   }
   
-  .home-biblioteca-icone-acao {
-    width: 34px;
-    height: 34px;
+  .biblioteca-icone-acao {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;  
     object-fit: contain;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease;;
+    align-items: center;
   }
   
-  .home-biblioteca-icone-acao:hover {
+  .biblioteca-icone-acao:hover {
     transform: scale(1.08);
   }
   
@@ -717,7 +719,6 @@ body{
     height: 62px;
     border-radius: 50%;
     object-fit: cover;
-    background-color: #000;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
     transition: transform 0.2s ease;
   }
@@ -1055,6 +1056,7 @@ body{
     height: 95px;
     object-fit: contain;
     filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    align-items: center;
   }
 /* --------------------------------------------------------------------*/
 
@@ -1133,7 +1135,6 @@ body{
   height: 48px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   transition: transform 0.2s ease;
 }
@@ -1512,15 +1513,17 @@ body.login-pagina {
 /* Esqueci minha senha */
 .login-recuperar-senha {
   width: 100%;
-  text-align: center;
+  text-align: justify;
   margin-top: -6px;
   margin-bottom: 18px;
+  gap: 400px;
 }
 
 .login-link-recuperar {
   color: #1c5fa8;
   font-size: 0.88rem;
   text-decoration: underline;
+  margin: 0px 30px;
 }
 
 .login-botao-entrar {
@@ -1681,8 +1684,8 @@ body.login-pagina {
 .btn-icone-suporte-salas {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.9);
+  border: none;
+  background-color: white;
   background-color: transparent;
   color: #ffffff;
   font-size: 1.05rem;
@@ -1850,6 +1853,7 @@ body.login-pagina {
   color: var(--salas-texto);
   background-color: var(--salas-superficie);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: none;
 }
 
 .input-suporte-salas:focus,
@@ -1858,11 +1862,13 @@ body.login-pagina {
   outline: none;
   border-color: var(--salas-azul-primario);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  resize: none;
 }
 
 .textarea-suporte-salas {
   min-height: 140px;
   resize: vertical;
+  resize: none;
 }
 
 .botoes-form-suporte-salas {
@@ -2915,6 +2921,7 @@ body.login-pagina {
     width: auto;
     object-fit: contain;
     display: block;
+    background-color: transparent;
   }
   
   .titulo-logo-biblioteca {
@@ -2930,8 +2937,9 @@ body.login-pagina {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 18px;
+    gap: 30px;
     width: 150px;
+    margin-right: 10px;
   }
   
   .btn-icone-biblioteca {
@@ -2943,30 +2951,11 @@ body.login-pagina {
     filter: grayscale(100%) brightness(0);
   }
   
-  .btn-ajuda-biblioteca {
-    border: 2px solid #111111;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
   .btn-perfil-biblioteca {
-    background-color: #111111;
-    color: #557d4f;
+    background: none;
     border: none;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    font-size: 1.8rem;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    margin-right: 5px;
   }
   
   /* Estrutura Central */
@@ -3192,6 +3181,7 @@ body.login-pagina {
   height: 85px;
   width: auto;
   object-fit: contain;
+  margin-right: 200px;
 }
 
 /* Responsividade: empilha em telas menores */
@@ -3440,8 +3430,8 @@ body.login-pagina {
   }
   
   .textarea-suporte {
-    height: 150px;
-    resize: vertical;
+    height: 200px;
+    resize: none;
   }
   
   /* Botões do Formulário */
@@ -3536,7 +3526,7 @@ body.login-pagina {
     background: radial-gradient(ellipse at center, #70a367 0%, #2d4f28 100%);
     padding: 20px 40px;
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: center;
     gap: 60px;
     color: #ffffff;
@@ -3593,16 +3583,6 @@ body.login-pagina {
   
     .main-suporte {
       padding: 30px 20px;
-    }
-  
-    .footer-suporte {
-      flex-direction: column;
-      text-align: center;
-      gap: 20px;
-    }
-  
-    .contato-footer-suporte {
-      text-align: center;
     }
   }
 /*---------------------------------------------------------------------*/
@@ -3669,7 +3649,6 @@ body.login-pagina {
 }
 
 .avatar-usuario-perfil {
-  background-color: #111111;
   color: #6b9963;
   border-radius: 50%;
   width: 82px;
@@ -3760,18 +3739,6 @@ body.login-pagina {
 .btn-icone-perfil:hover {
   transform: scale(1.16);
   opacity: 0.78;
-}
-
-.btn-ajuda-perfil {
-  border: 2.5px solid #111111;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  font-size: 1.25rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .btn-ajuda-perfil:hover {
@@ -4436,11 +4403,11 @@ body.login-pagina {
   color: var(--salas-texto);
   line-height: 1;
   transition: color 0.2s ease, transform 0.2s ease;
+  margin-right: 12px;
 }
 
 .btn-home-agendamentos:hover {
   color: var(--salas-azul-primario);
-  transform: scale(1.08);
 }
 
 .main-agendamentos {
@@ -4900,7 +4867,6 @@ body.login-pagina {
 
 .btn-home-grade-agendamentos:hover {
   color: var(--salas-azul-primario);
-  transform: scale(1.08);
 }
 
 .main-grade-agendamentos {
