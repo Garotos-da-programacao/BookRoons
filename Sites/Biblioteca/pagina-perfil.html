@@ -11,7 +11,6 @@
 
   <!-- Cabeçalho -->
   <header class="header-perfil">
-    <!-- Informações do Usuário (Esquerda) -->
     <div class="usuario-header-perfil">
       <div class="avatar-usuario-perfil">&#128100;</div>
       <div class="dados-usuario-perfil">
@@ -20,13 +19,11 @@
       </div>
     </div>
 
-    <!-- Logo Central -->
     <div class="logo-perfil">
       <img class="icone-logo-perfil" src="../Bookroom.ico" alt="Logo BookRoons">
       <h1 class="titulo-logo-perfil">BookRoons</h1>
     </div>
 
-    <!-- Ações e Pesquisa (Direita) -->
     <div class="direita-header-perfil">
       <div class="acoes-header-perfil">
         <button type="button" class="btn-icone-perfil btn-ajuda-perfil" title="Ajuda">?</button>
@@ -49,40 +46,58 @@
         <button type="button" class="btn-menu-perfil" title="Menu">&#9776;</button>
       </div>
 
-      <div class="lista-pendentes-perfil">
+      <div class="carrossel-wrapper-perfil">
+        <button type="button" class="seta-carrossel-perfil esquerda" aria-label="Anterior">&#10094;</button>
 
-        <!-- Card Pendente Normal -->
-        <article class="card-pendente-perfil">
-          <div class="corpo-pendente-perfil">
-            <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Quixote">
-            <div class="info-pendente-perfil">
-              <p class="label-devolucao-perfil">Data de devolução</p>
-              <time class="data-devolucao-perfil" datetime="2026-12-18">18/12/2026</time>
-              <div class="botoes-pendente-perfil">
-                <button type="button" class="btn-verde-perfil">Renovar</button>
+        <div class="lista-pendentes-perfil trilha-carrossel">
+
+          <!-- Card Pendente Normal -->
+          <article class="card-pendente-perfil">
+            <div class="corpo-pendente-perfil">
+              <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Quixote">
+              <div class="info-pendente-perfil">
+                <p class="label-devolucao-perfil">Data de devolução</p>
+                <time class="data-devolucao-perfil" datetime="2026-12-18">18/12/2026</time>
+                <div class="botoes-pendente-perfil">
+                  <button type="button" class="btn-verde-perfil">Renovar</button>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <div class="divisor-vertical-perfil"></div>
-
-        <!-- Card Pendente Atrasado -->
-        <article class="card-pendente-perfil">
-          <div class="faixa-atrasado-perfil">/ &nbsp;&nbsp; ATRASADO &nbsp;&nbsp; /</div>
-          <div class="corpo-pendente-perfil">
-            <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Casmurro">
-            <div class="info-pendente-perfil">
-              <p class="label-devolucao-perfil">Data de devolução</p>
-              <time class="data-devolucao-perfil" datetime="2026-11-20">20/11/2026</time>
-              <div class="botoes-pendente-perfil">
-                <button type="button" class="btn-verde-perfil">Renovar</button>
-                <a href="suporte.html" class="btn-verde-perfil">Suporte</a>
+          <!-- Card Pendente Atrasado -->
+          <article class="card-pendente-perfil">
+            <div class="faixa-atrasado-perfil">/ &nbsp;&nbsp; ATRASADO &nbsp;&nbsp; /</div>
+            <div class="corpo-pendente-perfil">
+              <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Casmurro">
+              <div class="info-pendente-perfil">
+                <p class="label-devolucao-perfil">Data de devolução</p>
+                <time class="data-devolucao-perfil" datetime="2026-11-20">20/11/2026</time>
+                <div class="botoes-pendente-perfil">
+                  <button type="button" class="btn-verde-perfil">Renovar</button>
+                  <a href="suporte.html" class="btn-verde-perfil">Suporte</a>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
 
+          <!-- Card Pendente Extra -->
+          <article class="card-pendente-perfil">
+            <div class="corpo-pendente-perfil">
+              <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa 1984">
+              <div class="info-pendente-perfil">
+                <p class="label-devolucao-perfil">Data de devolução</p>
+                <time class="data-devolucao-perfil" datetime="2026-12-25">25/12/2026</time>
+                <div class="botoes-pendente-perfil">
+                  <button type="button" class="btn-verde-perfil">Renovar</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <button type="button" class="seta-carrossel-perfil direita" aria-label="Próximo">&#10095;</button>
       </div>
     </section>
 
@@ -91,77 +106,86 @@
 
       <!-- Favoritos -->
       <div class="bloco-lista-perfil">
-        <h2 class="titulo-secao-perfil">Favoritos</h2>
-        <div class="grid-cards-perfil">
+        <div class="cabecalho-bloco-perfil">
+          <h2 class="titulo-secao-perfil">Favoritos</h2>
+        </div>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Quixote">
-            <p class="titulo-card-perfil">O Engenhoso Fidalgo Dom Quixote de la Mancha</p>
-          </article>
+        <div class="carrossel-wrapper-perfil">
+          <button type="button" class="seta-carrossel-perfil esquerda" aria-label="Anterior">&#10094;</button>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Casmurro">
-            <p class="titulo-card-perfil">Dom Casmurro</p>
-          </article>
+          <div class="grid-cards-perfil trilha-carrossel">
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Quixote">
+              <p class="titulo-card-perfil">O Engenhoso Fidalgo Dom Quixote de la Mancha</p>
+            </article>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Pequeno Príncipe">
-            <p class="titulo-card-perfil">O Pequeno Príncipe</p>
-          </article>
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Casmurro">
+              <p class="titulo-card-perfil">Dom Casmurro</p>
+            </article>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa 1984">
-            <p class="titulo-card-perfil">1984</p>
-          </article>
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Pequeno Príncipe">
+              <p class="titulo-card-perfil">O Pequeno Príncipe</p>
+            </article>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Jogos Vorazes">
-            <p class="titulo-card-perfil">Jogos Vorazes</p>
-          </article>
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa 1984">
+              <p class="titulo-card-perfil">1984</p>
+            </article>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Memórias Póstumas de Brás Cubas">
-            <p class="titulo-card-perfil">Memórias Póstumas de Brás Cubas</p>
-          </article>
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Jogos Vorazes">
+              <p class="titulo-card-perfil">Jogos Vorazes</p>
+            </article>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Orgulho e Preconceito">
-            <p class="titulo-card-perfil">Orgulho e Preconceito</p>
-          </article>
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Memórias Póstumas de Brás Cubas">
+              <p class="titulo-card-perfil">Memórias Póstumas de Brás Cubas</p>
+            </article>
+          </div>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa A Metamorfose">
-            <p class="titulo-card-perfil">A Metamorfose</p>
-          </article>
-
+          <button type="button" class="seta-carrossel-perfil direita" aria-label="Próximo">&#10095;</button>
         </div>
       </div>
 
       <!-- Histórico -->
       <div class="bloco-lista-perfil">
-        <h2 class="titulo-secao-perfil">Histórico</h2>
-        <div class="grid-cards-perfil">
+        <div class="cabecalho-bloco-perfil">
+          <h2 class="titulo-secao-perfil">Histórico</h2>
+        </div>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Cortiço">
-            <p class="titulo-card-perfil">O Cortiço</p>
-          </article>
+        <div class="carrossel-wrapper-perfil">
+          <button type="button" class="seta-carrossel-perfil esquerda" aria-label="Anterior">&#10094;</button>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Capitães da Areia">
-            <p class="titulo-card-perfil">Capitães da Areia</p>
-          </article>
+          <div class="grid-cards-perfil trilha-carrossel">
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Cortiço">
+              <p class="titulo-card-perfil">O Cortiço</p>
+            </article>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa A Revolução dos Bichos">
-            <p class="titulo-card-perfil">A Revolução dos Bichos</p>
-          </article>
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Capitães da Areia">
+              <p class="titulo-card-perfil">Capitães da Areia</p>
+            </article>
 
-          <article class="card-livro-perfil">
-            <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Hobbit">
-            <p class="titulo-card-perfil">O Hobbit</p>
-          </article>
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa A Revolução dos Bichos">
+              <p class="titulo-card-perfil">A Revolução dos Bichos</p>
+            </article>
 
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Hobbit">
+              <p class="titulo-card-perfil">O Hobbit</p>
+            </article>
+
+            <article class="card-livro-perfil">
+              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Vidas Secas">
+              <p class="titulo-card-perfil">Vidas Secas</p>
+            </article>
+          </div>
+
+          <button type="button" class="seta-carrossel-perfil direita" aria-label="Próximo">&#10095;</button>
         </div>
       </div>
 
@@ -185,6 +209,52 @@
     <img class="logo-footer-perfil" src="../Bookroom.ico" alt="Logo BookRoons">
   </footer>
 
+  <!-- Script dos carrosséis -->
+  <script>
+    document.querySelectorAll('.carrossel-wrapper-perfil').forEach((wrapper) => {
+      const trilha = wrapper.querySelector('.trilha-carrossel');
+      const btnPrev = wrapper.querySelector('.seta-carrossel-perfil.esquerda');
+      const btnNext = wrapper.querySelector('.seta-carrossel-perfil.direita');
+
+      function obterPasso() {
+        const primeiroCard = trilha.firstElementChild;
+        if (!primeiroCard) return 300;
+        const estilo = window.getComputedStyle(trilha);
+        const gap = parseFloat(estilo.columnGap || estilo.gap) || 45;
+        return primeiroCard.offsetWidth + gap;
+      }
+
+      function atualizarSetas() {
+        const ultrapassouLimite = trilha.scrollWidth > trilha.clientWidth + 2;
+
+        if (!ultrapassouLimite) {
+          btnPrev.classList.add('seta-oculta');
+          btnNext.classList.add('seta-oculta');
+          return;
+        }
+
+        const noInicio = trilha.scrollLeft <= 2;
+        const noFim = trilha.scrollLeft + trilha.clientWidth >= trilha.scrollWidth - 2;
+
+        btnPrev.classList.toggle('seta-oculta', noInicio);
+        btnNext.classList.toggle('seta-oculta', noFim);
+      }
+
+      btnNext.addEventListener('click', () => {
+        trilha.scrollBy({ left: obterPasso(), behavior: 'smooth' });
+      });
+
+      btnPrev.addEventListener('click', () => {
+        trilha.scrollBy({ left: -obterPasso(), behavior: 'smooth' });
+      });
+
+      trilha.addEventListener('scroll', atualizarSetas);
+      window.addEventListener('resize', atualizarSetas);
+      new ResizeObserver(atualizarSetas).observe(trilha);
+
+      atualizarSetas();
+    });
+  </script>
          <script src="../script.js"></script>
 
 </body>
