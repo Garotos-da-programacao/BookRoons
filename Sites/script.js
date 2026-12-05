@@ -1,3 +1,487 @@
+// Catálogo original das cinco vitrines da biblioteca.
+const catalogoInicial = [
+  {
+    titulo: "O Pequeno Príncipe",
+    capa: "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg",
+    autor: "Antoine de Saint-Exupéry",
+    categorias: ["Fábula", "Infantojuvenil", "Filosofia"],
+    disponiveis: 12,
+    nota: 4.8,
+    descricao: "O Pequeno Príncipe, escrito e ilustrado por Antoine de Saint-Exupéry e publicado em 1943, acompanha um piloto que cai com seu avião no deserto do Saara e conhece um jovem príncipe vindo do asteroide B-612. Através de suas viagens por outros planetas, a obra reflete com sensibilidade sobre amizade, amor, responsabilidade e o que realmente importa na vida."
+  },
+  {
+    titulo: "Harry Potter e a Pedra Filosofal",
+    capa: "https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg",
+    autor: "J.K. Rowling",
+    categorias: ["Fantasia", "Aventura"],
+    disponiveis: 8,
+    nota: 4.9,
+    descricao: "Harry Potter é um garoto órfão que vive infeliz com seus tios até descobrir, aos 11 anos, que é um bruxo. Convidado a estudar na Escola de Magia e Bruxaria de Hogwarts, ele faz grandes amigos e desvenda o mistério por trás da Pedra Filosofal."
+  },
+  {
+    titulo: "1984",
+    capa: "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+    autor: "George Orwell",
+    categorias: ["Ficção científica", "Distopia", "Drama"],
+    disponiveis: 10,
+    nota: 4.7,
+    descricao: "Clássico distópico de George Orwell publicado em 1949, retrata a vida de Winston Smith em uma sociedade totalitária governada pelo Partido e vigiada constantemente pelo Grande Irmão, onde até os pensamentos são controlados."
+  },
+  {
+    titulo: "Dom Casmurro",
+    capa: "https://images.openai.com/static-rsc-4/eEZDKfoiqYsCGHHnbW2jZYjLfuXpZkWLyL8KhgyHz4l7F6ll4kiX-LGEWODt30YhX_BK0uQckLlgcgMIs1pUPyi3-qLz1AUpp067LF9ynqHof7N1P6UIhESvO4_eAseY1oBlTrnxBMZeX6JF_IUHIWdgSosmYNWo7WdAJOfWP1gAiRNZ0FyNM1F74E7snwX5?purpose=fullsize",
+    autor: "Machado de Assis",
+    categorias: ["Romance", "Drama", "Clássico"],
+    disponiveis: 14,
+    nota: 4.6,
+    descricao: "Publicado em 1899, Dom Casmurro traz Bento Santiago narrando suas memórias desde a juventude e seu intenso romance com Capitu, marcado pela dúvida sobre uma possível traição com seu melhor amigo, Escobar."
+  },
+  {
+    titulo: "O Senhor dos Anéis",
+    capa: "https://covers.openlibrary.org/b/isbn/9780544003415-L.jpg",
+    autor: "J.R.R. Tolkien",
+    categorias: ["Fantasia", "Aventura"],
+    disponiveis: 6,
+    nota: 5.0,
+    descricao: "Em uma terra fantástica e única, o hobbit Frodo Bolseiro recebe a missão de destruir o Um Anel nas chamas da Montanha da Perdição antes que o Senhor do Escuro, Sauron, recupere seu poder."
+  },
+  {
+    titulo: "O Alquimista",
+    capa: "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
+    autor: "Paulo Coelho",
+    categorias: ["Aventura", "Drama", "Ficção"],
+    disponiveis: 11,
+    nota: 4.5,
+    descricao: "Santiago, um jovem pastor da Andaluzia, parte em uma jornada pelo deserto do Saara rumo às pirâmides do Egito em busca de um tesouro sonhado, descobrindo pelo caminho os sinais do universo e sua Lenda Pessoal."
+  },
+  {
+    titulo: "A Revolução dos Bichos",
+    capa: "https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg",
+    autor: "George Orwell",
+    categorias: ["Sátira", "Ficção", "Clássico"],
+    disponiveis: 9,
+    nota: 4.8,
+    descricao: "Cansados da exploração dos humanos, os animais da Granja do Solar lideram uma revolução para construir uma sociedade justa e igualitária, mas logo os porcos assumem o poder e reproduzem a mesma tirania."
+  },
+  {
+    titulo: "A Ilha do Tesouro",
+    capa: "https://covers.openlibrary.org/b/isbn/9780141321004-L.jpg",
+    autor: "Robert Louis Stevenson",
+    categorias: ["Aventura", "Clássico"],
+    disponiveis: 7,
+    nota: 4.5,
+    descricao: "O jovem Jim Hawkins encontra o mapa de um tesouro escondido pelo temido Capitão Flint e embarca em uma expedição marítima repleta de piratas, motins e perigos ao lado do astuto Long John Silver."
+  },
+  {
+    titulo: "A Volta ao Mundo em 80 Dias",
+    capa: "https://covers.openlibrary.org/b/isbn/9780141321035-L.jpg",
+    autor: "Júlio Verne",
+    categorias: ["Aventura", "Clássico"],
+    disponiveis: 10,
+    nota: 4.6,
+    descricao: "O excêntrico cavalheiro inglês Phileas Fogg aposta metade de sua fortuna que consegue dar a volta completa ao mundo em apenas 80 dias, acompanhado por seu fiel mordomo Passepartout."
+  },
+  {
+    titulo: "Robinson Crusoé",
+    capa: "https://covers.openlibrary.org/b/isbn/9780141439822-L.jpg",
+    autor: "Daniel Defoe",
+    categorias: ["Aventura", "Drama"],
+    disponiveis: 8,
+    nota: 4.4,
+    descricao: "Único sobrevivente de um naufrágio, Robinson Crusoé passa décadas isolado em uma ilha deserta, aprendendo a construir abrigo, cultivar alimentos e sobreviver diante das adversidades da natureza."
+  },
+  {
+    titulo: "O Hobbit",
+    capa: "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg",
+    autor: "J.R.R. Tolkien",
+    categorias: ["Fantasia", "Aventura"],
+    disponiveis: 13,
+    nota: 4.9,
+    descricao: "Publicado em 1937 por J.R.R. Tolkien, O Hobbit acompanha a inesperada jornada de Bilbo Bolseiro ao lado do mago Gandalf e treze anões para recuperar o reino e o tesouro guardados pelo dragão Smaug."
+  },
+  {
+    titulo: "Vinte Mil Léguas Submarinas",
+    capa: "https://covers.openlibrary.org/b/isbn/9780140449266-L.jpg",
+    autor: "Júlio Verne",
+    categorias: ["Aventura", "Ficção científica"],
+    disponiveis: 7,
+    nota: 4.6,
+    descricao: "O professor Pierre Aronnax embarca no extraordinário submarino Náutilus, comandado pelo misterioso Capitão Nemo, para explorar as profundezas e maravilhas dos oceanos."
+  },
+  {
+    titulo: "Viagem ao Centro da Terra",
+    capa: "https://covers.openlibrary.org/b/isbn/9780141441979-L.jpg",
+    autor: "Júlio Verne",
+    categorias: ["Aventura", "Ficção científica"],
+    disponiveis: 9,
+    nota: 4.5,
+    descricao: "Após decifrar um manuscrito rúnico antigo, o professor Otto Lidenbrock e seu sobrinho Axel descem pela cratera de um vulcão na Islândia rumo a um mundo subterrâneo pré-histórico."
+  },
+  {
+    titulo: "As Aventuras de Tom Sawyer",
+    capa: "https://covers.openlibrary.org/b/isbn/9780143039563-L.jpg",
+    autor: "Mark Twain",
+    categorias: ["Aventura", "Infantojuvenil"],
+    disponiveis: 11,
+    nota: 4.5,
+    descricao: "Às margens do rio Mississippi, o travesso Tom Sawyer e seu amigo Huckleberry Finn vivem travessuras na infância e acabam testemunhando um crime que muda suas vidas."
+  },
+  {
+    titulo: "Orgulho e Preconceito",
+    capa: "https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg",
+    autor: "Jane Austen",
+    categorias: ["Romance", "Clássico"],
+    disponiveis: 15,
+    nota: 4.8,
+    descricao: "Na Inglaterra do século XIX, a espirituosa Elizabeth Bennet e o orgulhoso Sr. Darcy precisam superar julgamentos precipitados e diferenças sociais para reconhecerem seus verdadeiros sentimentos."
+  },
+  {
+    titulo: "Como Eu Era Antes de Você",
+    capa: "https://images.openai.com/static-rsc-4/Hl3f5Nl0FhaBv85-CEL1WbuyUGpWlQ6cK4v2rsbCs9tXzQzUvVKtvlMWZ9ZzyZ94yRZZDeJ1Nxqb2_iVspr11ZhnVbomb1Ey66hWTh8mPWLDk1Qg9vJN_TiIcaqWXVwLqvDHCZOun2dSFeGtsoAQC4T_YbcjxZrwVc4yQiakrxg?purpose=inline",
+    autor: "Jojo Moyes",
+    categorias: ["Romance", "Drama"],
+    disponiveis: 6,
+    nota: 4.7,
+    descricao: "Louisa Clark aceita trabalhar como cuidadora de Will Traynor, um jovem rico e ativo que ficou tetraplégico após um acidente. Aos poucos, os dois transformam a maneira como enxergam a vida."
+  },
+  {
+    titulo: "A Culpa é das Estrelas",
+    capa: "https://covers.openlibrary.org/b/isbn/9780142424179-L.jpg",
+    autor: "John Green",
+    categorias: ["Romance", "Drama"],
+    disponiveis: 12,
+    nota: 4.7,
+    descricao: "Hazel Grace Lancaster e Augustus Waters se conhecem em um grupo de apoio para jovens com câncer e embarcam em uma emocionante história de amor, humor e descobertas."
+  },
+  {
+    titulo: "Jane Eyre",
+    capa: "https://covers.openlibrary.org/b/isbn/9780141441146-L.jpg",
+    autor: "Charlotte Brontë",
+    categorias: ["Romance", "Drama", "Clássico"],
+    disponiveis: 8,
+    nota: 4.6,
+    descricao: "Após uma infância difícil em um internato, Jane Eyre torna-se preceptora na mansão Thornfield Hall, onde se apaixona pelo enigmático Sr. Rochester e descobre um segredo sombrio."
+  },
+  {
+    titulo: "O Morro dos Ventos Uivantes",
+    capa: "https://covers.openlibrary.org/b/isbn/9780141439556-L.jpg",
+    autor: "Emily Brontë",
+    categorias: ["Romance", "Drama", "Clássico"],
+    disponiveis: 7,
+    nota: 4.5,
+    descricao: "A paixão obsessiva e devastadora entre Heathcliff e Catherine Earnshaw atravessa gerações nas sombrias charnecas de Yorkshire."
+  },
+  {
+    titulo: "Razão e Sensibilidade",
+    capa: "https://covers.openlibrary.org/b/isbn/9780141439662-L.jpg",
+    autor: "Jane Austen",
+    categorias: ["Romance", "Clássico"],
+    disponiveis: 10,
+    nota: 4.5,
+    descricao: "Após a morte do pai, as irmãs Elinor e Marianne Dashwood enfrentam dificuldades financeiras e desilusões amorosas, equilibrando prudência e emoção."
+  },
+  {
+    titulo: "Um Dia",
+    capa: "https://covers.openlibrary.org/b/isbn/9780307474728-L.jpg",
+    autor: "David Nicholls",
+    categorias: ["Romance", "Drama"],
+    disponiveis: 9,
+    nota: 4.6,
+    descricao: "Dexter e Emma se conhecem na noite de formatura em 1988 e têm suas vidas acompanhadas sempre na mesma data, 15 de julho, ao longo de vinte anos."
+  },
+  {
+    titulo: "Percy Jackson e o Ladrão de Raios",
+    capa: "https://m.media-amazon.com/images/I/81mfMi0ni+L._UF1000,1000_QL80_.jpg",
+    autor: "Rick Riordan",
+    categorias: ["Fantasia", "Aventura", "Ficção"],
+    disponiveis: 14,
+    nota: 4.8,
+    descricao: "Percy Jackson descobre ser um semideus, filho de Poseidon, e precisa cruzar os Estados Unidos para recuperar o raio-mestre de Zeus e evitar uma guerra entre os deuses do Olimpo."
+  },
+  {
+    titulo: "Alice no País das Maravilhas",
+    capa: "https://darkside.vtexassets.com/arquivos/ids/198443/239-alice-classic-edition.png?v=638742941929700000",
+    autor: "Lewis Carroll",
+    categorias: ["Fantasia", "Ficção", "Clássico"],
+    disponiveis: 16,
+    nota: 4.7,
+    descricao: "Ao seguir um Coelho Branco apressado, Alice cai em uma toca e entra em um universo surreal repleto de enigmas, criaturas excêntricas e a temida Rainha de Copas."
+  },
+  {
+    titulo: "A Bússola de Ouro",
+    capa: "https://livrarialoyola.fbitsstatic.net/img/p/a-bussola-de-ouro-216425/411169.jpg?h=800&qs=ignore&v=no-change&w=800",
+    autor: "Philip Pullman",
+    categorias: ["Fantasia", "Ficção", "Aventura"],
+    disponiveis: 8,
+    nota: 4.6,
+    descricao: "Em um mundo paralelo onde as almas humanas assumem a forma de animais companheiros, a jovem Lyra Belacqua viaja até o extremo Norte para resgatar crianças desaparecidas."
+  },
+  {
+    titulo: "A Máquina do Tempo",
+    capa: "https://images.tcdn.com.br/img/img_prod/850317/maquina_do_tempo_a_via_leitura_4155_1_2fe9ea0c5ecdd33e592056641692291f.jpg",
+    autor: "H.G. Wells",
+    categorias: ["Ficção científica", "Aventura"],
+    disponiveis: 10,
+    nota: 4.5,
+    descricao: "Um inventor vitoriano constrói um dispositivo capaz de viajar pela quarta dimensão e avança milhares de anos no futuro, encontrando a humanidade dividida entre os pacíficos Eloi e os subterrâneos Morlocks."
+  },
+  {
+    titulo: "Duna",
+    capa: "https://covers.openlibrary.org/b/isbn/9780441172719-L.jpg",
+    autor: "Frank Herbert",
+    categorias: ["Ficção científica", "Aventura"],
+    disponiveis: 5,
+    nota: 4.9,
+    descricao: "No planeta desértico Arrakis, única fonte da valiosa especiaria melange, o jovem Paul Atreides enfrenta traições políticas e assume seu destino entre os misteriosos Fremen."
+  },
+  {
+    titulo: "Jogos Vorazes",
+    capa: "https://covers.openlibrary.org/b/isbn/9780439023481-L.jpg",
+    autor: "Suzanne Collins",
+    categorias: ["Ficção científica", "Aventura", "Distopia"],
+    disponiveis: 11,
+    nota: 4.8,
+    descricao: "Em Panem, Katniss Everdeen se oferece no lugar da irmã mais nova para participar dos Jogos Vorazes, uma competição televisionada onde apenas um tributo pode sobreviver."
+  },
+  {
+    titulo: "Fahrenheit 451",
+    capa: "https://covers.openlibrary.org/b/isbn/9781451673319-L.jpg",
+    autor: "Ray Bradbury",
+    categorias: ["Ficção científica", "Distopia"],
+    disponiveis: 9,
+    nota: 4.7,
+    descricao: "Em uma sociedade futura onde os livros são proibidos e incinerados pelos bombeiros, Guy Montag começa a questionar seu trabalho e a buscar o conhecimento proibido."
+  },
+  {
+    titulo: "Assassinato no Expresso do Oriente",
+    capa: "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mh7u5o4gq6mf09",
+    autor: "Agatha Christie",
+    categorias: ["Suspense", "Mistério"],
+    disponiveis: 12,
+    nota: 4.8,
+    descricao: "Quando uma nevasca paralisa o luxuoso trem Expresso do Oriente e um passageiro é encontrado morto em sua cabine, o detetive Hercule Poirot precisa descobrir qual dos viajantes é o assassino."
+  },
+  {
+    titulo: "Manual de Assassinato para Boas Garotas",
+    capa: "https://livrariascuritiba.vteximg.com.br/arquivos/ids/2026049-1000-1000/LV486173.jpg?v=638749585636170000",
+    autor: "Holly Jackson",
+    categorias: ["Suspense", "Mistério"],
+    disponiveis: 7,
+    nota: 4.8,
+    descricao: "Cinco anos após um crime que abalou sua cidade, a estudante Pippa Fitz-Amobi decide reabrir o caso como projeto escolar e descobre que o verdadeiro culpado ainda está à solta."
+  },
+  {
+    titulo: "O Cão dos Baskerville",
+    capa: "https://images.tcdn.com.br/img/img_prod/1170935/o_cao_dos_baskerville_ed_bolso_luxo_28273_1_cc73ef931f6afc56b9731f50715f087f.jpg",
+    autor: "Arthur Conan Doyle",
+    categorias: ["Suspense", "Mistério", "Clássico"],
+    disponiveis: 10,
+    nota: 4.7,
+    descricao: "Sherlock Holmes e o Dr. Watson investigam uma antiga maldição familiar e uma criatura fantasmagórica que assombra os pântanos de Devonshire."
+  },
+  {
+    titulo: "Um de Nós Está Mentindo",
+    capa: "https://livrariascuritiba.vteximg.com.br/arquivos/ids/955065-1000-1000/LV425075.jpg?v=638762572996570000",
+    autor: "Karen M. McManus",
+    categorias: ["Suspense", "Mistério"],
+    disponiveis: 8,
+    nota: 4.6,
+    descricao: "Cinco alunos entram em uma sala de detenção no colégio Bayview, mas o criador de um aplicativo de fofocas morre antes do fim da aula, tornando os outros quatro suspeitos."
+  },
+  {
+    titulo: "Garota Exemplar",
+    capa: "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg",
+    autor: "Gillian Flynn",
+    categorias: ["Suspense", "Mistério", "Drama"],
+    disponiveis: 6,
+    nota: 4.7,
+    descricao: "No dia de seu quinto aniversário de casamento, Amy Dunne desaparece sem deixar vestígios, e cada pista encontrada pela polícia aponta para seu marido, Nick."
+  },
+  {
+    titulo: "A Paciente Silenciosa",
+    capa: "https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg",
+    autor: "Alex Michaelides",
+    categorias: ["Suspense", "Mistério"],
+    disponiveis: 5,
+    nota: 4.9,
+    descricao: "Alicia Berenson atira cinco vezes no rosto do marido e nunca mais pronuncia uma única palavra. Anos depois, um psicoterapeuta forense tenta desvendar o motivo de seu silêncio."
+  },
+  {
+    titulo: "O Código Da Vinci",
+    capa: "https://covers.openlibrary.org/b/isbn/9780307474278-L.jpg",
+    autor: "Dan Brown",
+    categorias: ["Suspense", "Mistério", "Aventura"],
+    disponiveis: 13,
+    nota: 4.6,
+    descricao: "Um assassinato dentro do Museu do Louvre coloca o simbologista Robert Langdon na trilha de enigmas ocultos nas obras de Leonardo da Vinci e de uma sociedade secreta milenar."
+  },
+];
+
+// Cada livro usa o mesmo identificador na home, no acervo, nas notificações e nos empréstimos.
+const prefixoLivro = "bookrooms_livro:";
+const usuarioAtual = JSON.parse(localStorage.getItem("bookrooms_usuario") || "null");
+const professor = usuarioAtual?.perfil === "professor";
+const emailAtual = (usuarioAtual?.email || "").trim().toLowerCase();
+// O Map permite encontrar o livro pelo ID mesmo depois de mudar o título.
+const livros = new Map();
+
+function incluirLivro(id, dados) {
+  const livro = { comentarios: [], emprestimos: [], ...dados, id };
+  livro.disponiveis = Number(livro.disponiveis);
+  livros.set(id, livro);
+}
+
+// Mantém os cadastros antigos. Os novos registros usam um ID que não muda ao editar o título.
+for (const dados of catalogoInicial) incluirLivro(dados.titulo.toLowerCase(), dados);
+const cadastrosAntigos = JSON.parse(localStorage.getItem("bookrooms_livros_custom") || "{}");
+const idsLivrosSalvos = new Set(Object.keys(cadastrosAntigos));
+for (const [id, dados] of Object.entries(cadastrosAntigos)) {
+  incluirLivro(id, { ...livros.get(id), ...dados });
+}
+for (const chave of Object.keys(localStorage)) {
+  if (chave.startsWith(prefixoLivro)) {
+    const id = chave.slice(prefixoLivro.length);
+    idsLivrosSalvos.add(id);
+    incluirLivro(id, JSON.parse(localStorage.getItem(chave)));
+  }
+}
+
+function livrosDoAcervo() {
+  return Array.from(livros.values()).filter(livro => !livro.excluido);
+}
+
+function urlLivro(id) {
+  return pastaBib + "tela-livros.html?id=" + encodeURIComponent(id);
+}
+
+function salvarLivro(livro) {
+  try {
+    // localStorage guarda texto. JSON.stringify transforma o livro em texto para salvá-lo.
+    localStorage.setItem(prefixoLivro + livro.id, JSON.stringify(livro));
+    livros.set(livro.id, livro);
+    return true;
+  } catch {
+    alert("Não foi possível salvar. Verifique o espaço do navegador ou use uma imagem menor.");
+    return false;
+  }
+}
+
+// Lê a última versão antes de salvar, inclusive quando duas abas usam o mesmo exemplar.
+async function alterarLivro(id, alterar, incluirExcluido = false) {
+  function atualizar() {
+    const registro = localStorage.getItem(prefixoLivro + id);
+    const livro = registro ? JSON.parse(registro) : structuredClone(livros.get(id));
+    if (!livro || (livro.excluido && !incluirExcluido)) {
+      alert("Este livro saiu do acervo.");
+      location.reload();
+      return false;
+    }
+    // A ação pode recusar o pedido, por exemplo quando não há exemplares.
+    if (alterar(livro) === false) return false;
+    return salvarLivro(livro);
+  }
+  if (navigator.locks) {
+    return navigator.locks.request(prefixoLivro + id, atualizar);
+  }
+  return atualizar();
+}
+
+function textoBusca(texto) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+}
+
+// A parte preenchida usa a nota exata e as cores das estrelas já existentes.
+function mostrarEstrelas(area, nota) {
+  const valor = Math.max(0, Math.min(5, Number(nota) || 0));
+  const legenda = valor.toLocaleString("pt-BR") + " de 5 estrelas";
+  area.replaceChildren();
+  area.title = legenda;
+  area.setAttribute("aria-label", legenda);
+  for (let i = 0; i < 5; i++) {
+    const estrela = document.createElement("span");
+    estrela.className = "estrela-livro";
+    estrela.textContent = "★";
+    estrela.style.setProperty("--preenchimento", Math.min(100, Math.max(0, (valor - i) * 100)) + "%");
+    area.append(estrela);
+  }
+}
+
+// Liga os cartões escritos no HTML ao livro. Apenas cadastros novos precisam de uma cópia.
+function prepararCardsLivros(seletor, destinoNovo) {
+  const modelo = document.querySelector(seletor);
+  const cards = new Map();
+  for (const card of document.querySelectorAll(seletor)) {
+    const id = card.dataset.livro;
+    cards.set(id, card);
+    ligarCard(card, urlLivro(id));
+  }
+  for (const id of idsLivrosSalvos) {
+    const livro = livros.get(id);
+    let card = cards.get(id);
+    if (livro.excluido) {
+      // Retira também a divisória que separava este livro do vizinho.
+      const divisoria = card?.nextElementSibling?.matches(".home-biblioteca-linha-divisoria")
+        ? card.nextElementSibling : card?.previousElementSibling;
+      if (divisoria?.matches(".home-biblioteca-linha-divisoria")) divisoria.remove();
+      card?.remove();
+      continue;
+    }
+
+    const novo = !card;
+    if (novo) {
+      const lista = destinoNovo(livro);
+      card = modelo.cloneNode(true);
+      card.dataset.livro = id;
+      if (lista.matches(".home-biblioteca-lista-cards") && lista.childElementCount) {
+        const divisoria = document.createElement("div");
+        divisoria.className = "home-biblioteca-linha-divisoria";
+        lista.append(divisoria);
+      }
+      lista.append(card);
+      ligarCard(card, urlLivro(id));
+    }
+    if (novo || livro.resumo === "" || Object.hasOwn(cadastrosAntigos, id)) {
+      card.querySelector("h3").textContent = livro.titulo;
+      card.querySelector("p").textContent = livro.resumo || livro.descricao;
+      card.querySelector("img").src = livro.capa;
+      card.querySelector("img").alt = "Capa de " + livro.titulo;
+    }
+    mostrarEstrelas(card.querySelector(".home-biblioteca-estrelas, .estrelas-biblioteca"), livro.nota);
+  }
+}
+
+function ligarCard(card, url) {
+  card.tabIndex = 0;
+  card.setAttribute("role", "link");
+  card.onclick = () => location.assign(url);
+  card.onkeydown = evento => {
+    if (evento.key === "Enter") location.assign(url);
+  };
+}
+
+// Usa o dia local para a reserva não mudar de data por causa do fuso horário.
+function dataLocal(data = new Date()) {
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return data.getFullYear() + "-" + mes + "-" + dia;
+}
+
+function dataBR(data) {
+  return data.split("-").reverse().join("/");
+}
+
+// Ao voltar pelo histórico ou trocar de conta em outra aba, refaz a leitura dos dados.
+window.addEventListener("pageshow", evento => {
+  if (evento.persisted) location.reload();
+});
+window.addEventListener("storage", evento => {
+  if (evento.key === null || evento.key?.startsWith("bookrooms_")) location.reload();
+});
+
+function novoId() {
+  return crypto.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
 //=================================================================================
 //------------------- Carrossel de livros home --------------------------------<>
 //==================================================================================
@@ -93,368 +577,6 @@ function homeBibliotecaMudarDestaque(direcao) {
 /*---------------------------------------*/
 //==============================================
 
-const popUpConfirmacao = document.getElementById("pop-up-confirmacao");
-
-if (popUpConfirmacao) {
-  const tituloPopUp = document.getElementById("titulo-pop-up");
-  const mensagemPopUp = document.getElementById("mensagem-pop-up");
-  const botaoConfirmar = document.getElementById("confirmar-pop-up");
-  const botaoCancelar = document.getElementById("cancelar-pop-up");
-  const fecharConfirmacao = document.getElementById("fechar-confirmacao");
-
-  let acaoConfirmada = null;
-
-  function abrirConfirmacao(titulo, mensagem, acao) {
-    tituloPopUp.textContent = titulo;
-    mensagemPopUp.textContent = mensagem;
-    botaoCancelar.hidden = false;
-    botaoConfirmar.textContent = "Confirmar";
-    acaoConfirmada = acao;
-    popUpConfirmacao.hidden = false;
-  }
-
-  function fecharPopUpConfirmacao() {
-    popUpConfirmacao.hidden = true;
-    acaoConfirmada = null;
-  }
-
-  function mostrarMensagem(titulo, mensagem) {
-    tituloPopUp.textContent = titulo;
-    mensagemPopUp.textContent = mensagem;
-    botaoCancelar.hidden = true;
-    botaoConfirmar.textContent = "Fechar";
-    acaoConfirmada = null;
-    popUpConfirmacao.hidden = false;
-  }
-
-  botaoConfirmar.addEventListener("click", function () {
-    if (acaoConfirmada !== null) {
-      const acao = acaoConfirmada;
-      fecharPopUpConfirmacao();
-      acao();
-    } else {
-      fecharPopUpConfirmacao();
-    }
-  });
-
-  botaoCancelar.addEventListener("click", fecharPopUpConfirmacao);
-  fecharConfirmacao.addEventListener("click", fecharPopUpConfirmacao);
-
-  popUpConfirmacao.addEventListener("click", function (evento) {
-    if (evento.target === popUpConfirmacao) {
-      fecharPopUpConfirmacao();
-    }
-  });
-
-  // 1. POP-UP DE RENOVAR LIVRO
-  const botaoRenovar = document.getElementById("botao-renovar");
-  if (botaoRenovar) {
-    botaoRenovar.addEventListener("click", function () {
-      abrirConfirmacao(
-        "Renovar livro",
-        "Deseja realmente solicitar a renovação do empréstimo deste livro?",
-        function () {
-          mostrarMensagem(
-            "Solicitação realizada!",
-            "Sua solicitação de renovação foi registrada como demonstração."
-          );
-        }
-      );
-    });
-  }
-
-  // 2. POP-UP DE RESERVAR LIVRO
-  const botaoReservar = document.getElementById("botao-reservar");
-  if (botaoReservar) {
-    botaoReservar.addEventListener("click", function () {
-      abrirConfirmacao(
-        "Reservar livro",
-        "Deseja realmente solicitar a reserva deste livro?",
-        function () {
-          mostrarMensagem(
-            "Reserva solicitada!",
-            "Sua solicitação de reserva foi registrada como demonstração."
-          );
-        }
-      );
-    });
-  }
-
-  // 3. POP-UP DE EXCLUIR LIVRO
-  const botaoExcluir = document.getElementById("botao-excluir");
-  if (botaoExcluir) {
-    botaoExcluir.addEventListener("click", function () {
-      abrirConfirmacao(
-        "Excluir livro",
-        "Tem certeza de que deseja excluir este livro?",
-        function () {
-          mostrarMensagem(
-            "Confirmação recebida",
-            "A exclusão foi simulada. O livro não foi removido permanentemente."
-          );
-        }
-      );
-    });
-  }
-
-  // 4. POP-UP DE EDITAR LIVRO
-  const popUpEdicao = document.getElementById("pop-up-edicao");
-  const botaoEditar = document.getElementById("botao-editar");
-  const fecharEdicao = document.getElementById("fechar-edicao");
-  const cancelarEdicao = document.getElementById("cancelar-edicao");
-  const formEdicao = document.getElementById("form-edicao");
-
-  const campoTitulo = document.getElementById("editar-titulo");
-  const campoAutor = document.getElementById("editar-autor");
-  const campoCategorias = document.getElementById("editar-categorias");
-  const campoDescricao = document.getElementById("editar-descricao");
-  const campoDisponibilidade = document.getElementById("editar-disponibilidade");
-
-  const listaCategorias = [
-    "Romance",
-    "Paródia",
-    "Aventura",
-    "Fantasia",
-    "Drama",
-    "Ficção científica",
-    "História",
-    "Suspense",
-    "Mistério",
-    "Biografia"
-  ];
-
-  if (campoCategorias) {
-    listaCategorias.forEach(function (categoria) {
-      const opcao = document.createElement("option");
-      opcao.value = categoria;
-      opcao.textContent = categoria;
-      campoCategorias.appendChild(opcao);
-    });
-  }
-
-  const botaoAdicionarCategoria = document.getElementById("adicionar-categoria");
-  const areaCategoriasSelecionadas = document.getElementById("categorias-selecionadas");
-  let categoriasEscolhidas = [];
-
-  function atualizarCategoriasSelecionadas() {
-    areaCategoriasSelecionadas.replaceChildren();
-    categoriasEscolhidas.forEach(function (categoria) {
-      const etiqueta = document.createElement("span");
-      etiqueta.classList.add("categoria-selecionada");
-      etiqueta.textContent = categoria;
-
-      const botaoRemover = document.createElement("button");
-      botaoRemover.type = "button";
-      botaoRemover.classList.add("remover-categoria");
-      botaoRemover.textContent = "×";
-      botaoRemover.title = "Remover categoria";
-
-      botaoRemover.addEventListener("click", function () {
-        categoriasEscolhidas = categoriasEscolhidas.filter(function (item) {
-          return item !== categoria;
-        });
-        atualizarCategoriasSelecionadas();
-      });
-
-      etiqueta.appendChild(botaoRemover);
-      areaCategoriasSelecionadas.appendChild(etiqueta);
-    });
-  }
-
-  if (botaoAdicionarCategoria) {
-    botaoAdicionarCategoria.addEventListener("click", function () {
-      const categoria = campoCategorias.value;
-      if (categoria === "" || categoriasEscolhidas.includes(categoria)) return;
-      categoriasEscolhidas.push(categoria);
-      atualizarCategoriasSelecionadas();
-      campoCategorias.value = "";
-    });
-  }
-
-  if (botaoEditar) {
-    botaoEditar.addEventListener("click", function () {
-      campoTitulo.value = document.getElementById("titulo-livro").textContent.trim();
-      campoAutor.value = document.getElementById("autor-livro").textContent.trim();
-      campoDescricao.value = document.querySelector(".descricao p").textContent.trim();
-      campoDisponibilidade.value = document.getElementById("disponibilidade-livro").textContent.trim();
-
-      const categorias = document.querySelectorAll("#categorias-livro span");
-      categoriasEscolhidas = Array.from(categorias).map(function (categoria) {
-        return categoria.textContent.trim();
-      });
-
-      atualizarCategoriasSelecionadas();
-      popUpEdicao.hidden = false;
-    });
-  }
-
-  function fecharPopUpEdicao() {
-    popUpEdicao.hidden = true;
-  }
-
-  if (fecharEdicao) fecharEdicao.addEventListener("click", fecharPopUpEdicao);
-  if (cancelarEdicao) cancelarEdicao.addEventListener("click", fecharPopUpEdicao);
-
-  if (popUpEdicao) {
-    popUpEdicao.addEventListener("click", function (evento) {
-      if (evento.target === popUpEdicao) {
-        fecharPopUpEdicao();
-      }
-    });
-  }
-
-  if (formEdicao) {
-    formEdicao.addEventListener("submit", function (evento) {
-      evento.preventDefault();
-
-      const novoTitulo = campoTitulo.value.trim();
-      const novoAutor = campoAutor.value.trim();
-      const novaDescricao = campoDescricao.value.trim();
-      const novaDisponibilidade = campoDisponibilidade.value;
-
-      if (categoriasEscolhidas.length === 0) {
-        mostrarMensagem(
-          "Atenção",
-          "Selecione pelo menos uma categoria para o livro."
-        );
-        return;
-      }
-
-      document.getElementById("titulo-livro").textContent = novoTitulo;
-      document.getElementById("autor-livro").textContent = novoAutor;
-      document.getElementById("disponibilidade-livro").textContent = novaDisponibilidade;
-      document.querySelector(".descricao p").textContent = novaDescricao;
-
-      const areaCategorias = document.getElementById("categorias-livro");
-      areaCategorias.replaceChildren();
-
-      categoriasEscolhidas.forEach(function (categoria) {
-        const novaCategoria = document.createElement("span");
-        novaCategoria.textContent = categoria;
-        areaCategorias.appendChild(novaCategoria);
-      });
-
-      fecharPopUpEdicao();
-
-      mostrarMensagem(
-        "Alterações realizadas!",
-        "As informações do livro foram atualizadas na página."
-      );
-    });
-  }
-
-  // 5. POP-UP DE COMENTÁRIOS
-  const campoComentario = document.getElementById("campo-comentario");
-  const botaoComentar = document.getElementById("botao-comentar");
-  const areaComentarios = document.querySelector(".area-comentarios");
-
-  if (botaoComentar) {
-    botaoComentar.addEventListener("click", function () {
-      const textoComentario = campoComentario.value.trim();
-
-      if (textoComentario === "") {
-        mostrarMensagem(
-          "Comentário vazio",
-          "Escreva alguma coisa antes de publicar seu comentário."
-        );
-        return;
-      }
-
-      const novoComentario = document.createElement("div");
-      novoComentario.classList.add("comentario");
-
-      const usuario = document.createElement("div");
-      usuario.classList.add("usuario");
-
-      const avatar = document.createElement("span");
-      avatar.classList.add("avatar");
-      avatar.textContent = "V";
-
-      const nome = document.createElement("strong");
-      nome.textContent = "Você";
-
-      usuario.appendChild(avatar);
-      usuario.appendChild(nome);
-
-      const texto = document.createElement("p");
-      texto.textContent = textoComentario;
-
-      const acoes = document.createElement("div");
-      acoes.classList.add("acoes-comentario");
-
-      const curtir = document.createElement("button");
-      curtir.classList.add("curtir");
-      curtir.type = "button";
-      curtir.innerHTML = '👍 <span>0</span>';
-
-      const naoCurtir = document.createElement("button");
-      naoCurtir.classList.add("nao-curtir");
-      naoCurtir.type = "button";
-      naoCurtir.innerHTML = '👎 <span>0</span>';
-
-      acoes.appendChild(curtir);
-      acoes.appendChild(naoCurtir);
-
-      novoComentario.appendChild(usuario);
-      novoComentario.appendChild(texto);
-      novoComentario.appendChild(acoes);
-
-      areaComentarios.appendChild(novoComentario);
-      campoComentario.value = "";
-
-      mostrarMensagem(
-        "Comentário publicado!",
-        "Sua avaliação foi adicionada à lista de comentários."
-      );
-    });
-  }
-
-  if (areaComentarios) {
-    areaComentarios.addEventListener("click", function (evento) {
-      const botao = evento.target.closest(".curtir, .nao-curtir");
-      if (botao === null) return;
-
-      const comentario = botao.closest(".comentario");
-      const botaoCurtir = comentario.querySelector(".curtir");
-      const botaoNaoCurtir = comentario.querySelector(".nao-curtir");
-      const contadorCurtir = botaoCurtir.querySelector("span");
-      const contadorNaoCurtir = botaoNaoCurtir.querySelector("span");
-
-      let voto = comentario.dataset.voto || "";
-
-      if (botao === botaoCurtir) {
-        if (voto === "curtir") {
-          contadorCurtir.textContent = Number(contadorCurtir.textContent) - 1;
-          voto = "";
-        } else {
-          if (voto === "nao-curtir") {
-            contadorNaoCurtir.textContent = Number(contadorNaoCurtir.textContent) - 1;
-          }
-          contadorCurtir.textContent = Number(contadorCurtir.textContent) + 1;
-          voto = "curtir";
-        }
-      } else {
-        if (voto === "nao-curtir") {
-          contadorNaoCurtir.textContent = Number(contadorNaoCurtir.textContent) - 1;
-          voto = "";
-        } else {
-          if (voto === "curtir") {
-            contadorCurtir.textContent = Number(contadorCurtir.textContent) - 1;
-          }
-          contadorNaoCurtir.textContent = Number(contadorNaoCurtir.textContent) + 1;
-          voto = "nao-curtir";
-        }
-      }
-
-      comentario.dataset.voto = voto;
-      botaoCurtir.classList.toggle("ativo", voto === "curtir");
-      botaoNaoCurtir.classList.toggle("ativo", voto === "nao-curtir");
-    });
-  }
-}
-
-
-//=================================================================================
 //------------------- Menu, Notificações, Perfil e Pesquisa ----------------------<>
 //=================================================================================
 
@@ -654,10 +776,13 @@ estiloAbas.innerHTML = `
 `;
 document.head.appendChild(estiloAbas);
 
-// 2. CRIAR AS 3 ABAS NA TELA
-const naPastaReserva = window.location.pathname.includes("/Reserva/");
-const pastaBib = naPastaReserva ? "../bibliotecas/" : "";
+// As ações administrativas aparecem apenas no perfil de professor.
+const naPastaReserva = window.location.pathname.toLowerCase().includes("/reserva/");
+const pastaBib = naPastaReserva ? "../Biblioteca/" : "";
 const pastaRes = naPastaReserva ? "" : "../Reserva/";
+if (!professor && (naPastaReserva || /\/(cadastro-livro|emprestimos)\.html$/i.test(location.pathname))) {
+  location.replace(pastaBib + (emailAtual ? "index.html" : "login.html"));
+}
 
 const divMenu = document.createElement("div");
 divMenu.id = "aba-menu";
@@ -665,27 +790,58 @@ divMenu.className = "aba-flutuante";
 divMenu.innerHTML = `
   <div class="aba-titulo-verde">Menu <span id="fechar-menu" style="float:right; cursor:pointer; color:#111;">&#8592;</span></div>
   <div class="aba-lista">
-    <a href="${pastaBib}index.html">Inicio</a>
+    <a href="${pastaBib}index.html">${naPastaReserva ? "Ir para biblioteca" : "Início"}</a>
     <a href="${pastaBib}pesquisa-acervo.html">Acervo</a>
-    <a href="${pastaBib}cadastro-livro.html">Cadastrar livro</a>
-    <a href="${pastaRes}home.html">Ir para agendamentos</a>
-  </div>
-`;
+    ${professor ? `
+      <a href="${pastaBib}cadastro-livro.html">Cadastrar livro</a>
+      <a href="${pastaBib}emprestimos.html">Empréstimos</a>
+      <a href="${pastaRes}home.html">${naPastaReserva ? "Salas" : "Ir para agendamentos"}</a>` : ""}
+    ${professor && naPastaReserva ? `
+      <a href="cadastro-salas.html">Cadastrar sala</a>
+      <a href="planilha-de-reservas.html">Agendamentos</a>` : ""}
+  </div>`;
 
 const divNotif = document.createElement("div");
 divNotif.id = "aba-notif";
 divNotif.className = "aba-flutuante";
-divNotif.innerHTML = `
-  <div class="aba-titulo-preto">Notificações</div>
-  <div class="notif-item">
-    <img src="../imagens/user_icon.webp" style="border-radius:50%; background:#000;">
-    <span><b style="color:#2e7d32;">Pessoa1</b> curtiu seu comentário.</span>
-  </div>
-  <div class="notif-item">
-    <img src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg">
-    <span><b style="color:#2e7d32;">Quarta Capa</b> já esta disponível para locação</span>
-  </div>
-`;
+
+// O destino da notificação é sempre o livro que gerou a mensagem.
+function preencherNotificacoes() {
+  divNotif.innerHTML = '<div class="aba-titulo-preto">Notificações</div>';
+  function adicionar(livro, mensagem, foto) {
+    const link = document.createElement("a");
+    link.className = "notif-item";
+    link.href = urlLivro(livro.id);
+    const imagem = document.createElement("img");
+    imagem.alt = "";
+    imagem.src = foto;
+    const texto = document.createElement("span");
+    texto.textContent = mensagem;
+    link.append(imagem, texto);
+    divNotif.append(link);
+  }
+  for (const livro of livrosDoAcervo()) {
+    for (const movimento of livro.emprestimos) {
+      if (movimento.email === emailAtual && movimento.situacao !== "Devolvido") {
+        adicionar(livro, livro.titulo + " · " + movimento.situacao + ". Devolução: " + dataBR(movimento.devolucao), livro.capa);
+      }
+    }
+    for (const comentario of livro.comentarios) {
+      if (comentario.email !== emailAtual) continue;
+      for (const [email, voto] of Object.entries(comentario.votos)) {
+        if (email !== emailAtual && voto.tipo === "curtir") {
+          adicionar(livro, voto.nome + " curtiu seu comentário em " + livro.titulo + ".", pastaBib + "imagens/user_icon.webp");
+        }
+      }
+    }
+  }
+  // A notificação de disponibilidade acompanha o estoque do livro da capa original.
+  const destaque = livros.get("1984");
+  if (destaque && !destaque.excluido && destaque.disponiveis > 0) {
+    adicionar(destaque, destaque.titulo + " está disponível para reserva.", destaque.capa);
+  }
+  if (divNotif.childElementCount === 1) divNotif.append("Nenhuma notificação.");
+}
 
 const divPerfil = document.createElement("div");
 divPerfil.id = "aba-perfil";
@@ -693,15 +849,14 @@ divPerfil.className = "aba-flutuante";
 divPerfil.innerHTML = `
   <div class="aba-titulo-verde">Conta</div>
   <div class="aba-lista">
-    <a href="${pastaBib}login.html">&#10140; Sair da Conta</a>
-    <a href="${pastaBib}login.html">&#8635; Trocar Conta</a>
-    <a href="${pastaBib}perfil.html">&#128100; Conta</a>
-  </div>
-`;
-
-document.body.appendChild(divMenu);
-document.body.appendChild(divNotif);
-document.body.appendChild(divPerfil);
+    <a href="${pastaBib}login.html" data-sair>&#10140; Sair da Conta</a>
+    <a href="${pastaBib}login.html" data-sair>&#8635; Trocar Conta</a>
+    <a href="${pastaBib}pagina-perfil.html">&#128100; Conta</a>
+  </div>`;
+divPerfil.addEventListener("click", evento => {
+  if (evento.target.closest("[data-sair]")) localStorage.removeItem("bookrooms_usuario");
+});
+document.body.append(divMenu, divNotif, divPerfil);
 
 // 3. FUNÇÃO SIMPLES PARA ABRIR E FECHAR (POSICIONA EM CIMA DO BOTÃO CLICADO)
 function abrirAba(aba, evento, botaoClicado) {
@@ -730,15 +885,17 @@ function abrirAba(aba, evento, botaoClicado) {
 }
 
 document.addEventListener("click", function (e) {
-  const btnMenuClicado = e.target.closest(".home-biblioteca-botao-menu, .btn-menu-cadastro-livro, .btn-menu-biblioteca, .btn-menu-suporte, .btn-menu-suporte-salas, .btn-menu-perfil, .btn-menu-agendamentos, .btn-menu-header-grade-agendamentos, .btn-menu-detalhe-agendamentos, .menu-lateral, .home-reservas-icone-menu");
+  const btnMenuClicado = e.target.closest('[title="Menu"], .home-biblioteca-botao-menu, .menu-lateral');
+  if (e.target.closest('button[title="Ajuda"]')) location.assign("suporte.html");
 
   if (e.target.id === "fechar-menu") {
     divMenu.classList.remove("mostrar");
   } else if (btnMenuClicado) {
     abrirAba(divMenu, e, btnMenuClicado);
   } else if (e.target.closest('img[alt="Notificações"], button[title="Notificações"], .btn-notificacao')) {
+    preencherNotificacoes();
     abrirAba(divNotif, e);
-  } else if (e.target.closest('img[alt="Perfil"], .btn-perfil-cadastro-livro, .btn-perfil-biblioteca, .btn-perfil-suporte, .btn-perfil-suporte-salas, .btn-perfil-agendamentos, .btn-perfil-grade-agendamentos, .btn-perfil-detalhe-agendamentos, .home-reservas-icone-perfil')) {
+  } else if (e.target.closest('[title="Perfil"], img[alt="Perfil"]')) {
     abrirAba(divPerfil, e);
   } else if (!e.target.closest(".aba-flutuante")) {
     divMenu.classList.remove("mostrar");
@@ -749,7 +906,7 @@ document.addEventListener("click", function (e) {
 
 // 4. PESQUISA -> REDIRECIONA PARA pesquisa-acervo.html AO APERTAR ENTER
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type === "text") {
+  if (e.key === "Enter" && e.target.matches("[data-busca-livros]")) {
     if (e.target.classList.contains("input-busca-biblioteca")) return;
     e.preventDefault();
     const texto = e.target.value.trim();
@@ -805,7 +962,7 @@ if (caixaCapa) {
       imagemCapaCadastrada = "";
       caixaCapa.innerHTML = conteudoOriginalCapa;
       const inputReanexado = caixaCapa.querySelector("input[type='file']");
-      if (!inputReanexado) caixaCapa.appendChild(inputArquivo);
+      if (inputReanexado) inputReanexado.replaceWith(inputArquivo);
     });
   }
 }
@@ -873,23 +1030,22 @@ if (formCadastroLivro) {
   formCadastroLivro.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const inputsTexto = formCadastroLivro.querySelectorAll("input[type='text']");
-    const textareaDesc = formCadastroLivro.querySelector("textarea");
-
+    if (!professor) return;
+    const campos = formCadastroLivro.elements;
     const novoLivro = {
-      titulo: inputsTexto[0] ? inputsTexto[0].value.trim() || "Novo Livro" : "Novo Livro",
-      autor: inputsTexto[1] ? inputsTexto[1].value.trim() || "Autor Desconhecido" : "Autor Desconhecido",
-      categorias: generosSelecionadosCadastro.length > 0 ? generosSelecionadosCadastro : ["Geral"],
-      descricao: textareaDesc ? textareaDesc.value.trim() || "Sem descrição informada." : "Sem descrição informada.",
+      id: novoId(),
+      comentarios: [],
+      emprestimos: [],
+      titulo: campos["nome-livro"].value.trim() || "Novo Livro",
+      autor: campos["nome-autor"].value.trim() || "Autor Desconhecido",
+      categorias: generosSelecionadosCadastro.length ? generosSelecionadosCadastro : ["Geral"],
+      descricao: campos.descricao.value.trim() || "Sem descrição informada.",
       capa: imagemCapaCadastrada || "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg",
-      disponiveis: "10",
-      nota: "4.5"
+      disponiveis: 10,
+      nota: Number(campos.nota.value)
     };
 
-    const livrosSalvos = JSON.parse(localStorage.getItem("bookrooms_livros_custom") || "{}");
-    livrosSalvos[novoLivro.titulo.toLowerCase()] = novoLivro;
-    localStorage.setItem("bookrooms_livros_custom", JSON.stringify(livrosSalvos));
-    localStorage.setItem("bookrooms_livro_selecionado", JSON.stringify(novoLivro));
+    if (!salvarLivro(novoLivro)) return;
 
     window.location.href = "index.html?cadastro=sucesso";
   });
@@ -916,559 +1072,481 @@ if (new URLSearchParams(window.location.search).get("cadastro") === "sucesso") {
 
 
 //=================================================================================
-//------------------- Pop-up Renovar Livro (Página de Perfil) --------------------<>
-//=================================================================================
+const popUpConfirmacao = document.getElementById("pop-up-confirmacao");
 
-const modalRenovar = document.createElement("div");
-modalRenovar.className = "popup-renovar-overlay";
-modalRenovar.innerHTML = `
-  <div class="popup-renovar-box">
-    <h2 class="popup-renovar-titulo">Renovar livro</h2>
-    <p class="popup-renovar-subtitulo">Tempo em posse</p>
+if (popUpConfirmacao) {
+  const tituloPopUp = document.getElementById("titulo-pop-up");
+  const mensagemPopUp = document.getElementById("mensagem-pop-up");
+  const botaoConfirmar = document.getElementById("confirmar-pop-up");
+  const botaoCancelar = document.getElementById("cancelar-pop-up");
+  const fecharConfirmacao = document.getElementById("fechar-confirmacao");
 
-    <div class="popup-renovar-opcoes">
-      <label><input type="radio" name="dias-renovacao" value="7"> 7 dias</label>
-      <label><input type="radio" name="dias-renovacao" value="14"> 14 dias</label>
-      <label><input type="radio" name="dias-renovacao" value="24"> 24 dias</label>
-    </div>
+  let acaoConfirmada = null;
 
-    <div class="popup-renovar-linha-data">
-      <span>Data de devolução</span>
-      <span id="visor-data-renovar" class="visor-data-renovar">/ &nbsp;&nbsp;&nbsp; /</span>
-    </div>
+  // Sem uma ação para confirmar, o mesmo pop-up exibe apenas a mensagem e o botão Fechar.
+  function abrirPopUp(titulo, mensagem, acao = null) {
+    tituloPopUp.textContent = titulo;
+    mensagemPopUp.textContent = mensagem;
+    botaoCancelar.hidden = !acao;
+    botaoConfirmar.textContent = acao ? "Confirmar" : "Fechar";
+    acaoConfirmada = acao;
+    popUpConfirmacao.hidden = false;
+  }
 
-    <button type="button" class="btn-concluir-renovacao" id="btn-concluir-renovacao">Concluir renovação</button>
-  </div>
-`;
-document.body.appendChild(modalRenovar);
+  function fecharPopUpConfirmacao() {
+    popUpConfirmacao.hidden = true;
+    acaoConfirmada = null;
+  }
 
-let cardLivroAtual = null;
-let novaDataFormatada = "";
+  botaoConfirmar.addEventListener("click", function () {
+    const acao = acaoConfirmada;
+    fecharPopUpConfirmacao();
+    if (acao) acao();
+  });
 
-function livroPodeRenovar(card) {
-  if (!card) return true;
-  const textoCard = card.textContent;
-  const matchData = textoCard.match(/(\d{2})\/(\d{2})\/(\d{4})/);
-  if (!matchData) return true;
+  botaoCancelar.addEventListener("click", fecharPopUpConfirmacao);
+  fecharConfirmacao.addEventListener("click", fecharPopUpConfirmacao);
 
-  const dia = Number(matchData[1]);
-  const mes = Number(matchData[2]) - 1;
-  const ano = Number(matchData[3]);
-
-  const dataDevolucao = new Date(ano, mes, dia);
-  dataDevolucao.setHours(0, 0, 0, 0);
-
-  const hoje = new Date();
-  hoje.setHours(0, 0, 0, 0);
-
-  return hoje >= dataDevolucao;
-}
-
-function atualizarBotoesRenovar() {
-  document.querySelectorAll("button, a").forEach(function (botao) {
-    if (botao.id === "botao-renovar") return;
-    const ehBotaoRenovar =
-      botao.classList.contains("btn-renovar-perfil") ||
-      botao.textContent.trim().toLowerCase() === "renovar";
-
-    if (ehBotaoRenovar) {
-      const card = botao.closest(".card-pendente-perfil") || botao.parentElement;
-      if (!livroPodeRenovar(card)) {
-        botao.classList.add("btn-renovar-bloqueado");
-      } else {
-        botao.classList.remove("btn-renovar-bloqueado");
-      }
+  popUpConfirmacao.addEventListener("click", function (evento) {
+    if (evento.target === popUpConfirmacao) {
+      fecharPopUpConfirmacao();
     }
   });
-}
-atualizarBotoesRenovar();
 
-document.addEventListener("click", function (e) {
-  const botao = e.target.closest("button, a");
-  if (!botao || botao.id === "botao-renovar") return;
-
-  const ehBotaoRenovar =
-    botao.classList.contains("btn-renovar-perfil") ||
-    botao.textContent.trim().toLowerCase() === "renovar";
-
-  if (!ehBotaoRenovar) return;
-
-  e.preventDefault();
-  cardLivroAtual = botao.closest(".card-pendente-perfil") || botao.parentElement;
-
-  if (!livroPodeRenovar(cardLivroAtual)) return;
-
-  novaDataFormatada = "";
-
-  modalRenovar.querySelectorAll('input[name="dias-renovacao"]').forEach(r => r.checked = false);
-  document.getElementById("visor-data-renovar").innerHTML = "/ &nbsp;&nbsp;&nbsp; /";
-
-  modalRenovar.classList.add("mostrar");
-});
-
-modalRenovar.addEventListener("change", function (e) {
-  if (e.target.name === "dias-renovacao") {
-    const dias = Number(e.target.value);
-    const dataCalculada = new Date();
-    dataCalculada.setDate(dataCalculada.getDate() + dias);
-
-    const dia = String(dataCalculada.getDate()).padStart(2, "0");
-    const mes = String(dataCalculada.getMonth() + 1).padStart(2, "0");
-    const ano = dataCalculada.getFullYear();
-
-    novaDataFormatada = `${dia}/${mes}/${ano}`;
-    document.getElementById("visor-data-renovar").textContent = novaDataFormatada;
-  }
-});
-
-modalRenovar.addEventListener("click", function (e) {
-  if (e.target === modalRenovar) {
-    modalRenovar.classList.remove("mostrar");
-  }
-});
-
-document.getElementById("btn-concluir-renovacao").addEventListener("click", function () {
-  if (!novaDataFormatada) return;
-
-  if (cardLivroAtual) {
-    const caixaData = cardLivroAtual.querySelector(".data-devolucao-perfil");
-    if (caixaData) {
-      caixaData.textContent = novaDataFormatada;
-    }
-
-    cardLivroAtual.classList.remove("atrasado", "card-atrasado-perfil");
-    cardLivroAtual.querySelectorAll("*").forEach(function (el) {
-      if (el.children.length === 0 && el.textContent.toUpperCase().includes("ATRASADO")) {
-        el.remove();
-      }
-    });
-
-    atualizarBotoesRenovar();
-  }
-
-  modalRenovar.classList.remove("mostrar");
-});
-
-
-//=================================================================================
-//------------------- Dados Reais dos Livros & Integração com Acervo -------------<>
-//=================================================================================
-
-const catalogoDadosLivros = {
-  "pequeno príncipe": {
-    autor: "Antoine de Saint-Exupéry",
-    categorias: ["Fábula", "Infantojuvenil", "Filosofia"],
-    disponiveis: "12",
-    nota: "4.8",
-    descricao: "O Pequeno Príncipe, escrito e ilustrado por Antoine de Saint-Exupéry e publicado em 1943, acompanha um piloto que cai com seu avião no deserto do Saara e conhece um jovem príncipe vindo do asteroide B-612. Através de suas viagens por outros planetas, a obra reflete com sensibilidade sobre amizade, amor, responsabilidade e o que realmente importa na vida."
-  },
-  "o pequeno príncipe": {
-    autor: "Antoine de Saint-Exupéry",
-    categorias: ["Fábula", "Infantojuvenil", "Filosofia"],
-    disponiveis: "12",
-    nota: "4.8",
-    descricao: "O Pequeno Príncipe, escrito e ilustrado por Antoine de Saint-Exupéry e publicado em 1943, acompanha um piloto que cai com seu avião no deserto do Saara e conhece um jovem príncipe vindo do asteroide B-612. Através de suas viagens por outros planetas, a obra reflete com sensibilidade sobre amizade, amor, responsabilidade e o que realmente importa na vida."
-  },
-  "harry potter e a pedra filosofal": {
-    autor: "J.K. Rowling",
-    categorias: ["Fantasia", "Aventura"],
-    disponiveis: "8",
-    nota: "4.9",
-    descricao: "Harry Potter é um garoto órfão que vive infeliz com seus tios até descobrir, aos 11 anos, que é um bruxo. Convidado a estudar na Escola de Magia e Bruxaria de Hogwarts, ele faz grandes amigos e desvenda o mistério por trás da Pedra Filosofal."
-  },
-  "1984": {
-    autor: "George Orwell",
-    categorias: ["Ficção científica", "Distopia", "Drama"],
-    disponiveis: "10",
-    nota: "4.7",
-    descricao: "Clássico distópico de George Orwell publicado em 1949, retrata a vida de Winston Smith em uma sociedade totalitária governada pelo Partido e vigiada constantemente pelo Grande Irmão, onde até os pensamentos são controlados."
-  },
-  "dom casmurro": {
-    autor: "Machado de Assis",
-    categorias: ["Romance", "Drama", "Clássico"],
-    disponiveis: "14",
-    nota: "4.6",
-    descricao: "Publicado em 1899, Dom Casmurro traz Bento Santiago narrando suas memórias desde a juventude e seu intenso romance com Capitu, marcado pela dúvida sobre uma possível traição com seu melhor amigo, Escobar."
-  },
-  "o senhor dos anéis": {
-    autor: "J.R.R. Tolkien",
-    categorias: ["Fantasia", "Aventura"],
-    disponiveis: "6",
-    nota: "5.0",
-    descricao: "Em uma terra fantástica e única, o hobbit Frodo Bolseiro recebe a missão de destruir o Um Anel nas chamas da Montanha da Perdição antes que o Senhor do Escuro, Sauron, recupere seu poder."
-  },
-  "o alquimista": {
-    autor: "Paulo Coelho",
-    categorias: ["Aventura", "Drama", "Ficção"],
-    disponiveis: "11",
-    nota: "4.5",
-    descricao: "Santiago, um jovem pastor da Andaluzia, parte em uma jornada pelo deserto do Saara rumo às pirâmides do Egito em busca de um tesouro sonhado, descobrindo pelo caminho os sinais do universo e sua Lenda Pessoal."
-  },
-  "a revolução dos bichos": {
-    autor: "George Orwell",
-    categorias: ["Sátira", "Ficção", "Clássico"],
-    disponiveis: "9",
-    nota: "4.8",
-    descricao: "Cansados da exploração dos humanos, os animais da Granja do Solar lideram uma revolução para construir uma sociedade justa e igualitária, mas logo os porcos assumem o poder e reproduzem a mesma tirania."
-  },
-  "a ilha do tesouro": {
-    autor: "Robert Louis Stevenson",
-    categorias: ["Aventura", "Clássico"],
-    disponiveis: "7",
-    nota: "4.5",
-    descricao: "O jovem Jim Hawkins encontra o mapa de um tesouro escondido pelo temido Capitão Flint e embarca em uma expedição marítima repleta de piratas, motins e perigos ao lado do astuto Long John Silver."
-  },
-  "a volta ao mundo em 80 dias": {
-    autor: "Júlio Verne",
-    categorias: ["Aventura", "Clássico"],
-    disponiveis: "10",
-    nota: "4.6",
-    descricao: "O excêntrico cavalheiro inglês Phileas Fogg aposta metade de sua fortuna que consegue dar a volta completa ao mundo em apenas 80 dias, acompanhado por seu fiel mordomo Passepartout."
-  },
-  "robinson crusoé": {
-    autor: "Daniel Defoe",
-    categorias: ["Aventura", "Drama"],
-    disponiveis: "8",
-    nota: "4.4",
-    descricao: "Único sobrevivente de um naufrágio, Robinson Crusoé passa décadas isolado em uma ilha deserta, aprendendo a construir abrigo, cultivar alimentos e sobreviver diante das adversidades da natureza."
-  },
-  "o hobbit": {
-    autor: "J.R.R. Tolkien",
-    categorias: ["Fantasia", "Aventura"],
-    disponiveis: "13",
-    nota: "4.9",
-    descricao: "Publicado em 1937 por J.R.R. Tolkien, O Hobbit acompanha a inesperada jornada de Bilbo Bolseiro ao lado do mago Gandalf e treze anões para recuperar o reino e o tesouro guardados pelo dragão Smaug."
-  },
-  "vinte mil léguas submarinas": {
-    autor: "Júlio Verne",
-    categorias: ["Aventura", "Ficção científica"],
-    disponiveis: "7",
-    nota: "4.6",
-    descricao: "O professor Pierre Aronnax embarca no extraordinário submarino Náutilus, comandado pelo misterioso Capitão Nemo, para explorar as profundezas e maravilhas dos oceanos."
-  },
-  "viagem ao centro da terra": {
-    autor: "Júlio Verne",
-    categorias: ["Aventura", "Ficção científica"],
-    disponiveis: "9",
-    nota: "4.5",
-    descricao: "Após decifrar um manuscrito rúnico antigo, o professor Otto Lidenbrock e seu sobrinho Axel descem pela cratera de um vulcão na Islândia rumo a um mundo subterrâneo pré-histórico."
-  },
-  "as aventuras de tom sawyer": {
-    autor: "Mark Twain",
-    categorias: ["Aventura", "Infantojuvenil"],
-    disponiveis: "11",
-    nota: "4.5",
-    descricao: "Às margens do rio Mississippi, o travesso Tom Sawyer e seu amigo Huckleberry Finn vivem travessuras na infância e acabam testemunhando um crime que muda suas vidas."
-  },
-  "orgulho e preconceito": {
-    autor: "Jane Austen",
-    categorias: ["Romance", "Clássico"],
-    disponiveis: "15",
-    nota: "4.8",
-    descricao: "Na Inglaterra do século XIX, a espirituosa Elizabeth Bennet e o orgulhoso Sr. Darcy precisam superar julgamentos precipitados e diferenças sociais para reconhecerem seus verdadeiros sentimentos."
-  },
-  "como eu era antes de você": {
-    autor: "Jojo Moyes",
-    categorias: ["Romance", "Drama"],
-    disponiveis: "6",
-    nota: "4.7",
-    descricao: "Louisa Clark aceita trabalhar como cuidadora de Will Traynor, um jovem rico e ativo que ficou tetraplégico após um acidente. Aos poucos, os dois transformam a maneira como enxergam a vida."
-  },
-  "a culpa é das estrelas": {
-    autor: "John Green",
-    categorias: ["Romance", "Drama"],
-    disponiveis: "12",
-    nota: "4.7",
-    descricao: "Hazel Grace Lancaster e Augustus Waters se conhecem em um grupo de apoio para jovens com câncer e embarcam em uma emocionante história de amor, humor e descobertas."
-  },
-  "jane eyre": {
-    autor: "Charlotte Brontë",
-    categorias: ["Romance", "Drama", "Clássico"],
-    disponiveis: "8",
-    nota: "4.6",
-    descricao: "Após uma infância difícil em um internato, Jane Eyre torna-se preceptora na mansão Thornfield Hall, onde se apaixona pelo enigmático Sr. Rochester e descobre um segredo sombrio."
-  },
-  "o morro dos ventos uivantes": {
-    autor: "Emily Brontë",
-    categorias: ["Romance", "Drama", "Clássico"],
-    disponiveis: "7",
-    nota: "4.5",
-    descricao: "A paixão obsessiva e devastadora entre Heathcliff e Catherine Earnshaw atravessa gerações nas sombrias charnecas de Yorkshire."
-  },
-  "razão e sensibilidade": {
-    autor: "Jane Austen",
-    categorias: ["Romance", "Clássico"],
-    disponiveis: "10",
-    nota: "4.5",
-    descricao: "Após a morte do pai, as irmãs Elinor e Marianne Dashwood enfrentam dificuldades financeiras e desilusões amorosas, equilibrando prudência e emoção."
-  },
-  "um dia": {
-    autor: "David Nicholls",
-    categorias: ["Romance", "Drama"],
-    disponiveis: "9",
-    nota: "4.6",
-    descricao: "Dexter e Emma se conhecem na noite de formatura em 1988 e têm suas vidas acompanhadas sempre na mesma data, 15 de julho, ao longo de vinte anos."
-  },
-  "percy jackson e o ladrão de raios": {
-    autor: "Rick Riordan",
-    categorias: ["Fantasia", "Aventura", "Ficção"],
-    disponiveis: "14",
-    nota: "4.8",
-    descricao: "Percy Jackson descobre ser um semideus, filho de Poseidon, e precisa cruzar os Estados Unidos para recuperar o raio-mestre de Zeus e evitar uma guerra entre os deuses do Olimpo."
-  },
-  "alice no país das maravilhas": {
-    autor: "Lewis Carroll",
-    categorias: ["Fantasia", "Ficção", "Clássico"],
-    disponiveis: "16",
-    nota: "4.7",
-    descricao: "Ao seguir um Coelho Branco apressado, Alice cai em uma toca e entra em um universo surreal repleto de enigmas, criaturas excêntricas e a temida Rainha de Copas."
-  },
-  "a bússola de ouro": {
-    autor: "Philip Pullman",
-    categorias: ["Fantasia", "Ficção", "Aventura"],
-    disponiveis: "8",
-    nota: "4.6",
-    descricao: "Em um mundo paralelo onde as almas humanas assumem a forma de animais companheiros, a jovem Lyra Belacqua viaja até o extremo Norte para resgatar crianças desaparecidas."
-  },
-  "a máquina do tempo": {
-    autor: "H.G. Wells",
-    categorias: ["Ficção científica", "Aventura"],
-    disponiveis: "10",
-    nota: "4.5",
-    descricao: "Um inventor vitoriano constrói um dispositivo capaz de viajar pela quarta dimensão e avança milhares de anos no futuro, encontrando a humanidade dividida entre os pacíficos Eloi e os subterrâneos Morlocks."
-  },
-  "duna": {
-    autor: "Frank Herbert",
-    categorias: ["Ficção científica", "Aventura"],
-    disponiveis: "5",
-    nota: "4.9",
-    descricao: "No planeta desértico Arrakis, única fonte da valiosa especiaria melange, o jovem Paul Atreides enfrenta traições políticas e assume seu destino entre os misteriosos Fremen."
-  },
-  "jogos vorazes": {
-    autor: "Suzanne Collins",
-    categorias: ["Ficção científica", "Aventura", "Distopia"],
-    disponiveis: "11",
-    nota: "4.8",
-    descricao: "Em Panem, Katniss Everdeen se oferece no lugar da irmã mais nova para participar dos Jogos Vorazes, uma competição televisionada onde apenas um tributo pode sobreviver."
-  },
-  "fahrenheit 451": {
-    autor: "Ray Bradbury",
-    categorias: ["Ficção científica", "Distopia"],
-    disponiveis: "9",
-    nota: "4.7",
-    descricao: "Em uma sociedade futura onde os livros são proibidos e incinerados pelos bombeiros, Guy Montag começa a questionar seu trabalho e a buscar o conhecimento proibido."
-  },
-  "assassinato no expresso do oriente": {
-    autor: "Agatha Christie",
-    categorias: ["Suspense", "Mistério"],
-    disponiveis: "12",
-    nota: "4.8",
-    descricao: "Quando uma nevasca paralisa o luxuoso trem Expresso do Oriente e um passageiro é encontrado morto em sua cabine, o detetive Hercule Poirot precisa descobrir qual dos viajantes é o assassino."
-  },
-  "manual de assassinato para boas garotas": {
-    autor: "Holly Jackson",
-    categorias: ["Suspense", "Mistério"],
-    disponiveis: "7",
-    nota: "4.8",
-    descricao: "Cinco anos após um crime que abalou sua cidade, a estudante Pippa Fitz-Amobi decide reabrir o caso como projeto escolar e descobre que o verdadeiro culpado ainda está à solta."
-  },
-  "o cão dos baskerville": {
-    autor: "Arthur Conan Doyle",
-    categorias: ["Suspense", "Mistério", "Clássico"],
-    disponiveis: "10",
-    nota: "4.7",
-    descricao: "Sherlock Holmes e o Dr. Watson investigam uma antiga maldição familiar e uma criatura fantasmagórica que assombra os pântanos de Devonshire."
-  },
-  "um de nós está mentindo": {
-    autor: "Karen M. McManus",
-    categorias: ["Suspense", "Mistério"],
-    disponiveis: "8",
-    nota: "4.6",
-    descricao: "Cinco alunos entram em uma sala de detenção no colégio Bayview, mas o criador de um aplicativo de fofocas morre antes do fim da aula, tornando os outros quatro suspeitos."
-  },
-  "garota exemplar": {
-    autor: "Gillian Flynn",
-    categorias: ["Suspense", "Mistério", "Drama"],
-    disponiveis: "6",
-    nota: "4.7",
-    descricao: "No dia de seu quinto aniversário de casamento, Amy Dunne desaparece sem deixar vestígios, e cada pista encontrada pela polícia aponta para seu marido, Nick."
-  },
-  "a paciente silenciosa": {
-    autor: "Alex Michaelides",
-    categorias: ["Suspense", "Mistério"],
-    disponiveis: "5",
-    nota: "4.9",
-    descricao: "Alicia Berenson atira cinco vezes no rosto do marido e nunca mais pronuncia uma única palavra. Anos depois, um psicoterapeuta forense tenta desvendar o motivo de seu silêncio."
-  },
-  "o código da vinci": {
-    autor: "Dan Brown",
-    categorias: ["Suspense", "Mistério", "Aventura"],
-    disponiveis: "13",
-    nota: "4.6",
-    descricao: "Um assassinato dentro do Museu do Louvre coloca o simbologista Robert Langdon na trilha de enigmas ocultos nas obras de Leonardo da Vinci e de uma sociedade secreta milenar."
-  }
-};
-
-// 1. INJETAR LIVROS CADASTRADOS NA PÁGINA DE ACERVO (pesquisa-acervo.html) E APLICAR BUSCA
-const campoAcervo = document.querySelector(".input-busca-biblioteca");
-
-if (campoAcervo) {
-  const livrosCustom = JSON.parse(localStorage.getItem("bookrooms_livros_custom") || "{}");
-  const listaCustom = Object.values(livrosCustom);
-
-  // Localiza um card modelo já existente no acervo para clonar a mesma estrutura visual
-  const cardModeloAcervo = document.querySelector(".card-livro-acervo, .card-livro, .item-livro-acervo, main article");
-
-  if (cardModeloAcervo && listaCustom.length > 0) {
-    const containerAcervo = cardModeloAcervo.parentElement;
-
-    listaCustom.forEach(function (livro) {
-      // Evita duplicar caso o título já exista na página
-      const jaExiste = Array.from(containerAcervo.children).some(function (el) {
-        return el.textContent.toLowerCase().includes(livro.titulo.toLowerCase());
-      });
-      if (jaExiste) return;
-
-      const novoCard = cardModeloAcervo.cloneNode(true);
-      novoCard.classList.add("card-livro-acervo");
-
-      const tituloCard = novoCard.querySelector("h2, h3, h4, strong, .titulo-livro-acervo");
-      if (tituloCard) tituloCard.textContent = livro.titulo;
-
-      const imgCard = novoCard.querySelector("img");
-      if (imgCard && livro.capa) {
-        imgCard.src = livro.capa;
-        imgCard.alt = "Capa de " + livro.titulo;
-      }
-
-      const paragrafos = novoCard.querySelectorAll("p, span");
-      paragrafos.forEach(function (p) {
-        const txt = p.textContent.toLowerCase();
-        if (txt.includes("autor")) {
-          p.textContent = "Autor: " + livro.autor;
-        } else if (txt.includes("gênero") || txt.includes("genero") || txt.includes("categoria")) {
-          p.textContent = "Gênero: " + livro.categorias.join(", ");
-        } else if (p.textContent.trim().length > 35 && !txt.includes("★")) {
-          p.textContent = livro.descricao;
+  // 3. POP-UP DE EXCLUIR LIVRO
+  const botaoExcluir = document.getElementById("botao-excluir");
+  if (botaoExcluir) {
+    botaoExcluir.addEventListener("click", function () {
+      abrirPopUp(
+        "Excluir livro",
+        "Tem certeza de que deseja excluir este livro?",
+        async function () {
+          if (professor && await alterarLivro(idLivro, livro => { livro.excluido = true; })) {
+            location.replace("pesquisa-acervo.html");
+          }
         }
-      });
-
-      containerAcervo.prepend(novoCard);
+      );
     });
   }
 
-  // Função para filtrar os livros do acervo pelo texto digitado
-  function filtrarLivrosAcervo(termo) {
-    const busca = termo.trim().toLowerCase();
-    const cards = document.querySelectorAll(".card-livro-acervo, .card-livro, .item-livro-acervo, main article");
+  // 4. POP-UP DE EDITAR LIVRO
+  const popUpEdicao = document.getElementById("pop-up-edicao");
+  const botaoEditar = document.getElementById("botao-editar");
+  const fecharEdicao = document.getElementById("fechar-edicao");
+  const cancelarEdicao = document.getElementById("cancelar-edicao");
+  const formEdicao = document.getElementById("form-edicao");
 
-    cards.forEach(function (card) {
-      if (busca === "" || card.textContent.toLowerCase().includes(busca)) {
-        card.style.display = "";
-      } else {
-        card.style.display = "none";
+  const campoTitulo = document.getElementById("editar-titulo");
+  const campoAutor = document.getElementById("editar-autor");
+  const campoCategorias = document.getElementById("editar-categorias");
+  const campoDescricao = document.getElementById("editar-descricao");
+  const campoDisponibilidade = document.getElementById("editar-disponibilidade");
+
+  const listaCategorias = [
+    "Romance",
+    "Paródia",
+    "Aventura",
+    "Fantasia",
+    "Drama",
+    "Ficção científica",
+    "História",
+    "Suspense",
+    "Mistério",
+    "Biografia"
+  ];
+
+  if (campoCategorias) {
+    listaCategorias.forEach(function (categoria) {
+      const opcao = document.createElement("option");
+      opcao.value = categoria;
+      opcao.textContent = categoria;
+      campoCategorias.appendChild(opcao);
+    });
+  }
+
+  const botaoAdicionarCategoria = document.getElementById("adicionar-categoria");
+  const areaCategoriasSelecionadas = document.getElementById("categorias-selecionadas");
+  let categoriasEscolhidas = [];
+
+  function atualizarCategoriasSelecionadas() {
+    areaCategoriasSelecionadas.replaceChildren();
+    categoriasEscolhidas.forEach(function (categoria) {
+      const etiqueta = document.createElement("span");
+      etiqueta.classList.add("categoria-selecionada");
+      etiqueta.textContent = categoria;
+
+      const botaoRemover = document.createElement("button");
+      botaoRemover.type = "button";
+      botaoRemover.classList.add("remover-categoria");
+      botaoRemover.textContent = "×";
+      botaoRemover.title = "Remover categoria";
+
+      botaoRemover.addEventListener("click", function () {
+        categoriasEscolhidas = categoriasEscolhidas.filter(function (item) {
+          return item !== categoria;
+        });
+        atualizarCategoriasSelecionadas();
+      });
+
+      etiqueta.appendChild(botaoRemover);
+      areaCategoriasSelecionadas.appendChild(etiqueta);
+    });
+  }
+
+  if (botaoAdicionarCategoria) {
+    botaoAdicionarCategoria.addEventListener("click", function () {
+      const categoria = campoCategorias.value;
+      if (categoria === "" || categoriasEscolhidas.includes(categoria)) return;
+      categoriasEscolhidas.push(categoria);
+      atualizarCategoriasSelecionadas();
+      campoCategorias.value = "";
+    });
+  }
+
+  if (botaoEditar) {
+    botaoEditar.addEventListener("click", function () {
+      const livro = livros.get(idLivro);
+      campoTitulo.value = livro.titulo;
+      campoAutor.value = livro.autor;
+      campoDescricao.value = livro.descricao;
+      campoDisponibilidade.value = livro.disponiveis;
+      categoriasEscolhidas = [...livro.categorias];
+
+      atualizarCategoriasSelecionadas();
+      popUpEdicao.hidden = false;
+    });
+  }
+
+  function fecharPopUpEdicao() {
+    popUpEdicao.hidden = true;
+  }
+
+  if (fecharEdicao) fecharEdicao.addEventListener("click", fecharPopUpEdicao);
+  if (cancelarEdicao) cancelarEdicao.addEventListener("click", fecharPopUpEdicao);
+
+  if (popUpEdicao) {
+    popUpEdicao.addEventListener("click", function (evento) {
+      if (evento.target === popUpEdicao) {
+        fecharPopUpEdicao();
       }
     });
   }
 
-  const buscaUrl = new URLSearchParams(window.location.search).get("busca");
-  if (buscaUrl) {
-    campoAcervo.value = buscaUrl;
-    filtrarLivrosAcervo(buscaUrl);
+  if (formEdicao) {
+    formEdicao.addEventListener("submit", async function (evento) {
+      evento.preventDefault();
+
+      const novoTitulo = campoTitulo.value.trim();
+      const novoAutor = campoAutor.value.trim();
+      const novaDescricao = campoDescricao.value.trim();
+      const novaDisponibilidade = campoDisponibilidade.value;
+
+      if (categoriasEscolhidas.length === 0) {
+        abrirPopUp(
+          "Atenção",
+          "Selecione pelo menos uma categoria para o livro."
+        );
+        return;
+      }
+
+      if (!professor || !novoTitulo || !novoAutor || !novaDescricao) return;
+      const salvo = await alterarLivro(idLivro, livro => {
+        Object.assign(livro, { titulo: novoTitulo, autor: novoAutor, descricao: novaDescricao,
+          resumo: "", categorias: categoriasEscolhidas, disponiveis: Number(novaDisponibilidade) });
+      });
+      if (!salvo) return;
+      location.reload();
+    });
   }
 
-  campoAcervo.addEventListener("input", function () {
-    filtrarLivrosAcervo(campoAcervo.value);
-  });
-}
 
-// 2. CAPTURA O LIVRO CLICADO NA HOME OU NO ACERVO E SALVA SEUS DADOS REAIS
-const paginaDestinoLivro = "tela-livros.html";
+// O ID na URL permite reabrir o mesmo livro mesmo depois de trocar seu título.
+const parametrosLivro = new URLSearchParams(location.search);
+const anterior = JSON.parse(localStorage.getItem("bookrooms_livro_selecionado") || "null");
+const idAnterior = anterior?.titulo?.toLowerCase();
+const idLivro = parametrosLivro.get("id") || (livros.has(idAnterior) ? idAnterior : livrosDoAcervo()[0]?.id);
+const livroAberto = livros.get(idLivro);
 
-document.addEventListener("click", function (e) {
-  if (e.target.closest(".home-biblioteca-seta, .home-biblioteca-seta-esquerda, .home-biblioteca-seta-direita, button, input, .aba-flutuante")) {
-    return;
+if (!livroAberto || livroAberto.excluido) {
+  location.replace("pesquisa-acervo.html");
+} else {
+  // Fixa o endereço também para quem chegou pelo link antigo, sem ID.
+  if (!parametrosLivro.has("id")) history.replaceState(null, "", urlLivro(idLivro));
+  document.title = livroAberto.titulo + " - BookRoons";
+  document.querySelector("#titulo-livro").textContent = livroAberto.titulo;
+  document.querySelector("#autor-livro").textContent = livroAberto.autor;
+  document.querySelector(".descricao p").textContent = livroAberto.descricao;
+  document.querySelector("#disponibilidade-livro").textContent = livroAberto.disponiveis;
+  const capa = document.querySelector(".capa-livro");
+  capa.src = livroAberto.capa;
+  capa.alt = "Capa de " + livroAberto.titulo;
+  const categorias = document.querySelector("#categorias-livro");
+  categorias.replaceChildren();
+  for (const nome of livroAberto.categorias) {
+    const tag = document.createElement("span");
+    tag.textContent = nome;
+    categorias.append(tag);
+  }
+  const avaliacao = document.querySelector(".avaliacao");
+  mostrarEstrelas(avaliacao, livroAberto.nota);
+  avaliacao.append(" " + Number(livroAberto.nota).toFixed(1).replace(".", ","));
+  document.querySelector(".botoes-edicao").hidden = !professor;
+
+  // Depois do login, o leitor volta ao livro em que estava.
+  function leitorIdentificado() {
+    if (emailAtual) return true;
+    sessionStorage.setItem("bookrooms_voltar_livro", idLivro);
+    location.assign("login.html");
+    return false;
   }
 
-  const livroClicado = e.target.closest(".home-biblioteca-card, .home-biblioteca-livro-destaque, .card-livro-acervo, .card-livro, .item-livro-acervo, main article");
-  if (!livroClicado) return;
-
-  const tituloEl = livroClicado.querySelector(".home-biblioteca-titulo-livro, .home-biblioteca-titulo-destaque, h2, h3, h4, strong");
-  const imgEl = livroClicado.querySelector("img");
-  const resumoEl = livroClicado.querySelector(".home-biblioteca-resumo, p");
-
-  const titulo = tituloEl ? tituloEl.textContent.trim() : "Livro";
-  const capa = imgEl ? imgEl.src : "";
-  const resumoCard = resumoEl ? resumoEl.textContent.trim() : "";
-
-  const chave = titulo.toLowerCase();
-  const livrosCustom = JSON.parse(localStorage.getItem("bookrooms_livros_custom") || "{}");
-  const infoCatalogo = livrosCustom[chave] || catalogoDadosLivros[chave] || {};
-
-  const dadosLivroParaAbrir = {
-    titulo: titulo,
-    capa: capa || infoCatalogo.capa || "",
-    autor: infoCatalogo.autor || "Autor não informado",
-    categorias: infoCatalogo.categorias || ["Literatura"],
-    disponiveis: infoCatalogo.disponiveis || "10",
-    nota: infoCatalogo.nota || "4.5",
-    descricao: infoCatalogo.descricao || resumoCard || "Descrição não disponível."
+  // Um grupo de rádios por comentário e um voto por leitor.
+  const caixaComentarios = document.querySelector(".area-comentarios");
+  const modeloComentario = caixaComentarios.querySelector(".comentario").cloneNode(true);
+  modeloComentario.querySelector(".estrelas").remove();
+  function mostrarComentarios() {
+    caixaComentarios.querySelectorAll(".comentario").forEach(card => card.remove());
+    for (const comentario of livros.get(idLivro).comentarios) {
+      const card = modeloComentario.cloneNode(true);
+      card.querySelector("strong").textContent = comentario.nome;
+      card.querySelector(".avatar").textContent = comentario.nome.charAt(0).toUpperCase();
+      card.querySelector("p").textContent = comentario.texto;
+      for (const radio of card.querySelectorAll("input")) {
+        radio.name = "voto-" + comentario.id;
+        radio.checked = comentario.votos[emailAtual]?.tipo === radio.value;
+        radio.nextElementSibling.textContent = Object.values(comentario.votos).filter(v => v.tipo === radio.value).length;
+        radio.onchange = async () => {
+          if (!leitorIdentificado()) return;
+          await alterarLivro(idLivro, livro => {
+            const atual = livro.comentarios.find(c => c.id === comentario.id);
+            atual.votos[emailAtual] = { tipo: radio.value, nome: usuarioAtual.nome };
+          });
+          mostrarComentarios();
+        };
+      }
+      caixaComentarios.append(card);
+    }
+  }
+  mostrarComentarios();
+  document.querySelector("#botao-comentar").onclick = async () => {
+    const campo = document.querySelector("#campo-comentario");
+    const texto = campo.value.trim();
+    if (!texto) { campo.focus(); return; }
+    if (!leitorIdentificado()) return;
+    if (await alterarLivro(idLivro, livro => {
+      livro.comentarios.unshift({ id: novoId(), nome: usuarioAtual.nome, email: emailAtual, texto, votos: {} });
+    })) {
+      campo.value = "";
+      mostrarComentarios();
+    }
   };
 
-  localStorage.setItem("bookrooms_livro_selecionado", JSON.stringify(dadosLivroParaAbrir));
-  window.location.href = pastaBib + paginaDestinoLivro;
-});
+  // Reserva e renovação usam o prazo selecionado e mostram a data antes da confirmação.
+  const modal = document.querySelector("#modal-emprestimo");
+  const formPrazo = modal.querySelector("form");
+  const dataReserva = formPrazo.elements.data;
+  const visor = modal.querySelector("output");
+  const avisoPrazo = modal.querySelector("[role=status]");
+  let renovando = false;
+  let origem = null;
 
-// 3. PREENCHE A TELA DE DETALHES DO LIVRO (tela-livro.html) COM OS DADOS SALVOS
-const tituloTelaLivro = document.getElementById("titulo-livro");
-
-if (tituloTelaLivro) {
-  const salvo = localStorage.getItem("bookrooms_livro_selecionado");
-  if (salvo) {
-    const livro = JSON.parse(salvo);
-
-    tituloTelaLivro.textContent = livro.titulo;
-
-    const autorEl = document.getElementById("autor-livro");
-    if (autorEl) autorEl.textContent = livro.autor;
-
-    const dispEl = document.getElementById("disponibilidade-livro");
-    if (dispEl) dispEl.textContent = livro.disponiveis;
-
-    const descEl = document.querySelector(".descricao p");
-    if (descEl) descEl.textContent = livro.descricao;
-
-    const categoriasEl = document.getElementById("categorias-livro");
-    if (categoriasEl && Array.isArray(livro.categorias)) {
-      categoriasEl.replaceChildren();
-      livro.categorias.forEach(function (cat) {
-        const span = document.createElement("span");
-        span.textContent = cat;
-        categoriasEl.appendChild(span);
-      });
-    }
-
-    if (livro.capa) {
-      const imgCapaTelaLivro =
-        document.querySelector(".capa-livro img, .livro-capa img, #capa-livro, main img[alt*='Capa'], main img[alt*='livro']");
-      if (imgCapaTelaLivro) {
-        imgCapaTelaLivro.src = livro.capa;
-        imgCapaTelaLivro.alt = "Capa de " + livro.titulo;
+  function emprestimoAtual(livro) {
+    for (const emprestimo of livro.emprestimos) {
+      if (emprestimo.email === emailAtual && emprestimo.situacao !== "Devolvido") {
+        return emprestimo;
       }
     }
+    return null;
   }
-}   
+  function calcularDevolucao(livro) {
+    const prazo = Number(formPrazo.elements.prazo.value);
+    let inicio = dataReserva.value;
+    if (renovando) {
+      // Soma os dias ao prazo atual. Se ele já venceu, conta a partir de hoje.
+      inicio = dataLocal();
+      const emprestimo = emprestimoAtual(livro);
+      if (emprestimo && emprestimo.devolucao > inicio) inicio = emprestimo.devolucao;
+    }
+    if (!inicio || !prazo) return "";
+    const data = new Date(inicio + "T12:00:00");
+    data.setDate(data.getDate() + prazo);
+    return dataLocal(data);
+  }
+  function abrirPrazo(renovar) {
+    renovando = renovar;
+    origem = document.querySelector(renovar ? "#botao-renovar" : "#botao-reservar");
+    formPrazo.reset();
+    dataReserva.min = dataLocal();
+    dataReserva.value = dataLocal();
+    dataReserva.disabled = renovar;
+    dataReserva.closest("label").hidden = renovar;
+    modal.querySelector("h2").textContent = renovar ? "Renovar livro" : "Reservar livro";
+    modal.querySelector("[type=submit]").textContent = renovar ? "Concluir renovação" : "Concluir reserva";
+    visor.textContent = "—";
+    avisoPrazo.textContent = "";
+    modal.classList.add("mostrar");
+    (renovar ? formPrazo.elements.prazo[0] : dataReserva).focus();
+  }
+  function fecharPrazo() {
+    modal.classList.remove("mostrar");
+    origem?.focus();
+  }
+  document.querySelector("#botao-reservar").onclick = () => abrirPrazo(false);
+  document.querySelector("#botao-renovar").onclick = () => abrirPrazo(true);
+  modal.querySelector("[aria-label=Fechar]").onclick = fecharPrazo;
+  modal.onclick = evento => { if (evento.target === modal) fecharPrazo(); };
+  modal.onkeydown = evento => { if (evento.key === "Escape") fecharPrazo(); };
+  formPrazo.oninput = () => {
+    const data = calcularDevolucao(livros.get(idLivro));
+    visor.textContent = data ? dataBR(data) : "—";
+  };
+  function registrarReserva(livro) {
+    if (emprestimoAtual(livro)) {
+      avisoPrazo.textContent = "Você já tem uma reserva ou empréstimo deste livro.";
+      return false;
+    }
+    if (livro.disponiveis < 1) {
+      avisoPrazo.textContent = "Nenhum exemplar disponível.";
+      return false;
+    }
 
-//
+    const reserva = {
+      id: novoId(),
+      email: emailAtual,
+      nome: usuarioAtual.nome,
+      reserva: dataReserva.value,
+      devolucao: calcularDevolucao(livro),
+      situacao: "Reservado"
+    };
+    livro.emprestimos.push(reserva);
+    livro.disponiveis--;
+    return true;
+  }
 
-//==================================================================================
+  function registrarRenovacao(livro) {
+    const emprestimo = emprestimoAtual(livro);
+    if (!emprestimo || emprestimo.situacao !== "Retirado") {
+      avisoPrazo.textContent = "Você precisa ter retirado este livro para renová-lo.";
+      return false;
+    }
+    emprestimo.devolucao = calcularDevolucao(livro);
+    return true;
+  }
+
+  formPrazo.onsubmit = async evento => {
+    evento.preventDefault();
+    if (!leitorIdentificado()) return;
+    const acao = renovando ? registrarRenovacao : registrarReserva;
+    const salvo = await alterarLivro(idLivro, acao);
+    if (!salvo) return;
+
+    const livro = livros.get(idLivro);
+    const devolucao = emprestimoAtual(livro).devolucao;
+    fecharPrazo();
+    document.querySelector("#disponibilidade-livro").textContent = livro.disponiveis;
+    abrirPopUp(renovando ? "Renovação concluída" : "Reserva concluída", "Data de devolução: " + dataBR(devolucao));
+  };
+  if (parametrosLivro.get("acao") === "renovar") abrirPrazo(true);
+}
+}
+
+// Salas já apresentadas na home de agendamentos.
+const salasIniciais = [
+  {
+    id: "informática",
+    nome: "Informática",
+    foto: "https://media.istockphoto.com/id/1495883682/pt/foto/modern-classroom-with-computer-monitors-situated-on-desks.jpg?s=612x612&w=0&k=20&c=V9fCL6UlhFp1SJ0OKr6DHv7Le9R2uClwSR-PdBAh6UQ=",
+    capacidade: 23,
+    descricao: "Possui ferramentas para utensílio manual como...",
+    equipamentos: [],
+    agenda: {}
+  },
+  {
+    id: "maker",
+    nome: "Maker",
+    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAPd1G8WYwpr8jyjDmsPbHD-Qia8m1wGzhNfoS2E-h4YaFJxLaJR-qehCd&s=10",
+    capacidade: 29,
+    descricao: "Possui ferramentas para utensílio manual como...",
+    equipamentos: [],
+    agenda: {}
+  },
+  {
+    id: "laboratório",
+    nome: "laboratório",
+    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNoXAUqQhegkVP1MwVUVhLfWvVpSH0PqgfJB6GG12AJw&s=10",
+    capacidade: 35,
+    descricao: "Possui ferramentas para utensílio manual como...",
+    equipamentos: [],
+    agenda: {}
+  },
+  {
+    id: "auditório",
+    nome: "Auditório",
+    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6i9pH1HJ7or742HiOtfDkFwykuwDhu-M00UG8YscR4FEZbM3r6UEqXCTI&s=10",
+    capacidade: 35,
+    descricao: "Possui ferramentas para utensílio manual como...",
+    equipamentos: [],
+    agenda: {}
+  },
+];
+
+// Cadastro, lista, detalhe e planilha consultam o mesmo registro de cada sala.
+function listarSalas() {
+  const salas = new Map(salasIniciais.map(sala => [sala.id, sala]));
+  for (const chave of Object.keys(localStorage)) {
+    if (chave.startsWith("bookrooms_sala:")) {
+      const sala = JSON.parse(localStorage.getItem(chave));
+      salas.set(sala.id, sala);
+    }
+  }
+  return Array.from(salas.values()).filter(sala => !sala.excluida);
+}
+
+const parametrosSala = new URLSearchParams(location.search);
+// Lê só a sala solicitada, incluindo alterações feitas em outra aba.
+function lerSala(id) {
+  const salvo = localStorage.getItem("bookrooms_sala:" + id);
+  if (salvo) return JSON.parse(salvo);
+  return structuredClone(salasIniciais.find(sala => sala.id === id));
+}
+
+function salaSelecionada() {
+  const sala = lerSala(parametrosSala.get("sala"));
+  return sala?.excluida ? null : sala;
+}
+
+async function salvarSala(id, alterar) {
+  if (!professor) return false;
+  const chave = "bookrooms_sala:" + id;
+  function salvar() {
+    const sala = lerSala(id) || { id, agenda: {} };
+    if (sala.excluida || alterar(sala) === false) return false;
+    try {
+      localStorage.setItem(chave, JSON.stringify(sala));
+      return true;
+    } catch {
+      alert("Não foi possível salvar a sala. Verifique o espaço do navegador ou use uma foto menor.");
+      return false;
+    }
+  }
+  return navigator.locks ? navigator.locks.request(chave, salvar) : salvar();
+}
+
+function lerFoto(arquivo) {
+  return new Promise((resolve, reject) => {
+    const leitor = new FileReader();
+    leitor.onload = () => resolve(leitor.result);
+    leitor.onerror = reject;
+    leitor.readAsDataURL(arquivo);
+  });
+}
+
 //------------------- Tela de Login-----------------------------------------------<>
 //==================================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Se NÃO estiver na tela de login, exibe o aviso de qual modo o usuário usou para entrar
+  // A validação de credenciais pertence somente à página de login.
   if (!document.body.classList.contains('login-pagina')) {
-    exibirAvisoSessaoLogada();
     return;
   }
 
@@ -1499,8 +1577,16 @@ document.addEventListener('DOMContentLoaded', () => {
     return selecionado ? selecionado.value.toLowerCase() : 'aluno';
   }
 
+  // E-mails da equipe autorizados nos perfis de aluno e professor.
+  const equipe = [
+    { nome: 'Davi', email: 'davi_cereja@estudante.sesisenai.org.br', inicial: 'D', cor: '#1a73e8' },
+    { nome: 'Gabriel', email: 'gabriel_de-leao@estudante.sesisenai.org.br', inicial: 'G', cor: '#1a73e8' },
+    { nome: 'Gustavo', email: 'gustavo_hr_silva@estudante.sesisenai.org.br', inicial: 'G', cor: '#1a73e8' },
+    { nome: 'Samuel', email: 'samuel_f_de-souza@estudante.sesisenai.org.br', inicial: 'S', cor: '#1a73e8' },
+  ];
+
   function ehEmailProfessor(email) {
-    return REGEX_EMAIL_PROFESSOR.test(email.trim());
+    return REGEX_EMAIL_PROFESSOR.test(email.trim()) || equipe.some(conta => conta.email === email.trim().toLowerCase());
   }
 
   function mostrarErroCampo(input, mensagem) {
@@ -1689,7 +1775,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   function finalizarLogin(dadosUsuario) {
     localStorage.setItem('bookrooms_usuario', JSON.stringify(dadosUsuario));
-    window.location.href = 'index.html';
+    const id = sessionStorage.getItem("bookrooms_voltar_livro");
+    sessionStorage.removeItem("bookrooms_voltar_livro");
+    window.location.href = id ? "tela-livros.html?id=" + encodeURIComponent(id) : "index.html";
   }
 
   // ==========================================
@@ -1769,7 +1857,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     overlay.innerHTML = `
-      <div style="background:#fff; width:90%; max-width:380px; border-radius:12px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,0.25); color:#202124;">
+      <div style="background:#fff; width:90%; max-height:90vh; overflow:auto; max-width:380px; border-radius:12px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,0.25); color:#202124;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
           <h2 style="font-size:18px; margin:0;">Recuperar senha</h2>
           <button type="button" id="fechar-modal-recuperar" style="background:none; border:none; font-size:20px; cursor:pointer; color:#5f6368;">&times;</button>
@@ -1930,6 +2018,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ehProfessor = perfilAtual === 'professor';
 
     const contasTeste = [
+      ...equipe,
       { nome: 'Lucas Mendes', email: 'lucas.mendes@gmail.com', inicial: 'L', cor: '#1a73e8' },
       { nome: 'Profa. Carla Souza', email: 'carla.souza@edu.sc.senai.br', inicial: 'C', cor: '#188038' }
     ];
@@ -1948,7 +2037,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     overlay.innerHTML = `
-      <div style="background:#fff; width:90%; max-width:380px; border-radius:12px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,0.25); color:#202124;">
+      <div style="background:#fff; width:90%; max-height:90vh; overflow:auto; max-width:380px; border-radius:12px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,0.25); color:#202124;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
           <div style="display:flex; align-items:center; gap:8px;">
             <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" style="width:20px; height:20px;">
