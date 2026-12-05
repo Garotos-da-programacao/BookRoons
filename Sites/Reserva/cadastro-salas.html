@@ -19,8 +19,8 @@
     </div>
 
     <div class="acoes-header-agendamentos">
-      <button type="button" class="btn-icone-agendamentos btn-ajuda-agendamentos" title="Ajuda">?</button>
-      <button type="button" class="btn-perfil-agendamentos" title="Perfil">&#128100;</button>
+      <button type="button" class="btn-icone-agendamentos btn-ajuda-agendamentos" title="Ajuda"><img class="icone-navegacao" src="../imagens/ajuda_icon.png" alt=""></button>
+      <button type="button" class="btn-perfil-agendamentos" title="Perfil"><img class="icone-navegacao" src="../Biblioteca/imagens/user_icon.webp" alt=""></button>
     </div>
   </header>
 
@@ -29,7 +29,7 @@
 
     <!-- Barra Lateral Esquerda -->
     <aside class="sidebar-agendamentos">
-      <button type="button" class="btn-menu-agendamentos" title="Menu">&#9776;</button>
+      <button type="button" class="btn-menu-agendamentos" title="Menu"><img class="icone-navegacao" src="../imagens/Menu.Icon.png" alt=""></button>
     </aside>
 
     <!-- Área Central do Formulário -->
@@ -51,7 +51,7 @@
 
             <div class="linha-capacidade-agendamentos">
               <label for="capacidade-agendamentos" class="label-capacidade-agendamentos">Capacidade de pessoas:</label>
-              <input type="number" id="capacidade-agendamentos" class="input-capacidade-agendamentos" name="capacidade" value="" min="1">
+              <input type="number" id="capacidade-agendamentos" class="input-capacidade-agendamentos" name="capacidade" value="" min="1" required>
             </div>
 
             <!-- Equipamentos (linha inicial + 1 bloco extra via checkbox/CSS) -->
@@ -89,10 +89,54 @@
 
     <!-- Barra Lateral Direita (Início) -->
     <aside class="sidebar-direita-agendamentos">
-      <a href="biblioteca.html" class="btn-home-agendamentos" title="Início">&#8962;</a>
+      <a href="home.html" class="btn-home-agendamentos" title="Início">&#8962;</a>
     </aside>
 
   </div>
 
+  <script src="../script.js"></script>
+<script>
+// O mesmo formulário cria uma sala ou edita a sala indicada na URL.
+const formSala = document.querySelector(".form-agendamentos");
+const salaEdicao = salaSelecionada();
+const camposSala = formSala.elements;
+const quantidades = formSala.querySelectorAll('[name="qtd-equipamento[]"]');
+const equipamentos = formSala.querySelectorAll('[name="nome-equipamento[]"]');
+const fotoSala = formSala.querySelector("input[type=file]");
+if (parametrosSala.has("sala") && !salaEdicao) location.replace("home.html");
+if (salaEdicao) {
+  camposSala["nome-sala"].value = salaEdicao.nome;
+  camposSala.capacidade.value = salaEdicao.capacidade;
+  camposSala.descricao.value = salaEdicao.descricao;
+  salaEdicao.equipamentos.forEach((item, i) => {
+    if (equipamentos[i]) {
+      equipamentos[i].value = item.nome;
+      quantidades[i].value = item.quantidade;
+    }
+  });
+  formSala.querySelector("#toggle-equipamento-agendamentos").checked = salaEdicao.equipamentos.length > 1;
+}
+formSala.onsubmit = async evento => {
+  evento.preventDefault();
+  const id = salaEdicao?.id || novoId();
+  const itens = [];
+  equipamentos.forEach((campo, i) => {
+    if (campo.offsetParent && campo.value.trim()) itens.push({ nome: campo.value.trim(), quantidade: Number(quantidades[i].value) || 1 });
+  });
+  const botao = formSala.querySelector("[type=submit]");
+  botao.disabled = true;
+  try {
+    const foto = fotoSala.files[0] ? await lerFoto(fotoSala.files[0]) : salaEdicao?.foto;
+    if (await salvarSala(id, sala => {
+      Object.assign(sala, { nome: camposSala["nome-sala"].value.trim(), capacidade: Number(camposSala.capacidade.value),
+        descricao: camposSala.descricao.value.trim(), equipamentos: itens, foto });
+    })) location.assign("home.html");
+  } catch {
+    alert("Não foi possível ler a foto da sala.");
+  } finally {
+    botao.disabled = false;
+  }
+};
+</script>
 </body>
 </html>

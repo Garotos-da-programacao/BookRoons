@@ -11,13 +11,13 @@
 
   <!-- Cabeçalho -->
   <header class="header-detalhe-agendamentos">
-    <button type="button" class="btn-menu-detalhe-agendamentos" title="Menu">&#9776;</button>
+    <button type="button" class="btn-menu-detalhe-agendamentos" title="Menu"><img class="icone-navegacao" src="../imagens/Menu.Icon.png" alt=""></button>
 
     <h1 class="titulo-header-detalhe-agendamentos">Agendamentos</h1>
 
     <div class="acoes-header-detalhe-agendamentos">
-      <button type="button" class="btn-icone-detalhe-agendamentos btn-ajuda-detalhe-agendamentos" title="Ajuda">?</button>
-      <a href="perfil.html" class="btn-perfil-detalhe-agendamentos" title="Perfil">&#128100;</a>
+      <button type="button" class="btn-icone-detalhe-agendamentos btn-ajuda-detalhe-agendamentos" title="Ajuda"><img class="icone-navegacao" src="../imagens/ajuda_icon.png" alt=""></button>
+      <a href="../Biblioteca/pagina-perfil.html" class="btn-perfil-detalhe-agendamentos" title="Perfil"><img class="icone-navegacao" src="../Biblioteca/imagens/user_icon.webp" alt=""></a>
     </div>
   </header>
 
@@ -31,12 +31,13 @@
         <!-- Foto / Prévia da Sala -->
         <label class="box-foto-detalhe-agendamentos" title="Clique para alterar a foto da sala">
           <input type="file" class="input-arquivo-detalhe-agendamentos" accept="image/*">
+          <img class="foto-sala" alt="" hidden>
           <span class="legenda-foto-detalhe-agendamentos">&#128247; Foto da Sala</span>
         </label>
 
         <!-- Calendário Mensal (CSS puro) -->
         <div class="calendario-detalhe-agendamentos">
-          <div class="cabecalho-calendario-detalhe-agendamentos">NOVEMBRO 2026</div>
+          <div class="cabecalho-calendario-detalhe-agendamentos"><button type="button" data-mes="-1" aria-label="Mês anterior">‹</button> <span id="mes-sala"></span> <button type="button" data-mes="1" aria-label="Próximo mês">›</button></div>
 
           <div class="dias-semana-detalhe-agendamentos">
             <span>S</span>
@@ -83,6 +84,7 @@
 
             <label class="dia-item-detalhe-agendamentos"><input type="radio" name="dia-agendamento" value="29"><span>29</span></label>
             <label class="dia-item-detalhe-agendamentos"><input type="radio" name="dia-agendamento" value="30"><span>30</span></label>
+            <label class="dia-item-detalhe-agendamentos"><input type="radio" name="dia-agendamento" value="31"><span>31</span></label>
           </div>
         </div>
 
@@ -95,7 +97,7 @@
         <div class="topo-sala-detalhe-agendamentos">
           <h2 class="nome-sala-detalhe-agendamentos">Laboratório 1</h2>
           <div class="acoes-sala-detalhe-agendamentos">
-            <a href="agendamentos.html" class="btn-acao-sala-detalhe-agendamentos" title="Editar sala">&#9998;</a>
+            <a href="cadastro-salas.html" class="btn-acao-sala-detalhe-agendamentos" title="Editar sala">&#9998;</a>
             <button type="button" class="btn-acao-sala-detalhe-agendamentos" title="Excluir sala">&#128465;</button>
           </div>
         </div>
@@ -133,10 +135,9 @@
               <input type="checkbox" name="horarios[]" value="08:15 - 09:00">
               <span>08:15 - 09:00</span>
             </label>
-            <label class="horario-slot-detalhe-agendamentos bloqueado-detalhe-agendamentos" title="Horário indisponível">
-              <input type="checkbox" name="horarios[]" value="09:00 - 09:45" disabled>
+            <label class="horario-slot-detalhe-agendamentos">
+              <input type="checkbox" name="horarios[]" value="09:00 - 09:45">
               <span>09:00 - 09:45</span>
-              <span class="cadeado-horario-detalhe-agendamentos" aria-hidden="true">&#128274;</span>
             </label>
             <label class="horario-slot-detalhe-agendamentos">
               <input type="checkbox" name="horarios[]" value="10:00 - 10:45">
@@ -203,6 +204,7 @@
           </div>
         </div>
 
+        <p role="status"></p>
         <!-- Botão Reservar -->
         <button type="submit" class="btn-reservar-detalhe-agendamentos">Reservar</button>
 
@@ -210,7 +212,7 @@
 
       <!-- Coluna Direita: Botão Início + Card de Descrição -->
       <div class="coluna-direita-detalhe-agendamentos">
-        <a href="biblioteca.html" class="btn-home-detalhe-agendamentos" title="Início">&#8962;</a>
+        <a href="home.html" class="btn-home-detalhe-agendamentos" title="Início">&#8962;</a>
 
         <aside class="card-descricao-detalhe-agendamentos">
           <p class="texto-descricao-detalhe-agendamentos">
@@ -222,5 +224,120 @@
     </form>
   </main>
 
+  <script src="../script.js"></script>
+<script>
+// Carrega a sala escolhida e consulta a ocupação de cada horário na data selecionada.
+const sala = salaSelecionada();
+if (!sala) {
+  location.replace("home.html");
+} else {
+  const form = document.querySelector(".form-detalhe-agendamentos");
+  form.querySelector("h2").textContent = sala.nome;
+  form.querySelector(".capacidade-sala-detalhe-agendamentos strong").nextSibling.textContent = " " + sala.capacidade + " pessoas";
+  form.querySelector(".texto-descricao-detalhe-agendamentos").textContent = sala.descricao;
+  const tags = form.querySelector(".tags-equipamentos-detalhe-agendamentos");
+  tags.replaceChildren();
+  for (const item of sala.equipamentos) {
+    const tag = document.createElement("span");
+    tag.className = "tag-equipamento-detalhe-agendamentos";
+    tag.textContent = item.quantidade + "x " + item.nome;
+    tags.append(tag);
+  }
+  const imagem = form.querySelector(".foto-sala");
+  if (sala.foto) { imagem.src = sala.foto; imagem.alt = sala.nome; imagem.hidden = false; }
+  form.querySelector("[title='Editar sala']").href = "cadastro-salas.html?sala=" + encodeURIComponent(sala.id);
+  form.querySelector("[title='Excluir sala']").onclick = async () => {
+    if (confirm("Excluir esta sala e seus agendamentos?") && await salvarSala(sala.id, atual => { atual.excluida = true; })) location.replace("home.html");
+  };
+  form.querySelector("input[type=file]").onchange = async evento => {
+    const arquivo = evento.target.files[0];
+    if (!arquivo) return;
+    try {
+      const foto = await lerFoto(arquivo);
+      if (await salvarSala(sala.id, atual => { atual.foto = foto; })) {
+        imagem.src = foto;
+        imagem.alt = sala.nome;
+        imagem.hidden = false;
+      }
+    } catch { alert("Não foi possível ler a foto da sala."); }
+  };
+  const dataInicial = parametrosSala.get("data") || dataLocal();
+  let mes = new Date(dataInicial + "T12:00:00");
+  if (Number.isNaN(mes.getTime())) mes = new Date();
+  mes.setDate(1);
+  const gradeDias = form.querySelector(".grade-dias-detalhe-agendamentos");
+  const horarios = form.querySelectorAll('[name="horarios[]"]');
+  const aviso = form.querySelector("[role=status]");
+  const dias = form.elements["dia-agendamento"];
+  function mostrarHorarios() {
+    const ocupados = salaSelecionada()?.agenda[dias.value] || {};
+    for (const campo of horarios) {
+      const responsavel = ocupados[campo.value];
+      campo.checked = false;
+      campo.disabled = !dias.value || Boolean(responsavel);
+      campo.parentElement.classList.toggle("bloqueado-detalhe-agendamentos", Boolean(responsavel));
+      campo.parentElement.title = responsavel ? "Reservado por " + responsavel : "";
+    }
+    aviso.textContent = "";
+  }
+  function mostrarMes(diaInicial) {
+    form.querySelector("#mes-sala").textContent = mes.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }).toUpperCase();
+    const ultimo = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+    // Reutiliza os dias escritos no calendário, ocultando os que não existem no mês.
+    gradeDias.firstElementChild.style.gridColumnStart = (mes.getDay() + 6) % 7 + 1;
+    dias.forEach((campo, i) => {
+      const dia = i + 1;
+      campo.disabled = dia > ultimo;
+      campo.parentElement.hidden = campo.disabled;
+      campo.value = dataLocal(new Date(mes.getFullYear(), mes.getMonth(), dia));
+      campo.checked = !campo.disabled && campo.value === diaInicial;
+    });
+    mostrarHorarios();
+  }
+  gradeDias.onchange = mostrarHorarios;
+  form.querySelectorAll("[data-mes]").forEach(botao => {
+    botao.onclick = () => {
+      mes.setMonth(mes.getMonth() + Number(botao.dataset.mes));
+      mostrarMes();
+    };
+  });
+  mostrarMes(dataInicial);
+  form.onsubmit = async evento => {
+    evento.preventDefault();
+    const data = dias.value;
+    const escolhidos = [];
+    for (const campo of horarios) {
+      if (campo.checked) escolhidos.push(campo.value);
+    }
+    if (!data || escolhidos.length === 0) {
+      aviso.textContent = "Selecione o dia e pelo menos um horário.";
+      return;
+    }
+    if (data < dataLocal()) {
+      aviso.textContent = "Selecione hoje ou uma data futura.";
+      return;
+    }
+
+    function registrarHorarios(atual) {
+      const agenda = atual.agenda[data] || {};
+      // Confere todos antes de marcar o primeiro, para evitar uma reserva pela metade.
+      for (const horario of escolhidos) {
+        if (agenda[horario]) {
+          mostrarHorarios();
+          aviso.textContent = "Um dos horários já foi reservado. Selecione outro.";
+          return false;
+        }
+      }
+      for (const horario of escolhidos) {
+        agenda[horario] = usuarioAtual.nome;
+      }
+      atual.agenda[data] = agenda;
+      return true;
+    }
+    const salvo = await salvarSala(sala.id, registrarHorarios);
+    if (salvo) location.assign("planilha-de-reservas.html?data=" + data);
+  };
+}
+</script>
 </body>
 </html>

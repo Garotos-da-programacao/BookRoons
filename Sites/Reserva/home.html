@@ -13,11 +13,11 @@
         <h1 class="home-reservas-titulo">Agendamentos</h1>
 
         <div class="home-reservas-icones-topo">
-            <a href="#" class="home-reservas-link-icone" title="Ajuda">
+            <a href="suporte.html" class="home-reservas-link-icone" title="Ajuda">
                 <img src="../imagens/ajuda_icon.png" alt="Ajuda" class="home-reservas-icone-ajuda">
             </a>
             <a href="#" class="home-reservas-link-icone" title="Perfil">
-                <img src="../imagens/user_icon.webp" alt="Perfil" class="home-reservas-icone-perfil">
+                <img src="../Biblioteca/imagens/user_icon.webp" alt="Perfil" class="home-reservas-icone-perfil">
             </a>
         </div>
     </header>
@@ -27,7 +27,7 @@
         <!-- Ícone de Menu -->
         <div class="home-reservas-menu-topo">
             <a href="#" class="home-reservas-link-icone" title="Menu">
-                <img src="../imagens/menu_icon.png" alt="Menu" class="home-reservas-icone-menu">
+                <img src="../imagens/Menu.Icon.png" alt="Menu" class="home-reservas-icone-menu">
             </a>
         </div>
 
@@ -40,7 +40,7 @@
         <!-- Grade de Cards de Salas -->
         <section class="home-reservas-container-cards">
             <!-- Card 1 -->
-            <div class="home-reservas-card">
+            <div class="home-reservas-card" data-sala="maker">
                 <div class="home-reservas-card-topo">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAPd1G8WYwpr8jyjDmsPbHD-Qia8m1wGzhNfoS2E-h4YaFJxLaJR-qehCd&s=10" alt="Maker" class="home-reservas-card-imagem">
                     <h2 class="home-reservas-card-titulo">Maker</h2>
@@ -52,7 +52,7 @@
             </div>
 
             <!-- Card 2 -->
-            <div class="home-reservas-card">
+            <div class="home-reservas-card" data-sala="informática">
                 <div class="home-reservas-card-topo">
                     <img src="https://media.istockphoto.com/id/1495883682/pt/foto/modern-classroom-with-computer-monitors-situated-on-desks.jpg?s=612x612&w=0&k=20&c=V9fCL6UlhFp1SJ0OKr6DHv7Le9R2uClwSR-PdBAh6UQ=" alt="Informática" class="home-reservas-card-imagem">
                     <h2 class="home-reservas-card-titulo">Informática</h2>
@@ -64,7 +64,7 @@
             </div>
 
             <!-- Card 3 -->
-            <div class="home-reservas-card">
+            <div class="home-reservas-card" data-sala="laboratório">
                 <div class="home-reservas-card-topo">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNoXAUqQhegkVP1MwVUVhLfWvVpSH0PqgfJB6GG12AJw&s=10" alt="Laboratório" class="home-reservas-card-imagem">
                     <h2 class="home-reservas-card-titulo">laboratório</h2>
@@ -76,7 +76,7 @@
             </div>
 
             <!-- Card 4 -->
-            <div class="home-reservas-card">
+            <div class="home-reservas-card" data-sala="auditório">
                 <div class="home-reservas-card-topo">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6i9pH1HJ7or742HiOtfDkFwykuwDhu-M00UG8YscR4FEZbM3r6UEqXCTI&s=10" alt="Auditório" class="home-reservas-card-imagem">
                     <h2 class="home-reservas-card-titulo">Auditório</h2>
@@ -88,13 +88,14 @@
             </div>
 
         </section>
+        <p id="sem-salas" role="status" hidden>Nenhuma sala encontrada.</p>
     </main>
 
     <!-- Rodapé -->
     <footer class="home-reservas-rodape">
         <div class="home-reservas-rodape-links">
             <a href="https://github.com/Garotos-da-programacao/BookRoons" class="home-reservas-rodape-link">Git-hub</a>
-            <a href="" class="home-reservas-rodape-link">Ajuda</a>
+            <a href="suporte.html" class="home-reservas-rodape-link">Ajuda</a>
         </div>
 
         <div class="home-reservas-rodape-info">
@@ -108,5 +109,45 @@
         </div>
     </footer>
 
+  <script src="../script.js"></script>
+<script>
+// Usa os quatro cartões de sala do HTML. Uma sala cadastrada recebe uma cópia do mesmo cartão.
+const gradeSalas = document.querySelector(".home-reservas-container-cards");
+const modeloSala = gradeSalas.firstElementChild.cloneNode(true);
+const cardsOriginais = new Map(Array.from(gradeSalas.children, card => [card.dataset.sala, card]));
+for (const sala of listarSalas()) {
+  let card = cardsOriginais.get(sala.id);
+  cardsOriginais.delete(sala.id);
+  if (!card) {
+    card = modeloSala.cloneNode(true);
+    card.dataset.sala = sala.id;
+    gradeSalas.append(card);
+  }
+  if (localStorage.getItem("bookrooms_sala:" + sala.id)) {
+    card.querySelector("h2").textContent = sala.nome;
+    const foto = card.querySelector("img");
+    if (sala.foto) foto.src = sala.foto;
+    else foto.removeAttribute("src");
+    foto.alt = sala.nome;
+    card.querySelector(".home-reservas-card-capacidade strong").nextSibling.textContent = " " + sala.capacidade + " pessoas";
+    card.querySelector(".home-reservas-card-descricao strong").nextSibling.textContent = " " + sala.descricao;
+  }
+  ligarCard(card, "reservar-sala.html?sala=" + encodeURIComponent(sala.id));
+}
+// Os cartões que sobraram correspondem a salas excluídas.
+for (const card of cardsOriginais.values()) card.remove();
+// A busca só altera a visibilidade dos cartões presentes.
+const buscaSala = document.querySelector(".home-reservas-campo-pesquisa");
+function filtrarSalas() {
+  let encontrados = 0;
+  for (const card of gradeSalas.children) {
+    card.hidden = !textoBusca(card.querySelector("h2").textContent).includes(textoBusca(buscaSala.value));
+    if (!card.hidden) encontrados++;
+  }
+  document.querySelector("#sem-salas").hidden = encontrados > 0;
+}
+buscaSala.oninput = filtrarSalas;
+filtrarSalas();
+</script>
 </body>
 </html>
