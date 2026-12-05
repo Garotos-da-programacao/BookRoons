@@ -2454,7 +2454,7 @@ body.login-pagina {
     margin-top: 15px;
 }
 
-.Tela.livro .acoes-comentario button {
+.Tela.livro .acoes-comentario label {
     background: none;
     border: none;
 
@@ -2464,7 +2464,7 @@ body.login-pagina {
     font-size: 16px;
 }
 
-.Tela.livro .acoes-comentario button:hover {
+.Tela.livro .acoes-comentario label:hover {
     opacity: 0.7;
 }
 
@@ -2472,7 +2472,7 @@ body.login-pagina {
     resize: none;
 }
 
-.Tela.livro .acoes-comentario button.ativo {
+.Tela.livro .acoes-comentario label:has(:checked) {
     background-color: #dcebdc;
     border-radius: 6px;
 }
@@ -2992,9 +2992,8 @@ body.login-pagina {
     padding: 25px 40px 45px 40px;
     border-left: 1px solid #cccccc;
     border-right: 1px solid #cccccc;
-    margin: 0px 0px;
     max-width: 1050px;
-    margin: auto;
+    margin: 0 auto;
   }
   
   /* Barra de Pesquisa */
@@ -3061,9 +3060,12 @@ body.login-pagina {
   .grid-livros-biblioteca {
     display: grid;
     grid-template-columns: repeat(4, 4fr);
+    grid-auto-rows: 1fr;
     gap: 30px;
   }
   
+  .home-reservas-card[hidden], .dia-item-detalhe-agendamentos[hidden], .card-livro-biblioteca[hidden] { display: none; }
+
   .card-livro-biblioteca {
     border-radius: 10px;
     overflow: hidden;
@@ -3072,7 +3074,7 @@ body.login-pagina {
     display: flex;
     flex-direction: column;
     width: 200px;
-    margin: auto;
+    margin: 0 auto;
   }
   
   .topo-card-biblioteca {
@@ -5589,3 +5591,35 @@ body.login-pagina {
     font-size: 1.9rem;
   }
 }
+/* Estrelas do catálogo: a parte colorida acompanha a nota, inclusive as frações. */
+.estrela-livro {
+  position: relative;
+  display: inline-block;
+}
+.estrela-livro::before {
+  content: "★";
+  position: absolute;
+  inset: 0;
+  color: #777;
+  clip-path: inset(0 0 0 var(--preenchimento));
+}
+.descricao-livro-biblioteca, .home-biblioteca-resumo {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#pesquisar-generos { margin-bottom: 15px; }
+#modal-emprestimo form { position: relative; }
+#modal-emprestimo [hidden], .Tela.livro .botoes-edicao[hidden] { display: none; }
+#modal-emprestimo label:has(input[type=date]) { flex-direction: column; }
+#modal-emprestimo [role=status]:not(:empty) { margin-bottom: 12px; }
+#aba-notif { max-height: 70vh; overflow-y: auto; }
+a.notif-item { color: inherit; text-decoration: none; }
+.icone-navegacao { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; }
+[title="Perfil"] > .icone-navegacao { width: 100%; height: 100%; border-radius: inherit; }
+.tabela-emprestimos { overflow-x: auto; }
+.tabela-emprestimos th, .tabela-emprestimos td { padding: 8px; text-align: left; }
+.foto-sala { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.foto-sala:not([hidden]) + .legenda-foto-detalhe-agendamentos { display: none; }
+.cabecalho-calendario-detalhe-agendamentos button { cursor: pointer; }
