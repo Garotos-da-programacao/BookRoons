@@ -1,48 +1,4 @@
-//=================================================================================
-//------------------- Carrossel de livros home --------------------------------<>
-//==================================================================================
 
-function homeBibliotecaRolarVitrine(idLista, direcao) {
-  const lista = document.getElementById(idLista);
-  if (!lista) return;
-
-  const distanciaRolagem = 450;
-  const maxScroll = lista.scrollWidth - lista.clientWidth;
-
-  if (direcao === 1) {
-    if (lista.scrollLeft >= maxScroll - 5) {
-      lista.scrollTo({ left: 0, behavior: 'smooth' });
-    } else {
-      lista.scrollBy({ left: distanciaRolagem, behavior: 'smooth' });
-    }
-  } else {
-    if (lista.scrollLeft <= 5) {
-      lista.scrollTo({ left: maxScroll, behavior: 'smooth' });
-    } else {
-      lista.scrollBy({ left: -distanciaRolagem, behavior: 'smooth' });
-    }
-  }
-}
-
-//-----------------------carrossel destaques---------------------------=
-let indiceDestaqueAtual = 0;
-
-function homeBibliotecaMudarDestaque(direcao) {
-  const destaques = document.querySelectorAll('.home-biblioteca-livro-destaque');
-  if (destaques.length === 0) return;
-
-  destaques[indiceDestaqueAtual].classList.remove('ativo');
-  indiceDestaqueAtual = (indiceDestaqueAtual + direcao + destaques.length) % destaques.length;
-  destaques[indiceDestaqueAtual].classList.add('ativo');
-}
-//----------------------------------------------------------------------
-
-
-//=============================================
-/*---------------------------------------*/
-/* POP-UPS DA TELA DE LIVROS -------------<>*/
-/*---------------------------------------*/
-//==============================================
 
 const popUpConfirmacao = document.getElementById("pop-up-confirmacao");
 
@@ -79,6 +35,55 @@ if (popUpConfirmacao) {
   }
 
   botaoConfirmar.addEventListener("click", function () {
+const tituloPopUp = document.getElementById("titulo-pop-up");
+const mensagemPopUp = document.getElementById("mensagem-pop-up");
+const botaoConfirmar = document.getElementById("confirmar-pop-up");
+const botaoCancelar = document.getElementById("cancelar-pop-up");
+const fecharConfirmacao = document.getElementById("fechar-confirmacao");
+
+let acaoConfirmada = null;
+
+// ABRIR POP-UP DE CONFIRMAÇÃO
+function abrirConfirmacao(titulo, mensagem, acao) {
+  if (!popUpConfirmacao) return;
+
+  tituloPopUp.textContent = titulo;
+  mensagemPopUp.textContent = mensagem;
+
+  botaoCancelar.hidden = false;
+  botaoConfirmar.textContent = "Confirmar";
+
+  acaoConfirmada = acao;
+
+  popUpConfirmacao.hidden = false;
+}
+
+// FECHAR POP-UP DE CONFIRMAÇÃO
+function fecharPopUpConfirmacao() {
+  if (!popUpConfirmacao) return;
+
+  popUpConfirmacao.hidden = true;
+  acaoConfirmada = null;
+}
+
+// MOSTRAR MENSAGEM
+function mostrarMensagem(titulo, mensagem) {
+  if (!popUpConfirmacao) return;
+
+  tituloPopUp.textContent = titulo;
+  mensagemPopUp.textContent = mensagem;
+
+  botaoCancelar.hidden = true;
+  botaoConfirmar.textContent = "Fechar";
+
+  acaoConfirmada = null;
+
+  popUpConfirmacao.hidden = false;
+}
+
+// Só ativa os eventos dos pop-ups se eles existirem na página atual
+if (popUpConfirmacao && botaoConfirmar && botaoCancelar && fecharConfirmacao) {
+  botaoConfirmar.addEventListener("click", function() {
     if (acaoConfirmada !== null) {
       const acao = acaoConfirmada;
       fecharPopUpConfirmacao();
@@ -92,6 +97,7 @@ if (popUpConfirmacao) {
   fecharConfirmacao.addEventListener("click", fecharPopUpConfirmacao);
 
   popUpConfirmacao.addEventListener("click", function (evento) {
+  popUpConfirmacao.addEventListener("click", function(evento) {
     if (evento.target === popUpConfirmacao) {
       fecharPopUpConfirmacao();
     }
@@ -209,6 +215,131 @@ if (popUpConfirmacao) {
 
       etiqueta.appendChild(botaoRemover);
       areaCategoriasSelecionadas.appendChild(etiqueta);
+}
+
+//---------------------------------------
+// 1. POP-UP DE RENOVAR LIVRO
+//---------------------------------------
+const botaoRenovar = document.getElementById("botao-renovar");
+
+if (botaoRenovar) {
+  botaoRenovar.addEventListener("click", function() {
+    abrirConfirmacao(
+      "Renovar livro",
+      "Deseja realmente solicitar a renovação do empréstimo deste livro?",
+      function() {
+        mostrarMensagem(
+          "Solicitação realizada!",
+          "Sua solicitação de renovação foi registrada como demonstração."
+        );
+      }
+    );
+  });
+}
+
+//---------------------------------------
+// 2. POP-UP DE RESERVAR LIVRO
+//---------------------------------------
+const botaoReservar = document.getElementById("botao-reservar");
+
+if (botaoReservar) {
+  botaoReservar.addEventListener("click", function() {
+    abrirConfirmacao(
+      "Reservar livro",
+      "Deseja realmente solicitar a reserva deste livro?",
+      function() {
+        mostrarMensagem(
+          "Reserva solicitada!",
+          "Sua solicitação de reserva foi registrada como demonstração."
+        );
+      }
+    );
+  });
+}
+
+//---------------------------------------
+// 3. POP-UP DE EXCLUIR LIVRO
+//---------------------------------------
+const botaoExcluir = document.getElementById("botao-excluir");
+
+if (botaoExcluir) {
+  botaoExcluir.addEventListener("click", function() {
+    abrirConfirmacao(
+      "Excluir livro",
+      "Tem certeza de que deseja excluir este livro?",
+      function() {
+        mostrarMensagem(
+          "Confirmação recebida",
+          "A exclusão foi simulada. O livro não foi removido permanentemente."
+        );
+      }
+    );
+  });
+}
+
+//---------------------------------------
+// 4. POP-UP DE EDITAR LIVRO
+//---------------------------------------
+const popUpEdicao = document.getElementById("pop-up-edicao");
+const botaoEditar = document.getElementById("botao-editar");
+const fecharEdicao = document.getElementById("fechar-edicao");
+const cancelarEdicao = document.getElementById("cancelar-edicao");
+const formEdicao = document.getElementById("form-edicao");
+
+const campoTitulo = document.getElementById("editar-titulo");
+const campoAutor = document.getElementById("editar-autor");
+const campoCategorias = document.getElementById("editar-categorias");
+const campoDescricao = document.getElementById("editar-descricao");
+const campoDisponibilidade = document.getElementById("editar-disponibilidade");
+
+const listaCategorias = [
+  "Romance",
+  "Paródia",
+  "Aventura",
+  "Fantasia",
+  "Drama",
+  "Ficção científica",
+  "História",
+  "Suspense",
+  "Mistério",
+  "Biografia"
+];
+
+if (campoCategorias) {
+  listaCategorias.forEach(function(categoria) {
+    const opcao = document.createElement("option");
+    opcao.value = categoria;
+    opcao.textContent = categoria;
+    campoCategorias.appendChild(opcao);
+  });
+}
+
+const botaoAdicionarCategoria = document.getElementById("adicionar-categoria");
+const areaCategoriasSelecionadas = document.getElementById("categorias-selecionadas");
+
+let categoriasEscolhidas = [];
+
+function atualizarCategoriasSelecionadas() {
+  if (!areaCategoriasSelecionadas) return;
+
+  areaCategoriasSelecionadas.replaceChildren();
+
+  categoriasEscolhidas.forEach(function(categoria) {
+    const etiqueta = document.createElement("span");
+    etiqueta.classList.add("categoria-selecionada");
+    etiqueta.textContent = categoria;
+
+    const botaoRemover = document.createElement("button");
+    botaoRemover.type = "button";
+    botaoRemover.classList.add("remover-categoria");
+    botaoRemover.textContent = "×";
+    botaoRemover.title = "Remover categoria";
+
+    botaoRemover.addEventListener("click", function() {
+      categoriasEscolhidas = categoriasEscolhidas.filter(function(item) {
+        return item !== categoria;
+      });
+      atualizarCategoriasSelecionadas();
     });
   }
 
@@ -679,6 +810,148 @@ function abrirAba(aba, evento, botaoClicado) {
     }
   }
 }
+    etiqueta.appendChild(botaoRemover);
+    areaCategoriasSelecionadas.appendChild(etiqueta);
+  });
+}
+
+if (botaoAdicionarCategoria && campoCategorias) {
+  botaoAdicionarCategoria.addEventListener("click", function() {
+    const categoria = campoCategorias.value;
+
+    if (categoria === "" || categoriasEscolhidas.includes(categoria)) {
+      return;
+    }
+
+    categoriasEscolhidas.push(categoria);
+    atualizarCategoriasSelecionadas();
+    campoCategorias.value = "";
+  });
+}
+
+if (botaoEditar && popUpEdicao) {
+  botaoEditar.addEventListener("click", function() {
+    campoTitulo.value = document.getElementById("titulo-livro").textContent.trim();
+    campoAutor.value = document.getElementById("autor-livro").textContent.trim();
+    campoDescricao.value = document.querySelector(".descricao p").textContent.trim();
+    campoDisponibilidade.value = document.getElementById("disponibilidade-livro").textContent.trim();
+
+    const categorias = document.querySelectorAll("#categorias-livro span");
+    categoriasEscolhidas = Array.from(categorias).map(function(categoria) {
+      return categoria.textContent.trim();
+    });
+
+    atualizarCategoriasSelecionadas();
+    popUpEdicao.hidden = false;
+  });
+}
+
+function fecharPopUpEdicao() {
+  if (!popUpEdicao) return;
+  popUpEdicao.hidden = true;
+}
+
+if (fecharEdicao) fecharEdicao.addEventListener("click", fecharPopUpEdicao);
+if (cancelarEdicao) cancelarEdicao.addEventListener("click", fecharPopUpEdicao);
+
+if (popUpEdicao) {
+  popUpEdicao.addEventListener("click", function(evento) {
+    if (evento.target === popUpEdicao) {
+      fecharPopUpEdicao();
+    }
+  });
+}
+
+if (formEdicao) {
+  formEdicao.addEventListener("submit", function(evento) {
+    evento.preventDefault();
+
+    const novoTitulo = campoTitulo.value.trim();
+    const novoAutor = campoAutor.value.trim();
+    const novaDescricao = campoDescricao.value.trim();
+    const novaDisponibilidade = campoDisponibilidade.value;
+
+    if (categoriasEscolhidas.length === 0) {
+      mostrarMensagem(
+        "Atenção",
+        "Selecione pelo menos uma categoria para o livro."
+      );
+      return;
+    }
+
+    document.getElementById("titulo-livro").textContent = novoTitulo;
+    document.getElementById("autor-livro").textContent = novoAutor;
+    document.getElementById("disponibilidade-livro").textContent = novaDisponibilidade;
+    document.querySelector(".descricao p").textContent = novaDescricao;
+
+    const areaCategorias = document.getElementById("categorias-livro");
+    areaCategorias.replaceChildren();
+
+    categoriasEscolhidas.forEach(function(categoria) {
+      const novaCategoria = document.createElement("span");
+      novaCategoria.textContent = categoria;
+      areaCategorias.appendChild(novaCategoria);
+    });
+
+    fecharPopUpEdicao();
+
+    mostrarMensagem(
+      "Alterações realizadas!",
+      "As informações do livro foram atualizadas na página."
+    );
+  });
+}
+
+//---------------------------------------
+// 5. POP-UP DE COMENTÁRIOS
+//---------------------------------------
+const campoComentario = document.getElementById("campo-comentario");
+const botaoComentar = document.getElementById("botao-comentar");
+const areaComentarios = document.querySelector(".area-comentarios");
+
+if (botaoComentar && campoComentario && areaComentarios) {
+  botaoComentar.addEventListener("click", function() {
+    const textoComentario = campoComentario.value.trim();
+
+    if (textoComentario === "") {
+      mostrarMensagem(
+        "Comentário vazio",
+        "Escreva alguma coisa antes de publicar seu comentário."
+      );
+      return;
+    }
+
+    const novoComentario = document.createElement("div");
+    novoComentario.classList.add("comentario");
+
+    const usuario = document.createElement("div");
+    usuario.classList.add("usuario");
+
+    const avatar = document.createElement("span");
+    avatar.classList.add("avatar");
+    avatar.textContent = "V";
+
+    const nome = document.createElement("strong");
+    nome.textContent = "Você";
+
+    usuario.appendChild(avatar);
+    usuario.appendChild(nome);
+
+    const texto = document.createElement("p");
+    texto.textContent = textoComentario;
+
+    const acoes = document.createElement("div");
+    acoes.classList.add("acoes-comentario");
+
+    const curtir = document.createElement("button");
+    curtir.classList.add("curtir");
+    curtir.type = "button";
+    curtir.innerHTML = '👍 <span>0</span>';
+
+    const naoCurtir = document.createElement("button");
+    naoCurtir.classList.add("nao-curtir");
+    naoCurtir.type = "button";
+    naoCurtir.innerHTML = '👎 <span>0</span>';
 
 document.addEventListener("click", function (e) {
   const btnMenuClicado = e.target.closest(".home-biblioteca-botao-menu, .btn-menu-cadastro-livro, .btn-menu-biblioteca, .btn-menu-suporte, .btn-menu-suporte-salas, .btn-menu-perfil, .btn-menu-agendamentos, .btn-menu-header-grade-agendamentos, .btn-menu-detalhe-agendamentos, .menu-lateral, .home-reservas-icone-menu");
@@ -929,6 +1202,127 @@ function atualizarBotoesRenovar() {
       } else {
         botao.classList.remove("btn-renovar-bloqueado");
       }
+    novoComentario.appendChild(usuario);
+    novoComentario.appendChild(texto);
+    novoComentario.appendChild(acoes);
+
+    areaComentarios.appendChild(novoComentario);
+    campoComentario.value = "";
+
+    mostrarMensagem(
+      "Comentário publicado!",
+      "Sua avaliação foi adicionada à lista de comentários."
+    );
+  });
+}
+
+if (areaComentarios) {
+  areaComentarios.addEventListener("click", function(evento) {
+    const botao = evento.target.closest(".curtir, .nao-curtir");
+    if (botao === null) return;
+
+    const comentario = botao.closest(".comentario");
+    const botaoCurtir = comentario.querySelector(".curtir");
+    const botaoNaoCurtir = comentario.querySelector(".nao-curtir");
+    const contadorCurtir = botaoCurtir.querySelector("span");
+    const contadorNaoCurtir = botaoNaoCurtir.querySelector("span");
+
+    let voto = comentario.dataset.voto || "";
+
+    if (botao === botaoCurtir) {
+      if (voto === "curtir") {
+        contadorCurtir.textContent = Number(contadorCurtir.textContent) - 1;
+        voto = "";
+      } else {
+        if (voto === "nao-curtir") {
+          contadorNaoCurtir.textContent = Number(contadorNaoCurtir.textContent) - 1;
+        }
+        contadorCurtir.textContent = Number(contadorCurtir.textContent) + 1;
+        voto = "curtir";
+      }
+    } else {
+      if (voto === "nao-curtir") {
+        contadorNaoCurtir.textContent = Number(contadorNaoCurtir.textContent) - 1;
+        voto = "";
+      } else {
+        if (voto === "curtir") {
+          contadorCurtir.textContent = Number(contadorCurtir.textContent) - 1;
+        }
+        contadorNaoCurtir.textContent = Number(contadorNaoCurtir.textContent) + 1;
+        voto = "nao-curtir";
+      }
+    }
+
+    comentario.dataset.voto = voto;
+    botaoCurtir.classList.toggle("ativo", voto === "curtir");
+    botaoNaoCurtir.classList.toggle("ativo", voto === "nao-curtir");
+  });
+}
+
+//==================================================================================
+//------------------- Tela de Login-----------------------------------------------<>
+//==================================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Se NÃO estiver na tela de login, exibe o aviso de qual modo o usuário usou para entrar
+  if (!document.body.classList.contains('login-pagina')) {
+    exibirAvisoSessaoLogada();
+    return;
+  }
+
+  // Se quiser usar o login REAL do Google, cole seu Client ID aqui.
+  // Deixando vazio (''), o botão abre um modal simulado do Google (100% front-end).
+  const GOOGLE_CLIENT_ID = '';
+
+  // Exige "@edu.sc.senai" e permite qualquer complemento depois (ex: .br, .com, etc.), sem espaços
+  const REGEX_EMAIL_PROFESSOR = /^[^\s@]+@edu\.sc\.senai[^\s@]*$/i;
+
+  const form = document.querySelector('.login-formulario');
+  const inputUsuario = document.querySelector('input[name="usuario"]');
+  const inputSenha = document.querySelector('input[name="senha"]');
+  const radiosPerfil = document.querySelectorAll('input[name="perfil"]');
+  const btnGoogle = document.querySelector('.login-botao-google');
+  const linkRecuperar = document.querySelector('.login-link-recuperar');
+
+  const placeholderOriginalUsuario = inputUsuario ? inputUsuario.placeholder : 'Email/Telefone';
+
+  // Desativa balões padrão do navegador para usar a validação visual abaixo dos campos
+  if (form) form.setAttribute('novalidate', '');
+
+  
+  
+  // ==========================================
+  // FUNÇÕES AUXILIARES DE PERFIL E VALIDAÇÃO
+  // ==========================================
+  function obterPerfilSelecionado() {
+    const selecionado = document.querySelector('input[name="perfil"]:checked');
+    return selecionado ? selecionado.value.toLowerCase() : 'aluno';
+  }
+
+  function ehEmailProfessor(email) {
+    return REGEX_EMAIL_PROFESSOR.test(email.trim());
+  }
+
+  function mostrarErroCampo(input, mensagem) {
+    if (!input) return;
+    const campo = input.closest('.login-campo') || input.parentElement;
+
+    input.style.borderColor = '#d93025';
+    input.setAttribute('aria-invalid', 'true');
+
+    let msgErro = campo.querySelector('.login-erro-msg');
+    if (!msgErro) {
+      msgErro = document.createElement('span');
+      msgErro.className = 'login-erro-msg';
+      Object.assign(msgErro.style, {
+        display: 'block',
+        color: '#d93025',
+        fontSize: '0.82rem',
+        marginTop: '6px',
+        textAlign: 'left',
+        lineHeight: '1.3'
+      });
+      campo.appendChild(msgErro);
     }
   });
 }
@@ -1409,3 +1803,47 @@ if (tituloTelaLivro) {
     }
   }
 }   
+    msgErro.textContent = mensagem;
+  }
+
+  function limparErroCampo(input) {
+    if (!input) return;
+    const campo = input.closest('.login-campo') || input.parentElement;
+
+    input.style.borderColor = '';
+    input.removeAttribute('aria-invalid');
+
+    const msgErro = campo.querySelector('.login-erro-msg');
+    if (msgErro) msgErro.remove();
+  }
+
+  function validarCredencialUsuario(valor, perfil) {
+    if (!valor) {
+      return perfil === 'professor'
+        ? 'Digite seu e-mail institucional.'
+        : 'Preencha seu e-mail ou telefone.';
+    }
+
+    // Regra exclusiva para Professor (sem expor o domínio exigido na mensagem)
+    if (perfil === 'professor') {
+      if (!ehEmailProfessor(valor)) {
+        return 'E-mail institucional inválido ou não autorizado.';
+      }
+      return null;
+    }
+
+    // Regra para Aluno: aceita telefone válido OU e-mail válido
+    const apenasDigitos = valor.replace(/\D/g, '');
+    const ehTelefone = /^[\d\s()+-]+$/.test(valor) && apenasDigitos.length >= 10 && apenasDigitos.length <= 13;
+
+    if (!ehTelefone) {
+      const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+      if (!emailValido) {
+        return 'E-mail ou telefone inválido.';
+      }
+    }
+
+    return null;
+  }
+
+  

@@ -2,6 +2,45 @@
 body{
     margin: 0px;
 }
+/* =========================================================================
+   VARIÁVEIS GLOBAIS — MÓDULO DE SALAS / AGENDAMENTOS
+========================================================================= */
+:root {
+  --salas-gradiente: linear-gradient(90deg, #163b8c 0%, #2563eb 50%, #163b8c 100%);
+  --salas-gradiente-card: linear-gradient(135deg, #2563eb 0%, #1f2d4d 100%);
+  --salas-azul-escuro: #163b8c;
+  --salas-azul-marinho: #1f2d4d;
+  --salas-azul-primario: #2563eb;
+  --salas-azul-hover: #1d4ed8;
+  --salas-azul-suave: #dbeafe;
+  --salas-azul-borda: #bfdbfe;
+  --salas-borda-header: #102a63;
+
+  --salas-vermelho: #dc2626;
+  --salas-vermelho-hover: #b91c1c;
+
+  --salas-fundo-pagina: #eef2f7;
+  --salas-superficie: #ffffff;
+  --salas-superficie-alt: #f8fafc;
+  --salas-borda: #cbd5e1;
+  --salas-borda-forte: #94a3b8;
+
+  --salas-texto: #1e293b;
+  --salas-texto-suave: #475569;
+
+  --salas-fonte-base: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  --salas-fonte-titulo: Georgia, "Times New Roman", serif;
+
+  --salas-header-altura: 110px;
+  --salas-sidebar-largura: 84px;
+  --salas-raio-card: 14px;
+  --salas-raio-controle: 10px;
+
+  --salas-sombra-header: 0 3px 10px rgba(15, 23, 42, 0.22);
+  --salas-sombra-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --salas-sombra-md: 0 6px 16px rgba(15, 23, 42, 0.14);
+  --salas-sombra-hover: 0 12px 24px rgba(22, 59, 140, 0.22);
+}
 
  /*===========================================
 ---------------------tela cadastros-------<>
@@ -1033,277 +1072,307 @@ body{
 -------------------------Home agendamentos de salas-------------------------------------<>
 ==========================================================================================*/
 
-.home-reservas-pagina {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+.home-reservas-pagina,
+.home-reservas-pagina * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* ----------------------------- CABEÇALHO ---------------------------- */
+.home-reservas-pagina {
+  font-family: var(--salas-fonte-base);
+  background-color: var(--salas-fundo-pagina);
+  color: var(--salas-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabeçalho */
 .home-reservas-cabecalho {
-    background: linear-gradient(90deg, #163b8c 0%, #2a65db 50%, #163b8c 100%);
-    height: 115px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  background: var(--salas-gradiente);
+  height: var(--salas-header-altura);
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 2px solid var(--salas-borda-header);
+  box-shadow: var(--salas-sombra-header);
 }
 
 .home-reservas-titulo {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 48px;
-    font-weight: normal;
-    color: #ffffff;
-    letter-spacing: 1px;
+  font-family: var(--salas-fonte-titulo);
+  font-size: 2.75rem;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
 }
 
 .home-reservas-icones-topo {
-    position: absolute;
-    right: 35px;
-    display: flex;
-    align-items: flex-end;
-    gap: 18px;
+  position: absolute;
+  right: 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .home-reservas-link-icone {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 .home-reservas-icone-ajuda {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-    margin-bottom: 4px;
-    transition: transform 0.25s ease, opacity 0.25s ease;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .home-reservas-icone-ajuda:hover {
-    transform: scale(1.12);
-    opacity: 0.85;
+  transform: scale(1.1);
+  opacity: 0.85;
 }
 
 .home-reservas-icone-perfil {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    object-fit: cover;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
 }
 
 .home-reservas-icone-perfil:hover {
-    transform: scale(1.08);
+  transform: scale(1.06);
 }
 
-/* ----------------------- CONTEÚDO PRINCIPAL---------------------- */
+/* Conteúdo Principal */
 .home-reservas-conteudo {
-    flex: 1;
-    padding: 20px 35px 50px 35px;
+  flex: 1;
+  padding: 28px 36px 56px 36px;
 }
 
 .home-reservas-menu-topo {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .home-reservas-icone-menu {
-    width: 42px;
-    height: 32px;
-    object-fit: contain;
-    transition: transform 0.25s ease, opacity 0.25s ease;
+  width: 34px;
+  height: 30px;
+  object-fit: contain;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .home-reservas-icone-menu:hover {
-    transform: scale(1.1);
-    opacity: 0.75;
+  transform: scale(1.08);
+  opacity: 0.75;
 }
 
 /* Barra de Pesquisa */
 .home-reservas-barra-pesquisa {
-    max-width: 610px;
-    width: 100%;
-    margin: 15px auto 45px auto;
-    border: 1.5px solid #555555;
-    border-radius: 12px;
-    padding: 10px 18px;
-    display: flex;
-    align-items: center;
-    background-color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  max-width: 620px;
+  width: 100%;
+  margin: 12px auto 44px auto;
+  border: 1.5px solid var(--salas-borda-forte);
+  border-radius: var(--salas-raio-controle);
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  background-color: var(--salas-superficie);
+  box-shadow: var(--salas-sombra-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .home-reservas-barra-pesquisa:hover,
 .home-reservas-barra-pesquisa:focus-within {
-    border-color: #163b8c;
-    box-shadow: 0 4px 12px rgba(22, 59, 140, 0.22);
-    transform: translateY(-1px);
+  border-color: var(--salas-azul-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .home-reservas-icone-lupa {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-    flex-shrink: 0;
-    transition: transform 0.25s ease;
-}
-
-.home-reservas-barra-pesquisa:hover .home-reservas-icone-lupa,
-.home-reservas-barra-pesquisa:focus-within .home-reservas-icone-lupa {
-    transform: scale(1.08);
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .home-reservas-campo-pesquisa {
-    border: none;
-    outline: none;
-    width: 100%;
-    margin-left: 14px;
-    font-size: 20px;
-    color: #333333;
+  border: none;
+  outline: none;
+  width: 100%;
+  margin-left: 14px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--salas-texto);
+  background: transparent;
 }
 
 .home-reservas-campo-pesquisa::placeholder {
-    color: #777777;
+  color: var(--salas-texto-suave);
 }
 
-/* Cards de Salas */
+/* Grade de Cards de Salas */
 .home-reservas-container-cards {
-    display: flex;
-    justify-content: flex-start; /* Faz os cards começarem sempre pela esquerda */
-    gap: 45px;
-    flex-wrap: wrap;
-    max-width: 1195px; /* Largura exata de 4 cards (265px) + 3 espaços (45px) */
-    margin: 0 auto;    /* Mantém o bloco inteiro centralizado na página */
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .home-reservas-card {
-    width: 265px;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
-    background-color: #efefef;
-    cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  width: 268px;
+  border-radius: var(--salas-raio-card);
+  overflow: hidden;
+  border: 1px solid var(--salas-borda);
+  box-shadow: var(--salas-sombra-md);
+  background-color: var(--salas-superficie);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .home-reservas-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 22px rgba(22, 59, 140, 0.28);
+  transform: translateY(-6px);
+  box-shadow: var(--salas-sombra-hover);
 }
 
 .home-reservas-card-topo {
-    background-color: #1f2d4d;
-    padding: 16px 16px 14px 16px;
-    text-align: center;
-    transition: background-color 0.25s ease;
+  background-color: var(--salas-azul-marinho);
+  padding: 16px 16px 14px 16px;
+  text-align: center;
+  transition: background-color 0.22s ease;
 }
 
 .home-reservas-card:hover .home-reservas-card-topo {
-    background-color: #273b66;
+  background-color: var(--salas-azul-escuro);
 }
 
 .home-reservas-card-imagem {
-    width: 100%;
-    height: 145px;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-    margin-bottom: 14px;
-    background-color: #b8bcc2;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.home-reservas-card:hover .home-reservas-card-imagem {
-    transform: scale(1.03);
-    filter: brightness(1.06);
-}
-
-.home-reservas-card-titulo {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 20px;
-    font-weight: normal;
-    color: #ffffff;
-}
-
-.home-reservas-card-corpo {
-    padding: 16px 16px 26px 16px;
-    color: #000000;
-    font-size: 14px;
-    line-height: 1.35;
-}
-
-.home-reservas-card-capacidade {
-    margin-bottom: 14px;
-}
-
-/* ----------------------------------- RODAPÉ ------------------------------------ */
-.home-reservas-rodape {
-    background: linear-gradient(90deg, #163b8c 0%, #2a65db 50%, #163b8c 100%);
-    color: #ffffff;
-    min-height: 135px;
-    padding: 20px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center; /* Agrupa os 3 blocos no centro do rodapé */
-    gap: 150px;              /* Controla a distância entre links, textos e logo */
-    flex-wrap: wrap;
-}
-
-.home-reservas-rodape-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 15px;
-    font-weight: normal;
-}
-
-.home-reservas-rodape-link {
-    color: #ffffff;
-    text-decoration: none;
-    transition: opacity 0.2s ease;
-}
-
-.home-reservas-rodape-link:hover {
-    text-decoration: underline;
-    opacity: 0.85;
-}
-
-.home-reservas-rodape-info {
-    text-align: center;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.home-reservas-rodape-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.home-reservas-logo-imagem {
-    width: 115px;
-    height: 100px;
-    object-fit: contain;
-    display: block;
-    width: 50%;
-    height: 45px;
-    background-color: rgb(46, 97, 46); /* Combinando com o verde do header */
-    color: aliceblue;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    box-shadow: 3px 2px 5px gray;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: var(--salas-raio-controle);
+  display: block;
+  margin-bottom: 12px;
+  background-color: #cbd5e1;
   transition: transform 0.25s ease;
 }
 
-  .home-reservas-logo-imagem:hover {
-    transform: scale(1.05);
+.home-reservas-card:hover .home-reservas-card-imagem {
+  transform: scale(1.03);
+}
+
+.home-reservas-card-titulo {
+  font-family: var(--salas-fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #ffffff;
+  text-transform: capitalize;
+}
+
+.home-reservas-card-corpo {
+  padding: 16px 18px 22px 18px;
+  color: var(--salas-texto);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.home-reservas-card-capacidade {
+  margin-bottom: 10px;
+}
+
+.home-reservas-card-descricao {
+  color: var(--salas-texto-suave);
+}
+
+/* Rodapé */
+.home-reservas-rodape {
+  background: var(--salas-gradiente);
+  border-top: 2px solid var(--salas-borda-header);
+  box-shadow: 0 -3px 10px rgba(15, 23, 42, 0.18);
+  color: #ffffff;
+  min-height: 125px;
+  padding: 22px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.home-reservas-rodape-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.home-reservas-rodape-link {
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.home-reservas-rodape-link:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+.home-reservas-rodape-info {
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.home-reservas-rodape-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-reservas-logo-imagem {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+  transition: transform 0.2s ease;
+}
+
+.home-reservas-logo-imagem:hover {
+  transform: scale(1.06);
+}
+
+@media (max-width: 700px) {
+  .home-reservas-cabecalho {
+    padding: 0 18px;
+  }
+
+  .home-reservas-titulo {
+    font-size: 2rem;
+  }
+
+  .home-reservas-icones-topo {
+    right: 18px;
+    gap: 10px;
+  }
+
+  .home-reservas-rodape {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .home-reservas-rodape-links {
+    flex-direction: row;
+    gap: 18px;
+  }
 }
 
 
@@ -1326,8 +1395,6 @@ body.login-pagina {
   display: flex;
   flex-direction: column;
 }
-
-/* Cabeçalho verde com radial-gradient acima da sombra */
 .login-cabecalho {
   position: relative;
   z-index: 2;
@@ -1355,7 +1422,6 @@ body.login-pagina {
   font-size: 2.1rem;
 }
 
-/* Layout em 2 colunas até o fim da tela */
 .login-grade {
   flex: 1;
   display: grid;
@@ -1363,7 +1429,6 @@ body.login-pagina {
   min-height: calc(100vh - 96px);
 }
 
-/* Coluna esquerda: formulário */
 .login-coluna-formulario {
   display: flex;
   align-items: center;
@@ -1395,7 +1460,6 @@ body.login-pagina {
   align-items: center;
 }
 
-/* Seletor Aluno / Professor com :checked */
 .login-seletor-perfil {
   display: inline-flex;
   border: 1px solid #333333;
@@ -1428,7 +1492,6 @@ body.login-pagina {
   font-weight: 600;
 }
 
-/* Campos arredondados */
 .login-campo {
   width: 100%;
   height: 42px;
@@ -1469,7 +1532,6 @@ body.login-pagina {
   text-decoration: underline;
 }
 
-/* Botão Efetuar Login */
 .login-botao-entrar {
   background-color: #77ad63;
   color: #111111;
@@ -1493,7 +1555,6 @@ body.login-pagina {
   color: #111111;
 }
 
-/* Botão Continuar com Google */
 .login-botao-google {
   width: 100%;
   height: 44px;
@@ -1523,7 +1584,6 @@ body.login-pagina {
   display: block;
 }
 
-/* Coluna direita: sombra projetada para a esquerda sobre o fundo branco */
 .login-coluna-imagem {
   position: relative;
   z-index: 1;
@@ -1572,9 +1632,9 @@ body.login-pagina {
 }
 
 .body-suporte-salas {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #f4f6f4;
-  color: #111111;
+  font-family: var(--salas-fonte-base);
+  background-color: var(--salas-fundo-pagina);
+  color: var(--salas-texto);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -1582,71 +1642,111 @@ body.login-pagina {
 
 /* Cabeçalho */
 .header-suporte-salas {
-  background: radial-gradient(ellipse at center, #1f69c9 0%, #082bc9 100%);
-  height: 80px;
-  padding: 0 24px;
+  background: var(--salas-gradiente);
+  height: var(--salas-header-altura);
+  padding: 0 36px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  border-bottom: 1px solid #486c41;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid var(--salas-borda-header);
+  box-shadow: var(--salas-sombra-header);
+}
+
+.espaco-header-suporte-salas {
+  min-width: 120px;
 }
 
 .logo-suporte-salas {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .icone-logo-suporte-salas {
-  width: 38px;
-  height: 38px;
+  height: 52px;
+  width: auto;
   object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
 }
 
 .titulo-logo-suporte-salas {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2rem;
+  font-family: var(--salas-fonte-titulo);
+  font-size: 2.75rem;
   font-weight: 400;
-  color: #111111;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
 }
 
 .acoes-header-suporte-salas {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 14px;
 }
 
-.btn-icone-suporte-salas,
-.btn-perfil-suporte-salas {
-  width: 38px;
-  height: 38px;
+.btn-icone-suporte-salas {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 1px solid #222222;
-  background-color: #ffffff;
-  font-size: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.btn-icone-suporte-salas:hover,
+.btn-icone-suporte-salas:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
+}
+
+.btn-ajuda-suporte-salas {
+  font-size: 1.1rem;
+}
+
+.btn-perfil-suporte-salas {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background-color: #ffffff;
+  color: var(--salas-azul-escuro);
+  font-size: 1.55rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
 .btn-perfil-suporte-salas:hover {
-  background-color: #e4ede2;
+  background-color: var(--salas-azul-suave);
+  transform: scale(1.06);
 }
 
 /* Layout Principal */
 .layout-suporte-salas {
   flex: 1;
   display: grid;
-  grid-template-columns: 64px 1fr 64px;
+  grid-template-columns: var(--salas-sidebar-largura) 1fr var(--salas-sidebar-largura);
+}
+
+.sidebar-suporte-salas,
+.margem-direita-suporte-salas {
+  background-color: var(--salas-fundo-pagina);
 }
 
 .sidebar-suporte-salas {
-  background-color: #e9efe8;
-  border-right: 1px solid #cfd9cd;
-  padding-top: 20px;
+  padding-top: 28px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -1655,56 +1755,71 @@ body.login-pagina {
 .btn-menu-suporte-salas {
   background: none;
   border: none;
-  font-size: 1.6rem;
+  font-size: 1.9rem;
   cursor: pointer;
-  color: #2d4f28;
+  color: var(--salas-texto);
+  line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-menu-suporte-salas:hover {
+  color: var(--salas-azul-primario);
+  transform: scale(1.08);
 }
 
 .main-suporte-salas {
-  max-width: 1100px;
   width: 100%;
-  margin: 0 auto;
-  padding: 36px 24px;
+  background-color: var(--salas-superficie);
+  border-left: 1px solid var(--salas-borda);
+  border-right: 1px solid var(--salas-borda);
+  padding: 40px 44px 56px 44px;
 }
 
 .cabecalho-pagina-suporte-salas {
-  margin-bottom: 28px;
+  max-width: 1060px;
+  margin: 0 auto 32px auto;
 }
 
 .titulo-pagina-suporte-salas {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2rem;
-  color: #1e381b;
+  font-family: var(--salas-fonte-titulo);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--salas-azul-marinho);
   margin-bottom: 6px;
 }
 
 .subtitulo-pagina-suporte-salas {
-  color: #4a4a4a;
+  color: var(--salas-texto-suave);
   font-size: 1rem;
 }
 
 /* Grid: Formulário + Informações */
 .conteudo-grid-suporte-salas {
+  max-width: 1060px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 24px;
+  gap: 28px;
   align-items: start;
 }
 
 .card-form-suporte-salas,
 .card-info-suporte-salas,
 .card-faq-suporte-salas {
-  background-color: #ffffff;
-  border: 1px solid #d5ddd4;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  background-color: var(--salas-superficie-alt);
+  border: 1px solid var(--salas-borda);
+  border-radius: var(--salas-raio-card);
+  padding: 26px;
+  box-shadow: var(--salas-sombra-sm);
 }
 
 .titulo-secao-suporte-salas {
   font-size: 1.2rem;
-  color: #2d4f28;
-  margin-bottom: 16px;
+  font-weight: 600;
+  color: var(--salas-azul-marinho);
+  border-bottom: 2px solid var(--salas-azul-borda);
+  padding-bottom: 8px;
+  margin-bottom: 18px;
 }
 
 /* Formulário */
@@ -1727,33 +1842,35 @@ body.login-pagina {
 }
 
 .label-suporte-salas {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: #222222;
+  color: var(--salas-texto);
 }
 
 .input-suporte-salas,
 .select-suporte-salas,
 .textarea-suporte-salas {
   width: 100%;
-  padding: 10px 14px;
-  border: 1px solid #9aa898;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  padding: 11px 14px;
+  border: 1.5px solid var(--salas-borda);
+  border-radius: var(--salas-raio-controle);
+  font-size: 0.96rem;
   font-family: inherit;
-  background-color: #ffffff;
+  color: var(--salas-texto);
+  background-color: var(--salas-superficie);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-suporte-salas:focus,
 .select-suporte-salas:focus,
 .textarea-suporte-salas:focus {
   outline: none;
-  border-color: #2d4f28;
-  box-shadow: 0 0 0 2px rgba(119, 173, 99, 0.25);
+  border-color: var(--salas-azul-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .textarea-suporte-salas {
-  min-height: 130px;
+  min-height: 140px;
   resize: vertical;
 }
 
@@ -1761,129 +1878,175 @@ body.login-pagina {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .btn-limpar-suporte-salas,
 .btn-enviar-suporte-salas {
-  padding: 10px 22px;
-  border-radius: 999px;
-  font-size: 0.95rem;
+  padding: 11px 26px;
+  border-radius: var(--salas-raio-controle);
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
-  border: 1px solid #222222;
-  transition: background-color 0.2s;
+  border: none;
+  color: #ffffff;
+  box-shadow: var(--salas-sombra-sm);
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn-limpar-suporte-salas {
-  background-color: #ffffff;
-  color: #111111;
+  background-color: var(--salas-vermelho);
 }
 
 .btn-limpar-suporte-salas:hover {
-  background-color: #eeeeee;
+  background-color: var(--salas-vermelho-hover);
+  transform: translateY(-1px);
 }
 
 .btn-enviar-suporte-salas {
-  background-color: #3b60d8;
-  color: #ffffff;
-  font-weight: 600;
+  background-color: var(--salas-azul-primario);
 }
 
 .btn-enviar-suporte-salas:hover {
-  background-color: #3b60d8;
+  background-color: var(--salas-azul-hover);
+  transform: translateY(-1px);
 }
 
 /* Coluna Direita (Contato + FAQ) */
 .coluna-info-suporte-salas {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .texto-info-suporte-salas {
   font-size: 0.95rem;
-  color: #333333;
-  margin-bottom: 8px;
+  color: var(--salas-texto);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.texto-info-suporte-salas:last-child {
+  margin-bottom: 0;
 }
 
 .item-faq-suporte-salas {
-  border-bottom: 1px solid #e5eae4;
+  border-bottom: 1px solid var(--salas-borda);
   padding: 10px 0;
 }
 
 .item-faq-suporte-salas:last-child {
   border-bottom: none;
+  padding-bottom: 0;
 }
 
 .pergunta-faq-suporte-salas {
   font-weight: 600;
   cursor: pointer;
-  color: #1e381b;
+  color: var(--salas-azul-marinho);
+  font-size: 0.96rem;
 }
 
 .resposta-faq-suporte-salas {
   margin-top: 8px;
-  font-size: 0.9rem;
-  color: #444444;
-  line-height: 1.45;
+  font-size: 0.92rem;
+  color: var(--salas-texto-suave);
+  line-height: 1.5;
 }
 
 /* Rodapé */
 .footer-suporte-salas {
-  background: radial-gradient(ellipse at center, #1f69c9 0%, #082bc9 100%);
+  background: var(--salas-gradiente);
+  border-top: 2px solid var(--salas-borda-header);
+  box-shadow: 0 -3px 10px rgba(15, 23, 42, 0.18);
   color: #ffffff;
-  padding: 20px 32px;
+  min-height: 125px;
+  padding: 22px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 24px;
 }
 
 .links-footer-suporte-salas {
   display: flex;
-  gap: 18px;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
 }
 
 .link-footer-suporte-salas {
   color: #ffffff;
   text-decoration: none;
+  transition: opacity 0.2s ease;
 }
 
 .link-footer-suporte-salas:hover {
   text-decoration: underline;
+  opacity: 0.85;
 }
 
 .contato-footer-suporte-salas {
   text-align: center;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.texto-footer-suporte-salas {
+  margin: 0;
 }
 
 .logo-footer-suporte-salas {
-  width: 40px;
-  height: 40px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
 }
 
 /* Responsivo */
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .layout-suporte-salas {
     grid-template-columns: 1fr;
   }
 
   .sidebar-suporte-salas,
-  .margem-direita-suporte-salas {
+  .margem-direita-suporte-salas,
+  .espaco-header-suporte-salas {
     display: none;
+  }
+
+  .header-suporte-salas {
+    grid-template-columns: auto 1fr;
+    padding: 0 20px;
+  }
+
+  .titulo-logo-suporte-salas {
+    font-size: 2rem;
+  }
+
+  .main-suporte-salas {
+    padding: 28px 20px 40px 20px;
+    border: none;
   }
 
   .conteudo-grid-suporte-salas,
   .linha-dupla-suporte-salas {
     grid-template-columns: 1fr;
   }
-}
-/*-----------------------------------------------------------------*/
 
+  .footer-suporte-salas {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .links-footer-suporte-salas {
+    flex-direction: row;
+    gap: 18px;
+  }
+}
 
 
 /*=======================================================
@@ -3871,98 +4034,113 @@ body.login-pagina {
    ESTILOS cadastro AGENDAMENTOS   <>
 =======================================*/
 
-.body-agendamentos {
+.body-agendamentos,
+.body-agendamentos * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #e6e6e6;
+}
+
+.body-agendamentos {
+  font-family: var(--salas-fonte-base);
+  background-color: var(--salas-fundo-pagina);
+  color: var(--salas-texto);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.body-agendamentos * {
-  box-sizing: border-box;
-}
-
-/* Cabeçalho com gradiente radial azul */
+/* Cabeçalho */
 .header-agendamentos {
-  background: radial-gradient(ellipse at center, #2563eb 0%, #172554 100%);
-  height: 110px;
-  padding: 0 30px;
-  display: flex;
-  justify-content: space-between;
+  background: var(--salas-gradiente);
+  height: var(--salas-header-altura);
+  padding: 0 36px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  border-bottom: 2px solid var(--salas-borda-header);
+  box-shadow: var(--salas-sombra-header);
 }
 
 .espaco-header-agendamentos {
-  width: 150px;
+  min-width: 120px;
 }
 
 .logo-agendamentos {
   display: flex;
   align-items: center;
-  gap: 15px;
-  color: #111111;
+  gap: 14px;
 }
 
 .icone-logo-agendamentos {
-  height: 60px;
+  height: 52px;
   width: auto;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
 }
 
 .titulo-logo-agendamentos {
-  margin: 0;
-  font-family: 'Courier New', Courier, serif;
-  font-size: 3.2rem;
-  font-weight: normal;
+  font-family: var(--salas-fonte-titulo);
+  font-size: 2.75rem;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.5px;
   line-height: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
 }
 
-/* Ícones do canto direito */
 .acoes-header-agendamentos {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 18px;
-  width: 150px;
+  gap: 16px;
 }
 
 .btn-icone-agendamentos {
-  background: none;
-  border: none;
-  font-size: 1.6rem;
-  color: #111111;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
   cursor: pointer;
-  filter: grayscale(100%) brightness(0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-icone-agendamentos:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
 }
 
 .btn-ajuda-agendamentos {
-  border: 2px solid #111111;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
   font-size: 1.1rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .btn-perfil-agendamentos {
-  background-color: #111111;
-  color: #2563eb;
-  border: none;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  font-size: 1.8rem;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background-color: #ffffff;
+  color: var(--salas-azul-escuro);
+  font-size: 1.55rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-perfil-agendamentos:hover {
+  background-color: var(--salas-azul-suave);
+  transform: scale(1.06);
 }
 
 /* Estrutura Central */
@@ -3971,81 +4149,88 @@ body.login-pagina {
   flex: 1;
 }
 
-.sidebar-agendamentos {
-  width: 100px;
-  background-color: #e6e6e6;
+.sidebar-agendamentos,
+.sidebar-direita-agendamentos {
+  width: var(--salas-sidebar-largura);
+  background-color: var(--salas-fundo-pagina);
   display: flex;
   justify-content: center;
-  padding-top: 30px;
+  padding-top: 28px;
+  flex-shrink: 0;
 }
 
 .btn-menu-agendamentos {
   background: none;
   border: none;
-  font-size: 2rem;
-  color: #111111;
+  font-size: 1.9rem;
+  color: var(--salas-texto);
   cursor: pointer;
   height: 40px;
+  line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.sidebar-direita-agendamentos {
-  width: 100px;
-  background-color: #e6e6e6;
-  display: flex;
-  justify-content: center;
-  padding-top: 28px;
+.btn-menu-agendamentos:hover {
+  color: var(--salas-azul-primario);
+  transform: scale(1.08);
 }
 
 .btn-home-agendamentos {
   text-decoration: none;
-  font-size: 2.3rem;
-  color: #111111;
+  font-size: 2.1rem;
+  color: var(--salas-texto);
   line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-home-agendamentos:hover {
-  color: #1d4ed8;
+  color: var(--salas-azul-primario);
+  transform: scale(1.08);
 }
 
 .main-agendamentos {
   flex: 1;
-  background-color: #ffffff;
-  padding: 50px 60px;
-  border-left: 1px solid #cccccc;
-  border-right: 1px solid #cccccc;
+  background-color: var(--salas-superficie);
+  padding: 44px 52px 56px 52px;
+  border-left: 1px solid var(--salas-borda);
+  border-right: 1px solid var(--salas-borda);
 }
 
 /* Formulário */
 .form-agendamentos {
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 45px;
+  gap: 36px;
 }
 
 .topo-form-agendamentos {
   display: flex;
-  gap: 35px;
+  gap: 36px;
   align-items: flex-start;
 }
 
-/* Caixa Azul da Sala/Laboratório */
+/* Caixa de Upload da Sala */
 .sala-upload-agendamentos {
-  width: 190px;
-  height: 270px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  border-radius: 8px;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.22);
+  width: 210px;
+  height: 265px;
+  background: var(--salas-gradiente-card);
+  border: 1.5px solid var(--salas-azul-marinho);
+  border-radius: var(--salas-raio-card);
+  box-shadow: var(--salas-sombra-md);
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
   flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .sala-upload-agendamentos:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: var(--salas-sombra-hover);
+  filter: brightness(1.08);
 }
 
 .input-arquivo-agendamentos {
@@ -4053,65 +4238,76 @@ body.login-pagina {
 }
 
 .icone-sala-agendamentos {
-  font-size: 4.2rem;
+  font-size: 4rem;
   line-height: 1;
-  filter: grayscale(100%) brightness(0);
+  filter: brightness(0) invert(1);
   user-select: none;
 }
 
-/* Campos à Direita da Sala */
+/* Campos à Direita */
 .campos-direita-agendamentos {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 18px;
-  padding-top: 8px;
 }
 
 .input-nome-sala-agendamentos {
   width: 100%;
-  padding: 12px 20px;
-  font-size: 1.15rem;
-  text-align: center;
-  background-color: #f7f7f7;
-  border: 1px solid #666666;
-  border-radius: 10px;
+  padding: 12px 18px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--salas-texto);
+  background-color: var(--salas-superficie-alt);
+  border: 1.5px solid var(--salas-borda);
+  border-radius: var(--salas-raio-controle);
   outline: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--salas-sombra-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .input-nome-sala-agendamentos:focus {
-  border-color: #2563eb;
+  background-color: var(--salas-superficie);
+  border-color: var(--salas-azul-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 /* Capacidade de Pessoas */
 .linha-capacidade-agendamentos {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 12px;
 }
 
 .label-capacidade-agendamentos {
-  font-size: 1.25rem;
-  color: #111111;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--salas-texto);
 }
 
 .input-capacidade-agendamentos {
-  width: 68px;
-  padding: 6px 8px;
-  font-size: 1.15rem;
+  width: 82px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 1rem;
   text-align: center;
-  color: #555555;
-  background-color: #f7f7f7;
-  border: 1px solid #666666;
-  border-radius: 8px;
+  color: var(--salas-texto);
+  background-color: var(--salas-superficie-alt);
+  border: 1.5px solid var(--salas-borda);
+  border-radius: var(--salas-raio-controle);
   outline: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--salas-sombra-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Equipamentos + Botão "+" em HTML e CSS */
+.input-capacidade-agendamentos:focus {
+  background-color: var(--salas-superficie);
+  border-color: var(--salas-azul-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+/* Equipamentos */
 .lista-equipamentos-agendamentos {
   display: flex;
   flex-direction: column;
@@ -4140,57 +4336,74 @@ body.login-pagina {
 }
 
 .input-qtd-equipamento-agendamentos {
-  width: 72px;
-  padding: 7px 10px;
-  font-size: 1.05rem;
+  width: 78px;
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 0.98rem;
   text-align: center;
-  color: #333333;
-  background-color: #f7f7f7;
-  border: 1px solid #666666;
-  border-radius: 8px;
+  color: var(--salas-texto);
+  background-color: var(--salas-superficie-alt);
+  border: 1.5px solid var(--salas-borda);
+  border-radius: var(--salas-raio-controle);
   outline: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--salas-sombra-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-qtd-equipamento-agendamentos:focus {
-  border-color: #2563eb;
+  background-color: var(--salas-superficie);
+  border-color: var(--salas-azul-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .separador-x-agendamentos {
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: #2563eb;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--salas-azul-primario);
 }
 
 .input-nome-equipamento-agendamentos {
-  width: 210px;
-  padding: 7px 14px;
-  font-size: 1.05rem;
-  text-align: center;
-  color: #333333;
-  background-color: #f7f7f7;
-  border: 1px solid #666666;
-  border-radius: 8px;
+  flex: 1;
+  min-width: 210px;
+  max-width: 300px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  color: var(--salas-texto);
+  background-color: var(--salas-superficie-alt);
+  border: 1.5px solid var(--salas-borda);
+  border-radius: var(--salas-raio-controle);
   outline: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--salas-sombra-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-nome-equipamento-agendamentos:focus {
-  border-color: #2563eb;
+  background-color: var(--salas-superficie);
+  border-color: var(--salas-azul-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .btn-mais-equipamento-agendamentos {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #2563eb;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--salas-azul-suave);
+  color: var(--salas-azul-escuro);
+  font-size: 1.5rem;
+  font-weight: 700;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
-  padding: 0 6px;
   user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-mais-equipamento-agendamentos:hover {
-  color: #1d4ed8;
+  background-color: var(--salas-azul-primario);
+  color: #ffffff;
 }
 
 /* Botões Limpar e Concluir */
@@ -4198,54 +4411,63 @@ body.login-pagina {
   width: 100%;
   display: flex;
   justify-content: flex-end;
-  gap: 16px;
-  margin-top: 12px;
+  gap: 14px;
+  margin-top: 10px;
 }
 
 .btn-limpar-agendamentos,
 .btn-concluir-agendamentos {
-  font-size: 1.25rem;
-  color: #111111;
-  padding: 10px 34px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 11px 30px;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--salas-raio-controle);
   cursor: pointer;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--salas-sombra-sm);
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn-limpar-agendamentos {
-  background-color: #d96b6b;
+  background-color: var(--salas-vermelho);
 }
 
 .btn-limpar-agendamentos:hover {
-  background-color: #c75a5a;
+  background-color: var(--salas-vermelho-hover);
+  transform: translateY(-1px);
 }
 
 .btn-concluir-agendamentos {
-  background-color: #74a86b;
+  background-color: var(--salas-azul-primario);
 }
 
 .btn-concluir-agendamentos:hover {
-  background-color: #63945b;
+  background-color: var(--salas-azul-hover);
+  transform: translateY(-1px);
 }
 
 /* Caixa de Descrição */
 .textarea-descricao-agendamentos {
-  width: 90%;
+  width: 100%;
   height: 190px;
-  padding: 18px 22px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 1.15rem;
-  background-color: #f7f7f7;
-  border: 1px solid #666666;
-  border-radius: 12px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  padding: 16px 20px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--salas-texto);
+  background-color: var(--salas-superficie-alt);
+  border: 1.5px solid var(--salas-borda);
+  border-radius: var(--salas-raio-controle);
+  box-shadow: var(--salas-sombra-sm);
   resize: vertical;
   outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .textarea-descricao-agendamentos:focus {
-  border-color: #2563eb;
+  background-color: var(--salas-superficie);
+  border-color: var(--salas-azul-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 /* Responsividade */
@@ -4255,13 +4477,25 @@ body.login-pagina {
     display: none;
   }
 
+  .header-agendamentos {
+    grid-template-columns: auto 1fr;
+    padding: 0 20px;
+  }
+
+  .titulo-logo-agendamentos {
+    font-size: 2rem;
+  }
+
+  .main-agendamentos {
+    padding: 28px 20px 40px 20px;
+  }
+
   .topo-form-agendamentos {
     flex-direction: column;
     align-items: center;
   }
 
-  .campos-direita-agendamentos,
-  .textarea-descricao-agendamentos {
+  .campos-direita-agendamentos {
     width: 100%;
   }
 
@@ -4269,92 +4503,114 @@ body.login-pagina {
     justify-content: center;
   }
 }
-/*-----------------------------------------------------------------------*/
 
 /* =========================================
    ESTILOS DA planilha DE AGENDAMENTOS <>
 ==============================================*/
-.body-grade-agendamentos {
+
+.body-grade-agendamentos,
+.body-grade-agendamentos * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #d9d9d9;
+}
+
+.body-grade-agendamentos {
+  font-family: var(--salas-fonte-base);
+  background-color: var(--salas-fundo-pagina);
+  color: var(--salas-texto);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.body-grade-agendamentos * {
-  box-sizing: border-box;
-}
-
-/* Cabeçalho com gradiente radial azul */
+/* Cabeçalho */
 .header-grade-agendamentos {
-  background: radial-gradient(ellipse at center, #2563eb 0%, #172554 100%);
-  height: 105px;
-  padding: 0 32px;
+  background: var(--salas-gradiente);
+  height: var(--salas-header-altura);
+  padding: 0 36px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #1e3a8a;
+  border-bottom: 2px solid var(--salas-borda-header);
+  box-shadow: var(--salas-sombra-header);
 }
 
 .btn-menu-header-grade-agendamentos {
   background: none;
   border: none;
-  font-size: 2rem;
-  color: #111111;
+  font-size: 1.9rem;
+  color: #ffffff;
   cursor: pointer;
   padding: 4px;
+  line-height: 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-menu-header-grade-agendamentos:hover {
+  opacity: 0.8;
+  transform: scale(1.06);
 }
 
 .titulo-header-grade-agendamentos {
-  margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 3rem;
+  font-family: var(--salas-fonte-titulo);
+  font-size: 2.75rem;
   font-weight: 400;
   color: #ffffff;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
 }
 
 .acoes-header-grade-agendamentos {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .btn-icone-grade-agendamentos {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: #111111;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
   cursor: pointer;
-  filter: grayscale(100%) brightness(0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-icone-grade-agendamentos:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
 }
 
 .btn-ajuda-grade-agendamentos {
-  border: 2px solid #111111;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  font-size: 1.05rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 1.1rem;
 }
 
 .btn-perfil-grade-agendamentos {
-  background-color: #111111;
-  color: #2563eb;
-  text-decoration: none;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  width: 52px;
-  height: 52px;
-  font-size: 1.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background-color: #ffffff;
+  color: var(--salas-azul-escuro);
+  text-decoration: none;
+  font-size: 1.55rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-perfil-grade-agendamentos:hover {
+  background-color: var(--salas-azul-suave);
+  transform: scale(1.06);
 }
 
 /* Estrutura Central */
@@ -4365,34 +4621,36 @@ body.login-pagina {
 
 .sidebar-esq-grade-agendamentos,
 .sidebar-dir-grade-agendamentos {
-  width: 90px;
-  background-color: #d9d9d9;
+  width: var(--salas-sidebar-largura);
+  background-color: var(--salas-fundo-pagina);
   flex-shrink: 0;
 }
 
 .sidebar-dir-grade-agendamentos {
   display: flex;
   justify-content: center;
-  padding-top: 26px;
+  padding-top: 28px;
 }
 
 .btn-home-grade-agendamentos {
   text-decoration: none;
-  font-size: 2.3rem;
-  color: #111111;
+  font-size: 2.1rem;
+  color: var(--salas-texto);
   line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-home-grade-agendamentos:hover {
-  color: #1d4ed8;
+  color: var(--salas-azul-primario);
+  transform: scale(1.08);
 }
 
 .main-grade-agendamentos {
   flex: 1;
-  background-color: #f5f5f5;
-  padding: 28px 40px 55px 40px;
-  border-left: 1px solid #b5b5b5;
-  border-right: 1px solid #b5b5b5;
+  background-color: var(--salas-superficie);
+  padding: 36px 44px 56px 44px;
+  border-left: 1px solid var(--salas-borda);
+  border-right: 1px solid var(--salas-borda);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4410,27 +4668,30 @@ body.login-pagina {
 .campo-data-grade-agendamentos {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .icone-calendario-grade-agendamentos {
-  font-size: 2.1rem;
+  font-size: 1.9rem;
   line-height: 1;
+  cursor: pointer;
   user-select: none;
 }
 
 .input-data-grade-agendamentos {
   position: relative;
-  background-color: #d6d6d6;
-  color: #222222;
-  font-size: 1.05rem;
-  font-weight: 500;
-  padding: 9px 18px;
-  border: 1px solid #a3a3a3;
-  border-radius: 16px;
-  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.2);
+  background-color: var(--salas-superficie-alt);
+  color: var(--salas-texto);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: 1.5px solid var(--salas-borda);
+  border-radius: var(--salas-raio-controle);
+  box-shadow: var(--salas-sombra-sm);
   outline: none;
   cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-data-grade-agendamentos::-webkit-calendar-picker-indicator {
@@ -4442,20 +4703,22 @@ body.login-pagina {
   cursor: pointer;
 }
 
+.input-data-grade-agendamentos:hover,
 .input-data-grade-agendamentos:focus {
-  border-color: #2563eb;
+  border-color: var(--salas-azul-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 /* Blocos da Grade */
 .bloco-grade-agendamentos {
   width: 100%;
-  max-width: 820px;
+  max-width: 900px;
 }
 
 .grade-linha-grade-agendamentos {
   display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 18px;
+  grid-template-columns: 155px 1fr;
+  gap: 16px;
   align-items: start;
 }
 
@@ -4463,58 +4726,83 @@ body.login-pagina {
 .coluna-horarios-grade-agendamentos {
   display: flex;
   flex-direction: column;
+  border-radius: var(--salas-raio-controle);
+  overflow: hidden;
+  border: 1px solid var(--salas-borda);
+  box-shadow: var(--salas-sombra-sm);
 }
 
 .cabecalho-horarios-grade-agendamentos {
-  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  background-color: var(--salas-azul-marinho);
   color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
   text-align: center;
-  height: 36px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #1e3a8a;
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid var(--salas-borda-header);
 }
 
 .slot-horario-grade-agendamentos {
-  background-color: #d4d4d4;
-  color: #111111;
-  font-size: 1.05rem;
+  background-color: var(--salas-superficie-alt);
+  color: var(--salas-texto);
+  font-size: 0.96rem;
+  font-weight: 500;
   text-align: center;
-  height: 40px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #777777;
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16);
+  border-bottom: 1px solid var(--salas-borda);
 }
 
-/* Tabela de Salas (espaços reservados para funções futuras) */
+.slot-horario-grade-agendamentos:last-child {
+  border-bottom: none;
+}
+
+/* Tabela de Salas */
 .tabela-salas-grade-agendamentos {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
+  border-radius: var(--salas-raio-controle);
+  overflow: hidden;
+  border: 1px solid var(--salas-borda);
+  box-shadow: var(--salas-sombra-sm);
 }
 
 .cabecalho-sala-grade-agendamentos {
-  background-color: #b7c6e0;
-  color: #111111;
-  font-size: 1.15rem;
-  font-weight: bold;
-  height: 36px;
+  background-color: var(--salas-azul-suave);
+  color: var(--salas-azul-marinho);
+  font-size: 1.02rem;
+  font-weight: 700;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #666666;
+  border-right: 1px solid var(--salas-borda);
+  border-bottom: 1px solid var(--salas-borda);
+}
+
+.cabecalho-sala-grade-agendamentos:nth-child(4n) {
+  border-right: none;
 }
 
 .celula-sala-grade-agendamentos {
-  background-color: #d4d4d4;
-  height: 40px;
-  border: 1px solid #666666;
+  background-color: var(--salas-superficie);
+  height: 42px;
+  border-right: 1px solid var(--salas-borda);
+  border-bottom: 1px solid var(--salas-borda);
+  transition: background-color 0.15s ease;
+}
+
+.celula-sala-grade-agendamentos:nth-child(4n) {
+  border-right: none;
+}
+
+.celula-sala-grade-agendamentos:hover {
+  background-color: #eff6ff;
 }
 
 /* Responsividade */
@@ -4524,125 +4812,158 @@ body.login-pagina {
     display: none;
   }
 
+  .header-grade-agendamentos {
+    padding: 0 20px;
+  }
+
+  .titulo-header-grade-agendamentos {
+    font-size: 2rem;
+  }
+
   .main-grade-agendamentos {
-    padding: 20px 16px 40px 16px;
+    padding: 24px 16px 40px 16px;
+    border: none;
   }
 
   .grade-linha-grade-agendamentos {
-    grid-template-columns: 115px 1fr;
+    grid-template-columns: 118px 1fr;
     gap: 10px;
     overflow-x: auto;
   }
 
   .slot-horario-grade-agendamentos,
-  .cabecalho-horarios-grade-agendamentos {
-    font-size: 0.9rem;
-  }
-
+  .cabecalho-horarios-grade-agendamentos,
   .cabecalho-sala-grade-agendamentos {
-    font-size: 0.95rem;
+    font-size: 0.88rem;
   }
 }
-/*-------------------------------------------------------------------------*/
 
 /* =========================================
    ESTILOS das salas DE AGENDAMENTOS <>
 ==========================================*/
-.body-detalhe-agendamentos {
+
+.body-detalhe-agendamentos,
+.body-detalhe-agendamentos * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #ffffff;
+}
+
+.body-detalhe-agendamentos {
+  font-family: var(--salas-fonte-base);
+  background-color: var(--salas-fundo-pagina);
+  color: var(--salas-texto);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.body-detalhe-agendamentos * {
-  box-sizing: border-box;
-}
-
-/* Cabeçalho com gradiente radial azul */
+/* Cabeçalho */
 .header-detalhe-agendamentos {
-  background: radial-gradient(ellipse at center, #2563eb 0%, #172554 100%);
-  height: 105px;
+  background: var(--salas-gradiente);
+  height: var(--salas-header-altura);
   padding: 0 36px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #1e3a8a;
+  border-bottom: 2px solid var(--salas-borda-header);
+  box-shadow: var(--salas-sombra-header);
 }
 
 .btn-menu-detalhe-agendamentos {
   background: none;
   border: none;
-  font-size: 2rem;
-  color: #111111;
+  font-size: 1.9rem;
+  color: #ffffff;
   cursor: pointer;
   padding: 4px;
+  line-height: 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-menu-detalhe-agendamentos:hover {
+  opacity: 0.8;
+  transform: scale(1.06);
 }
 
 .titulo-header-detalhe-agendamentos {
-  margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 3rem;
+  font-family: var(--salas-fonte-titulo);
+  font-size: 2.75rem;
   font-weight: 400;
   color: #ffffff;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
 }
 
 .acoes-header-detalhe-agendamentos {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .btn-icone-detalhe-agendamentos {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: #111111;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
   cursor: pointer;
-  filter: grayscale(100%) brightness(0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-icone-detalhe-agendamentos:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
 }
 
 .btn-ajuda-detalhe-agendamentos {
-  border: 2px solid #111111;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  font-size: 1.05rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 1.1rem;
 }
 
 .btn-perfil-detalhe-agendamentos {
-  background-color: #111111;
-  color: #2563eb;
-  text-decoration: none;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  width: 52px;
-  height: 52px;
-  font-size: 1.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background-color: #ffffff;
+  color: var(--salas-azul-escuro);
+  text-decoration: none;
+  font-size: 1.55rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-perfil-detalhe-agendamentos:hover {
+  background-color: var(--salas-azul-suave);
+  transform: scale(1.06);
 }
 
 /* Área Principal */
 .main-detalhe-agendamentos {
   flex: 1;
-  padding: 36px 52px 56px 52px;
+  padding: 36px 44px 56px 44px;
 }
 
 .form-detalhe-agendamentos {
-  max-width: 1320px;
+  max-width: 1260px;
   margin: 0 auto;
+  background-color: var(--salas-superficie);
+  border: 1px solid var(--salas-borda);
+  border-radius: var(--salas-raio-card);
+  box-shadow: var(--salas-sombra-sm);
+  padding: 36px 40px;
   display: grid;
-  grid-template-columns: 320px 1fr 295px;
-  gap: 76px;
+  grid-template-columns: 300px 1fr 290px;
+  gap: 48px;
   align-items: start;
 }
 
@@ -4650,62 +4971,74 @@ body.login-pagina {
 .coluna-esquerda-detalhe-agendamentos {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
 .box-foto-detalhe-agendamentos {
   width: 100%;
   height: 205px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  border: 1px solid #1e3a8a;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.22);
+  border-radius: var(--salas-raio-card);
+  background: var(--salas-gradiente-card);
+  border: 1.5px solid var(--salas-azul-marinho);
+  box-shadow: var(--salas-sombra-md);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   color: #ffffff;
-  font-size: 1.2rem;
-  font-weight: bold;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .box-foto-detalhe-agendamentos:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: var(--salas-sombra-hover);
+  filter: brightness(1.08);
 }
 
 .input-arquivo-detalhe-agendamentos {
   display: none;
 }
 
+.legenda-foto-detalhe-agendamentos {
+  user-select: none;
+}
+
 /* Calendário Mensal */
 .calendario-detalhe-agendamentos {
   width: 100%;
-  border: 1px solid #666666;
-  background-color: #ffffff;
+  border: 1px solid var(--salas-borda);
+  border-radius: var(--salas-raio-card);
+  overflow: hidden;
+  background-color: var(--salas-superficie);
+  box-shadow: var(--salas-sombra-sm);
 }
 
 .cabecalho-calendario-detalhe-agendamentos {
-  background-color: #6f8aa6;
-  color: #111111;
+  background-color: var(--salas-azul-marinho);
+  color: #ffffff;
   text-align: center;
-  padding: 10px 12px;
-  font-size: 1.15rem;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: 0.5px;
-  border-bottom: 1px solid #666666;
 }
 
 .dias-semana-detalhe-agendamentos {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  padding: 10px 12px 6px 12px;
-  font-size: 1rem;
-  color: #111111;
+  padding: 10px 10px 6px 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--salas-texto-suave);
 }
 
 .grade-dias-detalhe-agendamentos {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  padding: 6px 12px 14px 12px;
+  padding: 6px 10px 14px 10px;
   row-gap: 6px;
 }
 
@@ -4714,11 +5047,12 @@ body.login-pagina {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 30px;
-  font-size: 1rem;
-  color: #111111;
+  height: 32px;
+  font-size: 0.95rem;
+  color: var(--salas-texto);
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .dia-item-detalhe-agendamentos input {
@@ -4728,13 +5062,13 @@ body.login-pagina {
 }
 
 .dia-item-detalhe-agendamentos:hover {
-  background-color: #dbeafe;
+  background-color: var(--salas-azul-suave);
 }
 
 .dia-item-detalhe-agendamentos:has(input:checked) {
-  background-color: #2563eb;
+  background-color: var(--salas-azul-primario);
   color: #ffffff;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 /* Coluna Central */
@@ -4747,71 +5081,82 @@ body.login-pagina {
 .topo-sala-detalhe-agendamentos {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .nome-sala-detalhe-agendamentos {
-  margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 3.1rem;
+  font-family: var(--salas-fonte-titulo);
+  font-size: 2.5rem;
   font-weight: 400;
-  color: #111111;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  line-height: 1.1;
+  color: var(--salas-azul-marinho);
+  border-bottom: 2px solid var(--salas-azul-borda);
+  padding-bottom: 4px;
+  line-height: 1.15;
 }
 
 .acoes-sala-detalhe-agendamentos {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .btn-acao-sala-detalhe-agendamentos {
-  background: none;
-  border: none;
+  background-color: var(--salas-superficie-alt);
+  border: 1px solid var(--salas-borda);
+  border-radius: 8px;
   text-decoration: none;
-  font-size: 1.8rem;
-  color: #111111;
+  font-size: 1.35rem;
+  color: var(--salas-texto);
   cursor: pointer;
-  padding: 2px 4px;
-  line-height: 1;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-acao-sala-detalhe-agendamentos:hover {
-  color: #2563eb;
+  background-color: var(--salas-azul-suave);
+  border-color: var(--salas-azul-primario);
+  color: var(--salas-azul-primario);
 }
 
 .capacidade-sala-detalhe-agendamentos {
-  margin: 4px 0;
-  font-size: 1.35rem;
-  color: #111111;
+  font-size: 1.1rem;
+  color: var(--salas-texto);
 }
 
 /* Tags de Equipamentos */
 .tags-equipamentos-detalhe-agendamentos {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 4px;
 }
 
 .tag-equipamento-detalhe-agendamentos {
-  background-color: #a9c9eb;
-  color: #111111;
-  font-size: 1.15rem;
-  padding: 6px 16px;
-  border-radius: 14px;
+  background-color: var(--salas-azul-suave);
+  border: 1px solid var(--salas-azul-borda);
+  color: var(--salas-azul-marinho);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
 }
 
 /* Turnos e Grade de Horários */
 .seletor-turno-detalhe-agendamentos {
-  margin-top: 14px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   max-width: 480px;
+  border-radius: var(--salas-raio-controle);
+  overflow: hidden;
+  border: 1px solid var(--salas-borda);
+  box-shadow: var(--salas-sombra-sm);
 }
 
 .radio-turno-detalhe-agendamentos {
@@ -4820,39 +5165,42 @@ body.login-pagina {
 
 .abas-turno-detalhe-agendamentos {
   display: grid;
-  grid-template-columns: 1fr 1fr 0.75fr;
-  border: 1px solid #888888;
-  background-color: #d6d6d6;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  background-color: var(--salas-superficie-alt);
+  border-bottom: 1px solid var(--salas-borda);
 }
 
 .aba-turno-detalhe-agendamentos {
-  padding: 9px 12px;
+  padding: 11px 12px;
   text-align: center;
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: #111111;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--salas-texto);
   cursor: pointer;
-  border-right: 1px solid #888888;
+  border-right: 1px solid var(--salas-borda);
   user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .aba-turno-detalhe-agendamentos:last-child {
   border-right: none;
 }
 
+.aba-turno-detalhe-agendamentos:hover {
+  background-color: var(--salas-azul-suave);
+}
+
 #turno-matutino-detalhe-agendamentos:checked ~ .abas-turno-detalhe-agendamentos label[for="turno-matutino-detalhe-agendamentos"],
 #turno-vespertino-detalhe-agendamentos:checked ~ .abas-turno-detalhe-agendamentos label[for="turno-vespertino-detalhe-agendamentos"],
 #turno-noite-detalhe-agendamentos:checked ~ .abas-turno-detalhe-agendamentos label[for="turno-noite-detalhe-agendamentos"] {
-  background-color: #93c5fd;
-  color: #0f172a;
+  background-color: var(--salas-azul-marinho);
+  color: #ffffff;
 }
 
 .grade-horarios-detalhe-agendamentos {
   display: none;
   grid-template-columns: repeat(3, 1fr);
-  border-left: 1px solid #777777;
-  border-bottom: 1px solid #777777;
-  background-color: #d8d8d8;
+  background-color: var(--salas-superficie);
 }
 
 #turno-matutino-detalhe-agendamentos:checked ~ .painel-matutino-detalhe-agendamentos,
@@ -4864,15 +5212,22 @@ body.login-pagina {
 .horario-slot-detalhe-agendamentos {
   position: relative;
   height: 46px;
-  border-top: 1px solid #777777;
-  border-right: 1px solid #777777;
+  border-bottom: 1px solid var(--salas-borda);
+  border-right: 1px solid var(--salas-borda);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.05rem;
-  color: #111111;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--salas-texto);
   cursor: pointer;
   user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.horario-slot-detalhe-agendamentos:nth-child(3n),
+.horario-vazio-detalhe-agendamentos:nth-child(3n) {
+  border-right: none;
 }
 
 .horario-slot-detalhe-agendamentos input {
@@ -4882,53 +5237,56 @@ body.login-pagina {
 }
 
 .horario-slot-detalhe-agendamentos:not(.bloqueado-detalhe-agendamentos):hover {
-  background-color: #dbeafe;
+  background-color: var(--salas-azul-suave);
 }
 
 .horario-slot-detalhe-agendamentos:has(input:checked) {
-  background-color: #2563eb;
+  background-color: var(--salas-azul-primario);
   color: #ffffff;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .horario-slot-detalhe-agendamentos.bloqueado-detalhe-agendamentos {
-  background-color: #777777;
-  color: #111111;
+  background-color: #e2e8f0;
+  color: #64748b;
   cursor: not-allowed;
 }
 
 .cadeado-horario-detalhe-agendamentos {
   position: absolute;
-  font-size: 1.45rem;
-  opacity: 0.78;
+  font-size: 1.2rem;
+  opacity: 0.65;
   pointer-events: none;
 }
 
 .horario-vazio-detalhe-agendamentos {
   height: 46px;
-  border-top: 1px solid #777777;
-  border-right: 1px solid #777777;
-  background-color: #d8d8d8;
+  border-bottom: 1px solid var(--salas-borda);
+  border-right: 1px solid var(--salas-borda);
+  background-color: var(--salas-superficie-alt);
 }
 
 /* Botão Reservar */
 .btn-reservar-detalhe-agendamentos {
-  margin-top: 22px;
+  margin-top: 14px;
   width: 100%;
   max-width: 480px;
-  padding: 11px 24px;
-  font-size: 1.45rem;
-  color: #111111;
-  background: linear-gradient(180deg, #74b0ea 0%, #5b9bd5 100%);
-  border: 1px solid #1e3a8a;
-  border-radius: 8px;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.25);
+  padding: 13px 24px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--salas-azul-primario);
+  border: none;
+  border-radius: var(--salas-raio-controle);
+  box-shadow: var(--salas-sombra-sm);
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn-reservar-detalhe-agendamentos:hover {
-  background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
-  color: #ffffff;
+  background-color: var(--salas-azul-hover);
+  transform: translateY(-1px);
 }
 
 /* Coluna Direita */
@@ -4936,41 +5294,43 @@ body.login-pagina {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 28px;
+  gap: 20px;
 }
 
 .btn-home-detalhe-agendamentos {
   text-decoration: none;
-  font-size: 2.5rem;
-  color: #111111;
+  font-size: 2.1rem;
+  color: var(--salas-texto);
   line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-home-detalhe-agendamentos:hover {
-  color: #2563eb;
+  color: var(--salas-azul-primario);
+  transform: scale(1.08);
 }
 
 .card-descricao-detalhe-agendamentos {
   width: 100%;
-  min-height: 420px;
-  background-color: #2d3c52;
-  color: #e5e7eb;
-  border-radius: 18px;
-  padding: 26px 22px;
-  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.28);
+  min-height: 390px;
+  background-color: var(--salas-azul-marinho);
+  color: #f1f5f9;
+  border-radius: var(--salas-raio-card);
+  padding: 26px 24px;
+  box-shadow: var(--salas-sombra-md);
 }
 
 .texto-descricao-detalhe-agendamentos {
-  margin: 0;
-  font-size: 1.25rem;
-  line-height: 1.5;
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 
 /* Responsividade */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .form-detalhe-agendamentos {
     grid-template-columns: 1fr;
     gap: 32px;
+    padding: 28px 24px;
   }
 
   .coluna-direita-detalhe-agendamentos {
@@ -4984,11 +5344,16 @@ body.login-pagina {
   .card-descricao-detalhe-agendamentos {
     min-height: auto;
   }
+
+  .seletor-turno-detalhe-agendamentos,
+  .btn-reservar-detalhe-agendamentos {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 600px) {
   .header-detalhe-agendamentos {
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   .titulo-header-detalhe-agendamentos {
@@ -4996,11 +5361,11 @@ body.login-pagina {
   }
 
   .main-detalhe-agendamentos {
-    padding: 24px 16px 36px 16px;
+    padding: 20px 14px 36px 14px;
   }
 
   .nome-sala-detalhe-agendamentos {
-    font-size: 2.2rem;
+    font-size: 1.9rem;
   }
 }
 
