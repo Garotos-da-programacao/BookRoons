@@ -4013,6 +4013,7 @@ body.login-pagina {
   .grid-cards-perfil {
     grid-template-columns: 1fr;
   }
+}
 
   .footer-perfil {
     flex-direction: column;
