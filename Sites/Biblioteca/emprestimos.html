@@ -21,7 +21,7 @@
     <div class="acoes-header-biblioteca">
       <button type="button" class="btn-icone-biblioteca btn-ajuda-biblioteca" title="Ajuda"><img class="biblioteca-icone-acao" src="../imagens/ajuda_icon.png" alt="" width="30" height="30"></button>
       <button type="button" class="btn-icone-biblioteca" title="Notificações"><img class="biblioteca-icone-acao" src="../imagens/notification_icon.png" alt="" width="30" height="30"></button>
-      <button type="button" class="btn-perfil-biblioteca" title="Perfil"><img class="home-biblioteca-icone-perfil" src="../Biblioteca/imagens/user_icon.webp" alt="" width="62" height="62"></button>
+      <button type="button" class="btn-perfil-biblioteca" title="Perfil"><img class="home-biblioteca-icone-perfil" src="../imagens/perfil_icon.png" alt="" width="62" height="62"></button>
     </div>
   </header>
 
@@ -37,7 +37,22 @@
     <main class="main-biblioteca">
 
       <h2>Empréstimos de livros</h2>
-      <p id="sem-emprestimos" role="status">Nenhum empréstimo registrado.</p>
+
+            <div class="filtros-emprestimos">
+              <input
+                type="search"
+                id="pesquisa-emprestimo"
+                placeholder="Pesquisar livro ou leitor..."
+              >
+
+              <select id="filtro-situacao">
+                <option value="todos">Todas as situações</option>
+                <option value="Reservado">Reservados</option>
+                <option value="Retirado">Retirados</option>
+                <option value="Devolvido">Devolvidos</option>
+              </select>
+            </div>
+
       <div class="tabela-emprestimos">
         <table>
           <thead><tr><th>Livro</th><th>Leitor</th><th>Contato</th><th>Reserva</th><th>Retirada</th><th>Prazo de devolução</th><th>Situação</th><th>Ação</th></tr></thead>
@@ -73,45 +88,102 @@
                <script src="../script.js"></script>  
 <script>
 // O professor registra a retirada e a devolução do exemplar reservado pelo leitor.
+
 function preencherEmprestimos() {
   const corpo = document.querySelector("#lista-emprestimos");
+  const pesquisa = document.querySelector("#pesquisa-emprestimo").value
+    .trim()
+    .toLowerCase();
+
+  const filtro = document.querySelector("#filtro-situacao").value;
+
   corpo.replaceChildren();
+
   for (const livro of livros.values()) {
     for (const movimento of livro.emprestimos) {
+
+      // Verifica se o nome do livro ou do leitor corresponde à pesquisa
+      const correspondePesquisa =
+        livro.titulo.toLowerCase().includes(pesquisa) ||
+        movimento.nome.toLowerCase().includes(pesquisa);
+
+      // Verifica se a situação corresponde ao filtro
+      const correspondeSituacao =
+        filtro === "todos" || movimento.situacao === filtro;
+
+      // Se não corresponder aos filtros, pula este empréstimo
+      if (!correspondePesquisa || !correspondeSituacao) continue;
+
       const linha = corpo.insertRow();
       const titulo = linha.insertCell();
-      if (livro.excluido) titulo.textContent = livro.titulo;
-      else {
+
+      if (livro.excluido) {
+        titulo.textContent = livro.titulo;
+      } else {
         const link = document.createElement("a");
         link.textContent = livro.titulo;
         link.href = urlLivro(livro.id);
         titulo.append(link);
       }
-      for (const valor of [movimento.nome, movimento.email, dataBR(movimento.reserva), movimento.retirada ? dataBR(movimento.retirada) : "—", dataBR(movimento.devolucao), movimento.situacao]) {
+
+      for (const valor of [
+        movimento.nome,
+        movimento.email,
+        dataBR(movimento.reserva),
+        movimento.retirada ? dataBR(movimento.retirada) : "—",
+        dataBR(movimento.devolucao),
+        movimento.situacao
+      ]) {
         linha.insertCell().textContent = valor;
       }
+
       const acao = linha.insertCell();
+
       if (movimento.situacao === "Devolvido") continue;
+
       const retirar = movimento.situacao === "Reservado";
+
       const botao = document.createElement("button");
       botao.type = "button";
       botao.className = "btn-verde-perfil";
-      botao.textContent = retirar ? "Registrar retirada" : "Registrar devolução";
+      botao.textContent = retirar
+        ? "Registrar retirada"
+        : "Registrar devolução";
+
       botao.onclick = async () => {
         if (!professor) return;
+
         if (await alterarLivro(livro.id, atual => {
-          const registro = atual.emprestimos.find(e => e.id === movimento.id);
+          const registro = atual.emprestimos.find(
+            e => e.id === movimento.id
+          );
+
           if (registro.situacao !== movimento.situacao) return false;
+
           registro.situacao = retirar ? "Retirado" : "Devolvido";
+
           if (retirar) registro.retirada = dataLocal();
           else atual.disponiveis++;
-        }, true)) preencherEmprestimos();
+
+        }, true)) {
+          preencherEmprestimos();
+        }
       };
+
       acao.append(botao);
     }
   }
-  document.querySelector("#sem-emprestimos").hidden = corpo.rows.length > 0;
+
+  document.querySelector("#sem-emprestimos").hidden =
+    corpo.rows.length > 0;
 }
+
+document.querySelector("#pesquisa-emprestimo")
+  .addEventListener("input", preencherEmprestimos);
+
+document.querySelector("#filtro-situacao")
+  .addEventListener("change", preencherEmprestimos);
+
 if (professor) preencherEmprestimos();
 </script>
 </body>

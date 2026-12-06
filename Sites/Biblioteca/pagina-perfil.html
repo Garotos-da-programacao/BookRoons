@@ -55,7 +55,7 @@
           <!-- Card Pendente Normal -->
           <article class="card-pendente-perfil">
             <div class="corpo-pendente-perfil">
-              <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Quixote">
+              <img class="capa-pendente-perfil" src="" alt="">
               <div class="info-pendente-perfil">
                 <p class="label-devolucao-perfil">Data de devolução</p>
                 <time class="data-devolucao-perfil" datetime="2026-12-18">18/12/2026</time>
@@ -70,27 +70,13 @@
           <article class="card-pendente-perfil">
             <div class="faixa-atrasado-perfil">/ &nbsp;&nbsp; ATRASADO &nbsp;&nbsp; /</div>
             <div class="corpo-pendente-perfil">
-              <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Casmurro">
+              <img class="capa-pendente-perfil" src="" alt="capa do livro atrasado">
               <div class="info-pendente-perfil">
                 <p class="label-devolucao-perfil">Data de devolução</p>
                 <time class="data-devolucao-perfil" datetime="2026-11-20">20/11/2026</time>
                 <div class="botoes-pendente-perfil">
                   <button type="button" class="btn-verde-perfil">Renovar</button>
                   <a href="suporte.html" class="btn-verde-perfil">Suporte</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card Pendente Extra -->
-          <article class="card-pendente-perfil">
-            <div class="corpo-pendente-perfil">
-              <img class="capa-pendente-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa 1984">
-              <div class="info-pendente-perfil">
-                <p class="label-devolucao-perfil">Data de devolução</p>
-                <time class="data-devolucao-perfil" datetime="2026-12-25">25/12/2026</time>
-                <div class="botoes-pendente-perfil">
-                  <button type="button" class="btn-verde-perfil">Renovar</button>
                 </div>
               </div>
             </div>
@@ -225,7 +211,7 @@ for (const livro of livros.values()) {
     prazo.dateTime = emprestimo.devolucao;
     prazo.textContent = dataBR(emprestimo.devolucao);
     const botao = card.querySelector("button");
-    botao.textContent = retirado ? "Renovar" : "Ver reserva";
+    botao.textContent = retirado ? "Renovar" : "Ver livro";
     botao.disabled = Boolean(livro.excluido);
     botao.onclick = () => location.assign(urlLivro(livro.id) + (retirado ? "&acao=renovar" : ""));
     totalPendentes++;
