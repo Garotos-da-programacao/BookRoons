@@ -849,7 +849,7 @@ divPerfil.className = "aba-flutuante";
 divPerfil.innerHTML = `
   <div class="aba-titulo-verde">Conta</div>
   <div class="aba-lista">
-    <a href="${pastaBib}login.html" data-sair>&#10140; Sair da Conta</a>
+    <a href="${pastaBib}index.html" data-sair>&#10140; Sair da Conta</a>
     <a href="${pastaBib}login.html" data-sair>&#8635; Trocar Conta</a>
     <a href="${pastaBib}pagina-perfil.html">&#128100; Conta</a>
   </div>`;
@@ -1300,6 +1300,73 @@ if (!livroAberto || livroAberto.excluido) {
     return false;
   }
 
+  // ========================================
+// SISTEMA DE LIVROS FAVORITOS
+// ========================================
+
+// Cria uma chave exclusiva para cada usuário.
+const chaveFavoritos = "bookrooms_favoritos:" + encodeURIComponent(emailAtual);
+
+// Recupera os favoritos salvos.
+function obterFavoritos() {
+    return JSON.parse(localStorage.getItem(chaveFavoritos) || "[]");
+}
+
+// Atualiza o texto do botão.
+function atualizarBotaoFavorito() {
+    const botao = document.querySelector("#botao-favorito");
+    if (!botao) return;
+
+    const imagem = botao.querySelector("img");
+    const favoritos = obterFavoritos();
+    const favoritado = favoritos.includes(idLivro);
+
+    if (favoritado) {
+        imagem.style.backgroundColor = "rgba(255, 255, 0, 0.51)";
+        imagem.style.borderRadius = "5px";
+        imagem.alt = "Remover dos favoritos";
+    } else {
+        imagem.style.backgroundColor = "transparent";
+        imagem.alt = "Adicionar aos favoritos";
+    }
+}
+
+// Ação do botão.
+const botaoFavorito = document.querySelector("#botao-favorito");
+
+if (botaoFavorito) {
+
+    atualizarBotaoFavorito();
+
+    botaoFavorito.onclick = () => {
+
+        // Verifica se existe um usuário conectado.
+        if (!leitorIdentificado()) return;
+
+        let favoritos = obterFavoritos();
+
+        if (favoritos.includes(idLivro)) {
+
+            // Remove o livro dos favoritos.
+            favoritos = favoritos.filter(id => id !== idLivro);
+
+        } else {
+
+            // Adiciona o livro aos favoritos.
+            favoritos.push(idLivro);
+
+        }
+
+        // Salva a lista atualizada.
+        localStorage.setItem(chaveFavoritos, JSON.stringify(favoritos));
+
+        // Atualiza o botão.
+        atualizarBotaoFavorito();
+
+    };
+}
+//------------------------------------------------------------------------------------------------------------------
+
   // Um grupo de rádios por comentário e um voto por leitor.
   const caixaComentarios = document.querySelector(".area-comentarios");
   const modeloComentario = caixaComentarios.querySelector(".comentario").cloneNode(true);
@@ -1358,6 +1425,32 @@ if (!livroAberto || livroAberto.excluido) {
     }
     return null;
   }
+//botões imprestimo de livro-----
+
+          function atualizarBotoesEmprestimo() {
+    const botaoReservar = document.querySelector("#botao-reservar");
+    const botaoRenovar = document.querySelector("#botao-renovar");
+    const mensagem = document.querySelector("#status-emprestimo");
+
+    const emprestimo = emprestimoAtual(livros.get(idLivro));
+
+    botaoReservar.hidden = !!emprestimo;
+    botaoRenovar.hidden = emprestimo?.situacao !== "Retirado";
+
+    if (mensagem) {
+        mensagem.hidden = true;
+
+        if (emprestimo?.situacao === "Reservado") {
+            mensagem.textContent = "Você já reservou este livro. Aguarde a retirada.";
+            mensagem.hidden = false;
+        }
+    }
+}
+
+atualizarBotoesEmprestimo();
+
+//------------------------------------
+
   function calcularDevolucao(livro) {
     const prazo = Number(formPrazo.elements.prazo.value);
     let inicio = dataReserva.value;
@@ -1444,6 +1537,7 @@ if (!livroAberto || livroAberto.excluido) {
     const devolucao = emprestimoAtual(livro).devolucao;
     fecharPrazo();
     document.querySelector("#disponibilidade-livro").textContent = livro.disponiveis;
+    atualizarBotoesEmprestimo();
     abrirPopUp(renovando ? "Renovação concluída" : "Reserva concluída", "Data de devolução: " + dataBR(devolucao));
   };
   if (parametrosLivro.get("acao") === "renovar") abrirPrazo(true);
