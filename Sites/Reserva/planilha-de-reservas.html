@@ -226,10 +226,66 @@ function mostrarGrade() {
       for (const sala of salasDaGrade) {
         const celula = proximaCelula("celula-sala-grade-agendamentos");
         const responsavel = sala.agenda[campoData.value]?.[horario];
-        celula.textContent = responsavel || "";
-        celula.title = sala.nome + " · " + horario + " · " + (responsavel || "Disponível");
-        celula.setAttribute("aria-label", celula.title);
-        ligarCard(celula, "reservar-sala.html?sala=" + encodeURIComponent(sala.id) + "&data=" + campoData.value);
+       
+          celula.textContent = responsavel || "";
+celula.title = sala.nome + " · " + horario + " · " + (responsavel || "Disponível");
+celula.setAttribute("aria-label", celula.title);
+
+if (responsavel) {
+
+    // Ao clicar em uma célula ocupada, aparece o botão de exclusão.
+    celula.style.cursor = "pointer";
+
+    celula.onclick = () => {
+
+        // Se o botão já estiver aparecendo, remove ele.
+const botaoExistente = celula.querySelector(".botao-excluir-reserva");
+
+if (botaoExistente) {
+    botaoExistente.remove();
+    return;
+}
+
+        const botaoExcluir = document.createElement("button");
+        botaoExcluir.type = "button";
+        botaoExcluir.className = "botao-excluir-reserva";
+        botaoExcluir.textContent = "remover";
+        botaoExcluir.title = "Excluir reserva";
+
+        botaoExcluir.onclick = async evento => {
+            evento.stopPropagation();
+
+            const confirmar = confirm("Deseja realmente excluir esta reserva?");
+
+            if (!confirmar) return;
+
+            const salvo = await salvarSala(sala.id, salaAtual => {
+
+                delete salaAtual.agenda[campoData.value][horario];
+
+                // Remove a data caso não existam mais reservas nela.
+                if (Object.keys(salaAtual.agenda[campoData.value]).length === 0) {
+                    delete salaAtual.agenda[campoData.value];
+                }
+            });
+
+            if (salvo) {
+                location.reload();
+            }
+        };
+
+        celula.appendChild(botaoExcluir);
+    };
+
+} else {
+
+    // Células vazias continuam permitindo fazer uma reserva.
+    ligarCard(
+        celula,
+        "reservar-sala.html?sala=" + encodeURIComponent(sala.id) + "&data=" + campoData.value
+    );
+}
+
       }
     }
     while (grade.childElementCount > posicao) grade.lastElementChild.remove();

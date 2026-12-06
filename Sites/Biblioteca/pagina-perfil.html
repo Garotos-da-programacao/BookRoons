@@ -12,7 +12,7 @@
   <!-- Cabeçalho -->
   <header class="header-perfil">
     <div class="usuario-header-perfil">
-      <div class="avatar-usuario-perfil"><img src="../imagens/perfil_icon.png" alt="foto_usuario" width="75" height="75"></div>
+      <div class="avatar-usuario-perfil" title="foto_usuario"><img src="../imagens/perfil_icon.png" alt="foto do usuário" width="75" height="75"></div>
       <div class="dados-usuario-perfil">
         <p class="nome-usuario-perfil">Marcio Ribeiro da Silva</p>
         <p class="email-usuario-perfil">Marcio_ribeiro@gmail.com</p>
@@ -26,8 +26,9 @@
 
     <div class="direita-header-perfil">
       <div class="acoes-header-perfil">
-        <button type="button" class="btn-icone-perfil btn-ajuda-perfil" title="Ajuda"><img class="biblioteca-icone-acao" src="../imagens/ajuda_icon.png" alt="" width="30" height="30"></button>
-        <button type="button" class="btn-icone-perfil" title="Notificações"><img class="icone-navegacao" src="../imagens/notification_icon.png" alt=""></button>
+        <button type="button" class="btn-icone-perfil btn-ajuda-perfil" title="Ajuda"><img src="../imagens/ajuda_icon.png" alt="" width="30" height="30"></button>
+        <button type="button" class="btn-icone-perfil" title="Notificações"><img src="../imagens/notification_icon.png" alt=""width="30" height="30"></button>
+        <button type="button" class="btn-icone-perfil" title="Perfil"><img class="sair-perfil" src="https://cdn-icons-png.flaticon.com/512/25/25376.png" alt="" width="32" height="32"></button>
       </div>
       <div class="busca-header-perfil">
         <span class="icone-busca-perfil">&#128269;</span>
@@ -114,40 +115,9 @@
           <button type="button" class="seta-carrossel-perfil esquerda" aria-label="Anterior">&#10094;</button>
 
           <div class="grid-cards-perfil trilha-carrossel">
-            <article class="card-livro-perfil">
-              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Quixote">
-              <p class="titulo-card-perfil">O Engenhoso Fidalgo Dom Quixote de la Mancha</p>
-            </article>
 
-            <article class="card-livro-perfil">
-              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Dom Casmurro">
-              <p class="titulo-card-perfil">Dom Casmurro</p>
-            </article>
+                    <!-- Os livros favoritos serão adicionados pelo JavaScript -->
 
-            <article class="card-livro-perfil">
-              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa O Pequeno Príncipe">
-              <p class="titulo-card-perfil">O Pequeno Príncipe</p>
-            </article>
-
-            <article class="card-livro-perfil">
-              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa 1984">
-              <p class="titulo-card-perfil">1984</p>
-            </article>
-
-            <article class="card-livro-perfil">
-              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Jogos Vorazes">
-              <p class="titulo-card-perfil">Jogos Vorazes</p>
-            </article>
-
-            <article class="card-livro-perfil">
-              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Memórias Póstumas de Brás Cubas">
-              <p class="titulo-card-perfil">Memórias Póstumas de Brás Cubas</p>
-            </article>
-
-            <article class="card-livro-perfil">
-              <img class="capa-card-perfil" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miguel_de_Cervantes_(1605)_El_ingenioso_hidalgo_Don_Quixote_de_la_Mancha.png?width=300" alt="Capa Memórias Póstumas de Brás Cubas">
-              <p class="titulo-card-perfil">Memórias Póstumas de Brás Cubas</p>
-            </article>
           </div>
 
           <button type="button" class="seta-carrossel-perfil direita" aria-label="Próximo">&#10095;</button>
@@ -266,6 +236,71 @@ while (pendentes.childElementCount > totalPendentes) pendentes.lastElementChild.
 while (historico.childElementCount > totalHistorico) historico.lastElementChild.remove();
 if (!totalPendentes) pendentes.append("Nenhum livro pendente.");
 if (!totalHistorico) historico.append("Nenhuma retirada registrada.");
+
+
+// ========================================
+// CARREGAR LIVROS FAVORITOS
+// ========================================
+
+// Localiza o carrossel de favoritos.
+const favoritosPerfil = document.querySelectorAll(".grid-cards-perfil")[0];
+
+// Recupera o modelo de cartão existente.
+const modeloFavorito = document.createElement("article");
+modeloFavorito.className = "card-livro-perfil";
+
+modeloFavorito.innerHTML = `
+    <img class="capa-card-perfil" src="" alt="">
+    <p class="titulo-card-perfil"></p>
+`;
+
+// Recupera a lista de favoritos do usuário.
+const chaveFavoritosPerfil =
+    "bookrooms_favoritos:" + encodeURIComponent(emailAtual);
+
+const listaFavoritos = JSON.parse(
+    localStorage.getItem(chaveFavoritosPerfil) || "[]"
+);
+
+// Remove qualquer conteúdo anterior.
+favoritosPerfil.replaceChildren();
+
+// Percorre os livros favoritos.
+for (const id of listaFavoritos) {
+
+    const livro = livros.get(id);
+
+    // Ignora livros que não existem mais ou foram excluídos.
+    if (!livro || livro.excluido) continue;
+
+    // Cria um novo cartão.
+    const card = modeloFavorito.cloneNode(true);
+
+    // Define a capa.
+    const imagem = card.querySelector("img");
+
+    imagem.src = livro.capa;
+    imagem.alt = "Capa de " + livro.titulo;
+
+    // Define o título.
+    card.querySelector("p").textContent = livro.titulo;
+
+    // Permite clicar no cartão para abrir o livro.
+    ligarCard(card, urlLivro(livro.id));
+
+    // Adiciona ao carrossel.
+    favoritosPerfil.append(card);
+}
+
+// Mensagem quando não existem favoritos.
+if (favoritosPerfil.children.length === 0) {
+
+    const mensagem = document.createElement("p");
+
+    mensagem.textContent = "Você ainda não possui livros favoritos.";
+
+    favoritosPerfil.append(mensagem);
+}
 </script>
 </body>
 </html>
