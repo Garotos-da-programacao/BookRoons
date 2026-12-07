@@ -112,6 +112,7 @@ body{
   
   .box-form-cadastro {
     width: 100%;
+    height: 500px;
     max-width: 580px;
     text-align: center;
   }
@@ -120,7 +121,6 @@ body{
     font-size: 3.8rem;
     font-weight: 300;
     color: #111111;
-    margin: 0 0 45px 0;
   }
   
   .form-cadastro {
@@ -128,6 +128,13 @@ body{
     flex-direction: column;
     align-items: center;
   }
+
+  .link-voltar-login {
+  color: #1c5fa8;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  margin: 0px 30px;
+}
   
   /* Campos de texto */
   .input-cadastro {
