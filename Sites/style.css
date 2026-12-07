@@ -1550,6 +1550,7 @@ body.login-pagina {
   cursor: pointer;
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16);
   transition: background-color 0.2s;
+  margin: 15px;
 }
 
 .login-botao-entrar:hover {
@@ -1564,7 +1565,7 @@ body.login-pagina {
 }
 
 .login-botao-google {
-  width: 100%;
+  width: 400px;
   height: 44px;
   background-color: #cfd8e3;
   color: #111111;

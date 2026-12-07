@@ -1695,9 +1695,9 @@ document.addEventListener('DOMContentLoaded', () => {
       msgErro = document.createElement('span');
       msgErro.className = 'login-erro-msg';
       Object.assign(msgErro.style, {
-        display: 'block',
+        display: 'flex',
         color: '#d93025',
-        fontSize: '0.82rem',
+        fontSize: '11px',
         marginTop: '6px',
         textAlign: 'left',
         lineHeight: '1.3'
@@ -1729,7 +1729,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Regra exclusiva para Professor (sem expor o domínio exigido na mensagem)
     if (perfil === 'professor') {
       if (!ehEmailProfessor(valor)) {
-        return 'E-mail institucional inválido ou não autorizado.';
+        return 'E-mail institucional inválido.';
       }
       return null;
     }
