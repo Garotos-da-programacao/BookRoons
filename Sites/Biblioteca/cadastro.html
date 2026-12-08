@@ -1,31 +1,41 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BookRoons - Cadastro</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookRoons — Cadastro</title>
   <link rel="icon" href="../Bookroom.ico" type="image/x-icon">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="../style.css" />
 </head>
-<body class="body-cadastro login-pagina">
-
-  <!-- Cabeçalho -->
-  <header class="header-cadastro">
-    <div class="logo-cadastro">
-      <img class="icone-logo-cadastro" src="../imagens/icone_site.png" alt="Logo BookRoons">
-      <h1 class="titulo-logo-cadastro">BookRoons</h1>
-    </div>
+<body class="login-pagina cadastro-pagina">
+  <header class="login-cabecalho login-marca">
+    <img src="../imagens/icone_site.png" alt="Logo BookRoons" class="login-icone-logo" width="120px">
+    <span>BookRoons</span>
   </header>
 
-  <!-- Conteúdo Principal -->
-  <main class="main-cadastro">
-    
-    <!-- Lado Esquerdo: Formulário -->
-    <section class="secao-form-cadastro">
-      <div class="box-form-cadastro">
-        <h2 class="titulo-cadastro">Cadastro</h2>
+  <main class="login-grade">
+    <section class="login-coluna-formulario">
+      <div class="login-caixa-formulario">
+        <h1 class="login-titulo">CADASTRO</h1>
 
         <form action="#" method="post" class="login-formulario">
+          <div class="login-seletor-perfil" role="group" aria-label="Tipo de usuário">
+            <input
+              type="radio"
+              name="perfil"
+              id="login-perfil-aluno"
+              value="aluno"
+              checked/>
+            <label for="login-perfil-aluno" class="login-opcao-perfil">Aluno</label>
+
+            <input
+              type="radio"
+              name="perfil"
+              id="login-perfil-professor"
+              value="professor"/>
+            <label for="login-perfil-professor" class="login-opcao-perfil">Professor</label>
+          </div>
 
           <div class="login-campo">
             <input
@@ -41,27 +51,37 @@
               type="password"
               name="senha"
               class="login-input"
-              placeholder="Senha"
+              placeholder="Crie uma senha"
               required/>
           </div>
 
-           <div class="login-recuperar-senha">
-                   <a href="login.html" class="link-voltar-login">voltar</a>
-              </div>
+          <div class="login-recuperar-senha">
+            <a href="login.html" class="login-link-recuperar">Já tenho uma conta</a>
+          </div>
 
-          <button type="submit" class="login-botao-entrar">Efetuar cadastro</button>
-
+          <button type="submit" class="login-botao-entrar">Efetuar Cadastro</button>
         </form>
 
+        <span class="login-separador-ou">OU</span>
+
+        <button type="button" class="login-botao-google">
+          <span>Cadastrar-se com Google</span>
+          <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Logotipo do Google"
+            class="login-icone-google"/>
+        </button>
       </div>
     </section>
 
-    <!-- Lado Direito: Imagem -->
-    <section class="secao-imagem-cadastro"></section>
-
+    <section class="login-coluna-imagem" aria-label="Estante da biblioteca">
+      <img
+        src="https://media.istockphoto.com/id/692702340/pt/foto/the-portuguese-royal-library-rj.jpg?s=612x612&w=0&k=20&c=K6Qcb4cq3_jwn_AahdZtorWIGMvpe-abaw2om5BGbGk="
+        alt="Estante circular de livros da biblioteca"
+        class="login-estante-imagem"/>
+    </section>
   </main>
 
-         <script src="../script.js"></script>
-
+  <script src="../script.js"></script>
 </body>
 </html>
