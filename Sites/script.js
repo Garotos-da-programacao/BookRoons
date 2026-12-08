@@ -1,4 +1,6 @@
-  // Catálogo original das cinco vitrines da biblioteca.
+  //========================================
+  // Catálogo de livros da biblioteca.
+  //========================================
   const catalogoInicial = [
     {
       titulo: "O Pequeno Príncipe",
@@ -316,44 +318,55 @@
       descricao: "Um assassinato dentro do Museu do Louvre coloca o simbologista Robert Langdon na trilha de enigmas ocultos nas obras de Leonardo da Vinci e de uma sociedade secreta milenar."
     },
   ];
+  //---------------------------------------------------------------------------------------------------------------------------------------
 
   // Cada livro usa o mesmo identificador na home, no acervo, nas notificações e nos empréstimos.
   const prefixoLivro = "bookrooms_livro:";
-  const usuarioAtual = JSON.parse(localStorage.getItem("bookrooms_usuario") || "null");
-  const professor = usuarioAtual?.perfil === "professor";
-  const emailAtual = (usuarioAtual?.email || "").trim().toLowerCase();
+  const usuarioAtual = JSON.parse(localStorage.getItem("bookrooms_usuario") || "null"); // guarda o usuário está logado ou não
+  const professor = usuarioAtual?.perfil === "professor"; // armazena se é um professor ou não  
+  const emailAtual = (usuarioAtual?.email || "").trim().toLowerCase(); // guarda o email do usuário que está conectado
+
   // O Map permite encontrar o livro pelo ID mesmo depois de mudar o título.
   const livros = new Map();
 
   function incluirLivro(id, dados) {
-    const livro = { comentarios: [], emprestimos: [], ...dados, id };
-    livro.disponiveis = Number(livro.disponiveis);
-    livros.set(id, livro);
+    const livro = { comentarios: [], emprestimos: [], ...dados, id }; // cria o livro com suas propriedades, incluindo o ID, comentarios e empréstimos
+    livro.disponiveis = Number(livro.disponiveis); // garante que a quantidade de livros disponíveis seja um número
+    livros.set(id, livro);  // adiciona o livro ao Map, usando o ID como chave
   }
 
-  // Mantém os cadastros antigos. Os novos registros usam um ID que não muda ao editar o título.
-  for (const dados of catalogoInicial) incluirLivro(dados.titulo.toLowerCase(), dados);
-  const cadastrosAntigos = JSON.parse(localStorage.getItem("bookrooms_livros_custom") || "{}");
-  const idsLivrosSalvos = new Set(Object.keys(cadastrosAntigos));
-  for (const [id, dados] of Object.entries(cadastrosAntigos)) {
-    incluirLivro(id, { ...livros.get(id), ...dados });
+    // atualização de livros
+
+  // passa por todos os livros do catálogo inicial e os adiciona ao Map, usando o título em minúsculas como ID
+  for (const dados of catalogoInicial) incluirLivro(dados.titulo.toLowerCase(), dados); 
+  const cadastrosAntigos = JSON.parse(localStorage.getItem("bookrooms_livros_custom") || "{}"); // busca em livros alterados
+  const idsLivrosSalvos = new Set(Object.keys(cadastrosAntigos)); 
+  for (const [id, dados] of Object.entries(cadastrosAntigos)) { // mescla informações antigas com novas
+    incluirLivro(id, { ...livros.get(id), ...dados }); 
   }
-  for (const chave of Object.keys(localStorage)) {
-    if (chave.startsWith(prefixoLivro)) {
-      const id = chave.slice(prefixoLivro.length);
-      idsLivrosSalvos.add(id);
-      incluirLivro(id, JSON.parse(localStorage.getItem(chave)));
+
+//---------------------------------------------------------------------
+
+ //adiciona livros 
+
+  for (const chave of Object.keys(localStorage)) { // para cada chave de livro
+    if (chave.startsWith(prefixoLivro)) { // se começar com bookrooms_livro:
+      const id = chave.slice(prefixoLivro.length); // pega só o nome do livro
+      idsLivrosSalvos.add(id); // adiciona o id aos livros salvos
+      incluirLivro(id, JSON.parse(localStorage.getItem(chave))); // armazena os livros
     }
   }
+  //---------------------------------------------------------------
 
   function livrosDoAcervo() {
-    return Array.from(livros.values()).filter(livro => !livro.excluido);
+    return Array.from(livros.values()).filter(livro => !livro.excluido); //mostra todos que não foram excluidos
   }
 
   function urlLivro(id) {
-    return pastaBib + "tela-livros.html?id=" + encodeURIComponent(id);
+    return pastaBib + "tela-livros.html?id=" + encodeURIComponent(id); // recebe um id, e vai para a URL da tela do livro do id
   }
 
+  // tenta cadastrar um livro-------
   function salvarLivro(livro) {
     try {
       // localStorage guarda texto. JSON.stringify transforma o livro em texto para salvá-lo.
@@ -366,7 +379,9 @@
     }
   }
 
-  // Lê a última versão antes de salvar, inclusive quando duas abas usam o mesmo exemplar.
+  //=======================
+  // alterar livro
+  //=============================
   async function alterarLivro(id, alterar, incluirExcluido = false) {
     function atualizar() {
       const registro = localStorage.getItem(prefixoLivro + id);
@@ -385,6 +400,7 @@
     }
     return atualizar();
   }
+  //-----------------------------------------------------------------
 
   function textoBusca(texto) {
     return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();

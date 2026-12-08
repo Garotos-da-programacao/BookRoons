@@ -94,6 +94,27 @@ body{
     font-weight: normal;
     line-height: 1;
   }
+
+ .cadastro-coluna-formulario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 600px;
+    margin: 0;
+    background-color: #ffffff;
+}
+
+.cadastro-caixa-formulario {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
   
   /* Divisão da página */
   .main-cadastro {
@@ -1444,10 +1465,11 @@ body.login-pagina {
 
 .login-coluna-formulario {
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 32px 24px;
   background-color: #ffffff;
+  margin: 100px auto auto 30px;
+
+  gap: 180px;
 }
 
 .login-caixa-formulario {
@@ -1464,6 +1486,12 @@ body.login-pagina {
   font-weight: 400;
   letter-spacing: 0.06em;
   margin-bottom: 24px;
+}
+
+.login-sair{
+
+  margin-top: 0px;
+  cursor: pointer;
 }
 
 .login-formulario {
